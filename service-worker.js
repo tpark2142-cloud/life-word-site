@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v247';
+const CACHE = 'lifemoment-static-v249';
 const PRECACHE = [
       './',
       './index.html',
@@ -108,6 +108,7 @@ self.addEventListener('activate', event => {
 
 function isFreshResource(url) {
   return url.origin === self.location.origin && [
+    '/', '/index.html', '/ko/', '/ko/index.html',
     '/missions.html', '/missions-outreach-map.html', '/ai-playground.html', '/assets/css/ai-playground-v2.css', '/assets/js/ai-playground-v2.js', '/gallery-admin.html', '/assets/js/travel-admin.js',
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
     '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js',
