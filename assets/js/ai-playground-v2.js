@@ -38,7 +38,7 @@
     ['capcut','CapCut',['video'],'https://www.capcut.com/','Video editing and captions','영상 편집과 자막'],
     ['gamma','Gamma',['video','design'],'https://gamma.app/','Presentations and visual documents','발표 자료와 시각적 문서 제작']
   ];
-  const recommended = ['chatgpt','perplexity','deepl','notebook','canva','gamma','suno','capcut'];
+  const recommended = ['chatgpt','muse','gemini','grok','claude','copilot','meta','perplexity','genspark','felo'];
   const categories = [
     ['recommended','Recommended','추천 도구'],['ask','Questions & search','질문·검색'],
     ['write','Writing, translation & learning','글쓰기·번역·학습'],['design','Images & design','이미지·디자인'],
