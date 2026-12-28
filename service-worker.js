@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v227';
+const CACHE = 'lifemoment-static-v228';
 const PRECACHE = [
       './',
       './index.html',
