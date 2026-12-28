@@ -1809,7 +1809,7 @@ html[lang="ko"] #popular-search-pages .home-update-list li{font-size:15px;line-h
 
 
 
-/* Distinct, accessible group labels; leave active link highlighting unchanged. */
+/* Unified teal group labels; leave active link highlighting unchanged. */
 .sidebar .sb-group > .sb-group-label {
   margin: 0 14px 7px;
   padding: 7px 12px;
@@ -1820,15 +1820,9 @@ html[lang="ko"] #popular-search-pages .home-update-list li{font-size:15px;line-h
   letter-spacing: .12em;
   line-height: 1.45;
 }
-.sidebar .sb-group > .sb-group-label:nth-of-type(1) {
-  color: #F4D889;
-  background: rgba(244,216,137,.11);
-}
-.sidebar .sb-group > .sb-group-label:nth-of-type(2) {
-  color: #9DDDE8;
-  background: rgba(157,221,232,.11);
-}
+.sidebar .sb-group > .sb-group-label:nth-of-type(1),
+.sidebar .sb-group > .sb-group-label:nth-of-type(2),
 .sidebar .sb-group > .sb-group-label:nth-of-type(3) {
-  color: #D9C2F6;
-  background: rgba(217,194,246,.11);
+  color: #69D7C5;
+  background: rgba(38,166,154,.19);
 }
