@@ -342,7 +342,7 @@ window.loadMusicPlaylist=function(link){
     <h2 class="home-update-title">What's New</h2>
     <p class="home-update-kicker"><time datetime="2026-12-28">December 28, 2026</time></p>
     <ul class="site-announcement-list" aria-label="Website updates">
-      <li><strong><a href="#daily-reflection-open">365 Days of Scripture &amp; Reflection</a></strong>A different Scripture each day, with a reflection and brief prayer. The small bilingual popup opens on the first visit each day, and reopens when you refresh, switch languages, or use the daily reflection button. A separate reading is available for February 29.</li>
+      <li><strong><a href="#daily-reflection-open">365 Days of Scripture &amp; Reflection</a></strong>A different Scripture each day, with a reflection and brief prayer. The small bilingual popup opens on the first visit each day, and reopens when you refresh, switch languages, follow the promotional PDF link, or use the daily reflection button. A separate reading is available for February 29.</li>
       <li><strong><a href="/sanctuary.html">Spiritual Sanctuary</a></strong>A peaceful place for daily Scripture, quiet prayer with a timer, reflection, a personal and gratitude journal, and peaceful music.</li>
       <li><strong><a href="/missions.html#mission-resource-menu">Bible Reading &amp; Mission Resources</a></strong>Chronological and topical Bible reading plans, 14 biblical character studies, BibleProject reading plans via YouVersion, and a door-to-door outreach guide covering preparation, safety, respect and follow-up.</li>
       <li><strong><a href="/missions.html#mission-resource-menu">Mill Woods Outreach Map &amp; Resource Viewer</a></strong>Mark visited areas around Meadowlands Baptist Church, save marks on your device, and export or import backups. Open mission resources and maps in the internal viewer, with page-by-page viewing of Paul's English and Korean PDF studies. Sources that prohibit embedding offer an address-copy option.</li>
@@ -1277,6 +1277,16 @@ document.addEventListener('click',function(event){
     }catch(_){return false}
   }
   let reopenOnReload=isReload();
+  // A shared flyer link requests one popup on every navigation, even on a previously seen day.
+  let reopenOnPromotion=new URLSearchParams(window.location.search).get('daily')==='1';
+  function showAutomatic(force=false){
+    if(reopenOnPromotion){
+      if(document.hidden||document.querySelector('#modal-overlay.show'))return;
+      show(true);
+      return;
+    }
+    show(force);
+  }
   const ko=()=>/^ko/i.test(document.documentElement.lang);
   const text={
     en:{title:'Today’s Scripture & Reflection',button:'Today’s Meditation Verse',close:'Close',more:'Spiritual Sanctuary',reflection:'Reflection',prayer:'Prayer',unavailable:'Today’s reading is unavailable. Please refresh the page.'},
@@ -1317,6 +1327,7 @@ document.addEventListener('click',function(event){
     restoreFocus=document.activeElement;
     try{dialog.showModal()}catch(_){return}
     remember(key);
+    reopenOnPromotion=false;
     $('drp-x').focus({preventScroll:true});
   }
   trigger.addEventListener('click',()=>show(true));
@@ -1328,7 +1339,7 @@ document.addEventListener('click',function(event){
   render();
   const afterLoad=()=>{render();clearTimeout(autoTimer);autoTimer=setTimeout(()=>{
       const languageRequest=consumePending();const force=reopenOnReload||languageRequest;
-      reopenOnReload=false;show(force);
+      reopenOnReload=false;showAutomatic(force);
     },350)};
   afterLoad();if(document.readyState!=='complete')window.addEventListener('load',()=>render(),{once:true});
   window.addEventListener('lifeword:languagechange',(event)=>{
@@ -1340,9 +1351,9 @@ document.addEventListener('click',function(event){
     clearTimeout(languageTimer);
     languageTimer=setTimeout(()=>{consumePending();show(true)},300);
   });
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();show(false)}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();showAutomatic()}});
   // Restore correct date after midnight or the existing shared script's refresh.
-  setInterval(()=>{render();if(!document.hidden)show(false)},30000);
+  setInterval(()=>{render();if(!document.hidden)showAutomatic()},30000);
   const band=document.querySelector('.votd-band');
   if(valid&&band)new MutationObserver(()=>render()).observe(band,{childList:true,characterData:true,subtree:true});
 })();

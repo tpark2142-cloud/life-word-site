@@ -358,7 +358,7 @@ window.loadMusicPlaylist=function(link){
     <h2 class="home-update-title">공지사항</h2>
     <p class="home-update-kicker"><time datetime="2026-12-28">2026년 12월 28일</time></p>
     <ul class="site-announcement-list" aria-label="홈페이지 업데이트 내역">
-      <li><strong><a href="#daily-reflection-open">365일 매일 묵상 말씀</a></strong>365일 서로 다른 성경 말씀과 짧은 묵상·기도를 제공합니다. 하루 첫 방문 시 작은 팝업으로 자동 표시되며, 새로고침하거나 언어를 바꾸거나 묵상 말씀 버튼을 누르면 다시 볼 수 있습니다. 윤년 2월 29일에는 별도의 말씀을 제공합니다.</li>
+      <li><strong><a href="#daily-reflection-open">365일 매일 묵상 말씀</a></strong>365일 서로 다른 성경 말씀과 짧은 묵상·기도를 제공합니다. 하루 첫 방문 시 작은 팝업으로 자동 표시되며, 새로고침하거나 언어를 바꾸거나 홍보용 PDF 링크로 방문하거나 묵상 말씀 버튼을 누르면 다시 볼 수 있습니다. 윤년 2월 29일에는 별도의 말씀을 제공합니다.</li>
       <li><strong><a href="/ko/sanctuary.html">영혼의 안식처 (Spiritual Sanctuary)</a></strong>매일의 말씀, 묵상, 조용한 기도 타이머, 개인 묵상 일기와 감사 일기, 평화로운 음악을 한곳에서 이용할 수 있습니다.</li>
       <li><strong><a href="/missions.html#mission-resource-menu">성경 읽기표 및 선교 자료</a></strong>연대별·주제별 성경 읽기표, 주요 성경 인물 14명의 말씀, YouVersion의 BibleProject 읽기 계획과 가정 방문 전도 준비·안전·예절·후속 관리 지침을 추가했습니다.</li>
       <li><strong><a href="/missions.html#mission-resource-menu">Mill Woods 전도 지도 및 내부 자료 보기</a></strong>Meadowlands Baptist Church 주변의 방문 구역을 표시하고 기기에 저장하거나 백업할 수 있습니다. 전도 자료와 지도, 바울의 영어·한글 PDF를 홈페이지 내부에서 볼 수 있으며, 외부 프레임을 제한하는 사이트는 주소 복사 안내를 제공합니다.</li>
@@ -1277,6 +1277,16 @@ document.addEventListener('click',function(event){
     }catch(_){return false}
   }
   let reopenOnReload=isReload();
+  // A shared flyer link requests one popup on every navigation, even on a previously seen day.
+  let reopenOnPromotion=new URLSearchParams(window.location.search).get('daily')==='1';
+  function showAutomatic(force=false){
+    if(reopenOnPromotion){
+      if(document.hidden||document.querySelector('#modal-overlay.show'))return;
+      show(true);
+      return;
+    }
+    show(force);
+  }
   const ko=()=>/^ko/i.test(document.documentElement.lang);
   const text={
     en:{title:'Today’s Scripture & Reflection',button:'Today’s Meditation Verse',close:'Close',more:'Spiritual Sanctuary',reflection:'Reflection',prayer:'Prayer',unavailable:'Today’s reading is unavailable. Please refresh the page.'},
@@ -1317,6 +1327,7 @@ document.addEventListener('click',function(event){
     restoreFocus=document.activeElement;
     try{dialog.showModal()}catch(_){return}
     remember(key);
+    reopenOnPromotion=false;
     $('drp-x').focus({preventScroll:true});
   }
   trigger.addEventListener('click',()=>show(true));
@@ -1328,7 +1339,7 @@ document.addEventListener('click',function(event){
   render();
   const afterLoad=()=>{render();clearTimeout(autoTimer);autoTimer=setTimeout(()=>{
       const languageRequest=consumePending();const force=reopenOnReload||languageRequest;
-      reopenOnReload=false;show(force);
+      reopenOnReload=false;showAutomatic(force);
     },350)};
   afterLoad();if(document.readyState!=='complete')window.addEventListener('load',()=>render(),{once:true});
   window.addEventListener('lifeword:languagechange',(event)=>{
@@ -1340,9 +1351,9 @@ document.addEventListener('click',function(event){
     clearTimeout(languageTimer);
     languageTimer=setTimeout(()=>{consumePending();show(true)},300);
   });
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();show(false)}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();showAutomatic()}});
   // Restore correct date after midnight or the existing shared script's refresh.
-  setInterval(()=>{render();if(!document.hidden)show(false)},30000);
+  setInterval(()=>{render();if(!document.hidden)showAutomatic()},30000);
   const band=document.querySelector('.votd-band');
   if(valid&&band)new MutationObserver(()=>render()).observe(band,{childList:true,characterData:true,subtree:true});
 })();
