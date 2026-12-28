@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-site-lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spiritual Sanctuary | Life’s Moments, God’s Word</title>
@@ -8,27 +8,141 @@
 <link rel="canonical" href="https://www.lifemoment.site/sanctuary.html">
 <link rel="alternate" hreflang="en" href="https://www.lifemoment.site/sanctuary.html">
 <link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/sanctuary.html">
-<link rel="icon" href="/assets/img/app-icon.png"><link rel="stylesheet" href="/assets/css/sanctuary.css">
+<link rel="icon" href="/assets/img/app-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261114d">
+<link rel="stylesheet" href="/assets/css/sanctuary.css?v=20261227b">
 <script src="/assets/js/sanctuary.js" defer></script>
 </head>
-<body>
-<header class="top"><a class="brand" href="/"><img src="/assets/img/app-icon.png" alt="" width="38" height="38"><span>Life’s Moments, God’s Word</span></a><div class="top-links"><a href="/">Back to home</a><a class="language" href="/ko/sanctuary.html" hreflang="ko">한국어</a></div></header>
-<main>
-<section class="hero">
-<div class="hero-inner"><p class="eyebrow">A place for your soul to rest</p><h1>Spiritual Sanctuary</h1><p class="hero-lead">Come as you are. Rest in His presence. Find strength in His Word.</p><a class="primary" href="#daily">Begin a moment of rest</a></div>
+<body class="section-page page-sanctuary">
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div><button class="sb-toggle" id="sb-toggle" onclick="toggleSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+<div class="lang-switcher" aria-label="Language switcher"><a class="lang-btn active" href="/sanctuary.html" aria-current="page" hreflang="en">EN</a><a class="lang-btn" href="/ko/sanctuary.html" hreflang="ko">KR</a></div>
+<aside class="sidebar" id="sidebar">
+  <!-- Brand -->
+  <div class="sb-brand">
+    <a href="/" style="display:block;text-align:center;margin-bottom:10px;">
+      <img src="assets/img/app-icon.png" alt="Life's Moments God's Word" style="width:70px;height:70px;border-radius:16px;object-fit:cover;display:inline-block;">
+    </a>
+    <a href="index.html" class="sb-brand-name" style="text-align:center;">Life&rsquo;s Moments,<span>God&rsquo;s Word</span></a>
+    <p class="sb-brand-sub">Bible Verses for Every Season of Life</p>
+  </div>
+
+  <!-- Bible Search Group -->
+  <div class="sb-group">
+    <span class="sb-group-label">Bible Search</span>
+    <a class="sb-link active" aria-current="page" data-sanctuary-link href="/sanctuary.html" onclick="closeSidebar()"><span class="sb-icon">&#128330;</span> Spiritual Sanctuary</a>
+    <a class="sb-link" href="/#home-start" onclick="closeSidebar()">
+      <span class="sb-icon">&#8962;</span> Search Verses
+    </a>
+    <a class="sb-link" href="topics.html#emotions" onclick="closeSidebar()">
+      <span class="sb-icon">&#9825;</span> Emotions
+    </a>
+    <a class="sb-link" href="topics.html#situations" onclick="closeSidebar()">
+      <span class="sb-icon">&#10022;</span> Situations
+    </a>
+    <a class="sb-link" href="topics.html#topics" onclick="closeSidebar()">
+      <span class="sb-icon">&#128214;</span> Topics
+    </a>
+    <a class="sb-link" href="topics.html#seniors">
+      <span class="sb-icon">&#10010;</span> Twilight Season
+    </a>
+
+    <div class="sb-divider"></div>
+    <span class="sb-group-label">Gallery</span>
+    <a class="sb-link" href="gallery.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#128247;</span> Gallery
+    </a>
+    <a class="sb-link" href="ai-playground.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#10022;</span> AI Playground
+    </a>
+    <a class="sb-link ko-only" href="/ko/#english-word" onclick="closeSidebar()">
+      <span class="sb-icon">&#127909;</span> English & Bible
+    </a>
+    <a class="sb-link" href="missions.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#9993;</span> Missions
+    </a>
+    <a class="sb-link" href="living-word.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#127908;</span> Living the Word
+    </a>
+
+    <div class="sb-divider"></div>
+    <span class="sb-group-label">More</span>
+    <a class="sb-link" href="devotion.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#9998;</span> Devotion
+    </a>
+    <a class="sb-link" href="prayer.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#10013;</span> Prayer
+    </a>
+    <a class="sb-link" href="comfort.html" onclick="closeSidebar()">
+      <span class="sb-icon">&#10047;</span> Comfort
+    </a>
+  </div>
+
+  <!-- Sidebar footer verse -->
+  <div class="sb-footer">
+    <p class="sb-footer-verse">Thy word is a lamp unto my feet, and a light unto my path.</p>
+    <span class="sb-footer-ref">Psalm 119:105</span>
+  </div>
+</aside>
+<div class="main-content">
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Life&rsquo;s Moments, <span>God&rsquo;s Word</span></a>
+    <nav><ul>
+      <li><a href="prayer.html">Prayer</a></li>
+      <li><a href="comfort.html">Comfort</a></li>
+      <li><a href="devotion.html">Devotion</a></li>
+      <li><a href="topics.html#emotions">Emotions</a></li>
+      <li><a href="topics.html#situations">Situations</a></li>
+      <li><a href="topics.html#topics">Topics</a></li>
+      <li><a href="topics.html#seniors">Twilight Season</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main class="sanctuary-content" id="sanctuary">
+<section class="sanc-hero">
+<div class="sanc-hero-inner"><p class="sanc-eyebrow">A place for your soul to rest</p><h1>Spiritual Sanctuary</h1><p class="sanc-hero-lead">Come as you are. Rest in His presence. Find strength in His Word.</p><a class="sanc-primary" href="#daily">Begin a moment of rest</a></div>
 </section>
-<section class="section daily" id="daily" aria-labelledby="daily-heading">
-<div class="section-label">Today's Scripture</div><h2 id="daily-heading">A word to carry with you</h2>
-<blockquote id="verse">“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”</blockquote><p id="reference" class="reference">Matthew 11:28</p><p class="translation">King James Version</p>
-<div class="reflection"><h3>A moment to reflect</h3><p id="reflection">What burden can you entrust to the Lord today?</p></div>
+<section class="sanc-section sanc-daily" id="daily" aria-labelledby="daily-heading">
+<div class="sanc-section-label">Today's Scripture</div><h2 id="daily-heading">A word to carry with you</h2>
+<blockquote id="verse">“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”</blockquote><p id="reference" class="sanc-reference">Matthew 11:28</p><p class="sanc-translation">King James Version</p>
+<div class="sanc-reflection"><h3>A moment to reflect</h3><p id="reflection">What burden can you entrust to the Lord today?</p></div>
 </section>
-<section class="section prayer" aria-labelledby="quiet-heading">
-<div><p class="section-label">A quiet moment</p><h2 id="quiet-heading">Quiet prayer</h2><p>Choose a few minutes to be still before God. You do not need to say anything.</p><p class="scripture-note">“Be still, and know that I am God:” — Psalm 46:10 (KJV)</p></div>
-<div class="timer-box"><label for="duration">Minutes of silence</label><select id="duration"><option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option></select><div class="time" id="time" role="timer" aria-live="off">05:00</div><p id="timer-status" role="status">Ready when you are.</p><div class="timer-actions"><button class="primary" id="start">Begin</button><button class="secondary" id="reset">Reset</button></div></div>
+<section class="sanc-section sanc-prayer" aria-labelledby="quiet-heading">
+<div><p class="sanc-section-label">A quiet moment</p><h2 id="quiet-heading">Quiet prayer</h2><p>Choose a few minutes to be still before God. You do not need to say anything.</p><p class="sanc-scripture-note">“Be still, and know that I am God:” — Psalm 46:10 (KJV)</p></div>
+<div class="sanc-timer-box"><label for="duration">Minutes of silence</label><select id="duration"><option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option></select><div class="sanc-time" id="time" role="timer" aria-live="off">05:00</div><p id="timer-status" role="status">Ready when you are.</p><div class="sanc-timer-actions"><button class="sanc-primary" id="start">Begin</button><button class="sanc-secondary" id="reset">Reset</button></div></div>
 </section>
-<section class="section prayers" aria-label="Explore prayers"><article><h2>Morning prayer</h2><p>Lord, thank You for this new day. Guide my thoughts, words, and steps. Help me to seek Your kingdom first and trust Your care. Amen.</p></article><article><h2>Evening prayer</h2><p>Father, I give You the burdens of this day. Thank You for Your faithfulness. Let me rest in Your peace and renew my heart for tomorrow. Amen.</p></article></section>
-<section class="section music"><img src="/assets/img/curtain-of-sky-cover.jpg" alt="Curtain of Sky album cover" loading="lazy"><div><p class="section-label">Music & reflection</p><h2>Peaceful music</h2><p>Listen at your own pace to Tea’s mountain-lake ballads, then return to quiet reflection. Music never starts automatically.</p><a class="secondary" href="/#music-notice">Listen to the music collection</a></div></section>
-<section class="section journey"><h2>Continue your journey</h2><div class="journey-links"><a href="/#home-start">Search Scripture</a><a href="/devotion.html">Read a devotion</a><a href="/prayer.html">Explore prayers</a><a href="/comfort.html">Find comfort</a></div><details><summary>Explore all resources</summary><nav aria-label="Explore all resources"><a href="/#home-start">Search Verses</a><a href="/topics.html#emotions">Emotions</a><a href="/topics.html#situations">Situations</a><a href="/topics.html#topics">Topics</a><a href="/topics.html#seniors">Twilight Season</a><a href="/gallery.html">Gallery</a><a href="/ai-playground.html">AI Playground</a><a href="/missions.html">Missions</a><a href="/living-word.html">Living the Word</a><a href="/devotion.html">Devotion</a><a href="/prayer.html">Prayer</a><a href="/comfort.html">Comfort</a></nav></details></section>
-</main><footer><p>You are welcome here, just as you are.</p><a href="/">Life’s Moments, God’s Word</a></footer>
+<section class="sanc-section sanc-prayers" aria-label="Explore prayers"><article><h2>Morning prayer</h2><p>Lord, thank You for this new day. Guide my thoughts, words, and steps. Help me to seek Your kingdom first and trust Your care. Amen.</p></article><article><h2>Evening prayer</h2><p>Father, I give You the burdens of this day. Thank You for Your faithfulness. Let me rest in Your peace and renew my heart for tomorrow. Amen.</p></article></section>
+<section class="sanc-section sanc-music"><img src="/assets/img/curtain-of-sky-cover.jpg" alt="Curtain of Sky album cover" loading="lazy"><div><p class="sanc-section-label">Music & reflection</p><h2>Peaceful music</h2><p>Listen at your own pace to Tea’s mountain-lake ballads, then return to quiet reflection. Music never starts automatically.</p><a class="sanc-secondary" href="/#music-notice">Listen to the music collection</a></div></section>
+<section class="sanc-section sanc-journey"><h2>Continue your journey</h2><div class="sanc-journey-links"><a href="/#home-start">Search Scripture</a><a href="/devotion.html">Read a devotion</a><a href="/prayer.html">Explore prayers</a><a href="/comfort.html">Find comfort</a></div></section>
+</main>
+<footer>
+  <span class="footer-logo">Life&rsquo;s Moments, <span>God&rsquo;s Word</span></span>
+  <p class="footer-nav">
+    <a data-sanctuary-link href="/sanctuary.html">Spiritual Sanctuary</a> &nbsp;&middot;&nbsp;
+    <a href="prayer.html">Prayer</a> &nbsp;&middot;&nbsp;
+    <a href="comfort.html">Comfort</a> &nbsp;&middot;&nbsp;
+    <a href="devotion.html">Devotion</a> &nbsp;&middot;&nbsp;
+    <a href="topics.html#emotions">Emotions</a> &nbsp;&middot;&nbsp;
+    <a href="topics.html#situations">Situations</a> &nbsp;&middot;&nbsp;
+    <a href="topics.html#topics">Topics</a> &nbsp;&middot;&nbsp;
+    <a href="topics.html#seniors">Twilight Season</a> &nbsp;&middot;&nbsp;
+    <a href="gallery.html">Gallery</a> &nbsp;&middot;&nbsp;
+    <a href="ai-playground.html">AI Playground</a> &nbsp;&middot;&nbsp;
+    <a href="missions.html">Missions</a> &nbsp;&middot;&nbsp;
+    <a href="living-word.html">Living the Word</a>
+  </p>
+  <p class="footer-esv">Scripture in the Spiritual Sanctuary is from the King James Version (KJV).</p>
+  <p style="margin-top:10px;font-size:13px;color:rgba(255,255,255,.58);font-style:normal;">Created by Tea Park</p>
+  <p style="margin-top:8px;font-size:13px;font-style:normal;"><a id="footer-email-link" href="mailto:teapark40@gmail.com" style="color:#f4d889;text-decoration:none;">teapark40@gmail.com</a></p>
+  <p style="margin-top:16px;font-size:12px">&copy; 2026 Life&rsquo;s Moments, God&rsquo;s Word. All Rights Reserved.</p>
+</footer>
 <noscript><p>JavaScript is needed for the prayer timer and daily rotation; the Scripture and prayers above remain available.</p></noscript>
-</body></html>
+</div>
+<script>
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('open');document.getElementById('sb-toggle').setAttribute('aria-expanded','false');}
+function toggleSidebar(){const sidebar=document.getElementById('sidebar');const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);document.getElementById('sb-overlay').classList.toggle('open',open);document.getElementById('sb-toggle').setAttribute('aria-expanded',String(open));}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSidebar();});
+</script>
+</body>
+</html>
