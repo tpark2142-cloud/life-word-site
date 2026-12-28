@@ -22,6 +22,7 @@
     ['manus','Manus AI',['ask'],'https://manus.im/','Multi-step task assistance','여러 단계의 작업 지원'],
     ['deepseek','DeepSeek',['ask'],'https://chat.deepseek.com/','Reasoning, math and coding','추론, 수학, 코딩'],
     ['meta','Meta AI',['ask','design'],'https://www.meta.ai/','Chat and image ideas','대화와 이미지 아이디어'],
+    ['muse','Muse (by Meta)',['ask'],'https://muse.ai/','Personal AI agent for everyday tasks and planning','일상 업무와 계획을 돕는 개인 AI 에이전트'],
     ['notebook','NotebookLM',['write'],'https://notebooklm.google/','Study and summarize your sources','자료를 바탕으로 학습 및 요약'],
     ['studio','Google AI Studio',['ask'],'https://aistudio.google.com/','Advanced prompt experiments','고급 프롬프트 실험'],
     ['ideogram','Ideogram',['design'],'https://ideogram.ai/','Images and poster lettering','이미지와 포스터 글자 디자인'],
