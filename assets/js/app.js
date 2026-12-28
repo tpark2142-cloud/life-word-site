@@ -3887,3 +3887,64 @@ applyHomepageDailyMeditation();
 });
 
 
+
+/* Sidebar category selection: one teal marker, no colored heading background. */
+(function () {
+  function setupSidebarGroups() {
+    const group = document.querySelector('.sidebar .sb-group');
+    if (!group || group.dataset.groupSelectionReady === '1') return;
+    const labels = Array.from(group.querySelectorAll(':scope > .sb-group-label'));
+    if (labels.length !== 3) return;
+    group.dataset.groupSelectionReady = '1';
+    const page = location.pathname.replace(/^\/ko(?=\/|$)/, '').replace(/\/index\.html$/, '/');
+    const pageKey = page || '/';
+    const storageKey = 'lifemoment.sidebar.group';
+    function initialIndex() {
+      const name = pageKey.split('/').pop();
+      if (['gallery.html','ai-playground.html','missions.html','living-word.html'].includes(name)) return 1;
+      if (['devotion.html','prayer.html','comfort.html'].includes(name)) return 2;
+      if (/^#(?:gallery|ai-summary|missions|living-word|english-word)/.test(location.hash)) return 1;
+      return 0;
+    }
+    function select(index, remember) {
+      labels.forEach((label, i) => {
+        label.classList.toggle('is-group-active', i === index);
+        label.setAttribute('aria-pressed', String(i === index));
+      });
+      if (remember) {
+        try { sessionStorage.setItem(storageKey, JSON.stringify({page:pageKey,index})); } catch (_) {}
+      }
+    }
+    let active = initialIndex();
+    try {
+      const previous = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+      if (previous && previous.page === pageKey && Number.isInteger(previous.index) && previous.index >= 0 && previous.index < labels.length) active = previous.index;
+    } catch (_) {}
+    labels.forEach((label, index) => {
+      label.setAttribute('role', 'button');
+      label.setAttribute('tabindex', '0');
+      label.addEventListener('click', () => select(index, true));
+      label.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          select(index, true);
+        }
+      });
+    });
+    // A child menu click selects its category while preserving its normal action.
+    let index = -1;
+    for (const child of group.children) {
+      if (labels.includes(child)) index++;
+      else if (index >= 0 && child.classList.contains('sb-link')) {
+        const currentIndex = index;
+        child.addEventListener('click', () => {
+          select(currentIndex, false);
+          try { sessionStorage.removeItem(storageKey); } catch (_) {}
+        });
+      }
+    }
+    select(active, false);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupSidebarGroups, {once:true});
+  else setupSidebarGroups();
+})();
