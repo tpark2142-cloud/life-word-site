@@ -1,7 +1,7 @@
 {
   "name": "Life's Moments, God's Word",
   "short_name": "Life's Moments",
-  "description": "Bible verses, devotion, prayer, comfort, guestbook, and faith resources in English and Korean.",
+  "description": "Bible verses, devotion, prayer, comfort, and faith resources in English and Korean.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

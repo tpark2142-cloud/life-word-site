@@ -13,7 +13,7 @@ gtag('config', 'G-2SJCBS84VD');
 </script>
 <title>Living the Word | Life's Moments, God's Word</title>
 <meta name="description" content="Explore original teaching, audio, articles, lessons, and devotional resources."/>
-<meta name="keywords" content="Bible verses, Christian devotion, prayer, comfort, AI search, Christian podcast, Bible PowerPoint, faith journal, fellowship, guest book"/>
+<meta name="keywords" content="Bible verses, Christian devotion, prayer, comfort, AI search, Christian podcast, Bible PowerPoint, faith journal"/>
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
 <link rel="canonical" href="https://www.lifemoment.site/living-word.html"/>
 <meta property="og:type" content="website"/>
@@ -105,9 +105,6 @@ gtag('config', 'G-2SJCBS84VD');
     <a class="sb-link" href="living-word.html" onclick="closeSidebar()">
       <span class="sb-icon">&#127908;</span> Living the Word
     </a>
-    <a class="sb-link" href="guestbook.html" onclick="closeSidebar()">
-      <span class="sb-icon">&#128172;</span> Guestbook
-    </a>
 
     <div class="sb-divider"></div>
     <span class="sb-group-label">More</span>
@@ -177,7 +174,6 @@ gtag('config', 'G-2SJCBS84VD');
   <div class="hero-quick" aria-label="Quick start links">
     <a class="hero-quick-btn" id="hero-quick-search" href="#" onclick="document.getElementById('hero-input').focus();return false;">Search Verses</a>
     <a class="hero-quick-btn" id="hero-quick-living" href="#living-word">Living the Word</a>
-    <a class="hero-quick-btn" id="hero-quick-guestbook" href="#fellowship">Guestbook</a>
   </div>
 
   <div class="hero-search">
@@ -1100,50 +1096,6 @@ gtag('config', 'G-2SJCBS84VD');
   </div>
 </section>
 
-<!-- FELLOWSHIP CORNER -->
-<section class="section" id="fellowship">
-  <p class="s-lbl">Community</p>
-  <h2 class="s-title">Guestbook</h2>
-  <p class="s-intro">Welcome to the Guestbook. This is a warm and peaceful space where you can share a prayer request, a word of encouragement, a short testimony, or a message of faith. May we comfort, strengthen, and bless one another in God's love.</p>
-  <div class="guestbook-shell">
-    <div class="guestbook-column">
-    <div class="guestbook-form-card">
-      <p class="guestbook-kicker">Leave a Note</p>
-      <div class="guestbook-field">
-        <label for="guestbook-name">Name</label>
-        <input id="guestbook-name" type="text" maxlength="50" placeholder="Your name">
-      </div>
-      <div class="guestbook-field">
-        <label for="guestbook-message">Message</label>
-        <textarea id="guestbook-message" maxlength="500" placeholder="Write a short comment..."></textarea>
-      </div>
-      <div class="guestbook-emoji-tools" aria-label="Guestbook quick emoji">
-        <span class="guestbook-emoji-label">Quick Emoji</span>
-        <div class="guestbook-emoji-row">
-          <button class="guestbook-emoji-btn" type="button" onclick="appendGuestbookEmoji('🙏')" aria-label="Add praying hands emoji">🙏</button>
-          <button class="guestbook-emoji-btn" type="button" onclick="appendGuestbookEmoji('❤️')" aria-label="Add heart emoji">❤️</button>
-          <button class="guestbook-emoji-btn" type="button" onclick="appendGuestbookEmoji('😊')" aria-label="Add smile emoji">😊</button>
-          <button class="guestbook-emoji-btn" type="button" onclick="appendGuestbookEmoji('✨')" aria-label="Add sparkle emoji">✨</button>
-          <button class="guestbook-emoji-btn" type="button" onclick="appendGuestbookEmoji('👍')" aria-label="Add thumbs up emoji">👍</button>
-        </div>
-      </div>
-      <div class="guestbook-actions">
-        <button class="ai-submit" type="button" onclick="submitGuestbookEntry()">Post to Guestbook</button>
-      </div>
-      <p class="guestbook-note">Messages posted here are stored online and shared with visitors on the English page.</p>
-    </div>
-    <div class="guestbook-empty" id="guestbook-empty">No guestbook messages yet. Be the first to leave encouragement.</div>
-    <div class="guestbook-list guestbook-list-under-form" id="guestbook-list-left"></div>
-    </div>
-    <div class="guestbook-list-card" id="guestbook-list-card">
-      <p class="guestbook-kicker">Guestbook Messages</p>
-      <div class="guestbook-list" id="guestbook-list"></div>
-    </div>
-  </div>
-  <div class="section-return">
-    <a class="section-return-btn" id="guestbook-back-btn" href="#home-start">Back to Start</a>
-  </div>
-</section>
 <!-- FOOTER -->
 <footer>
   <span class="footer-logo">Life&rsquo;s Moments, <span>God&rsquo;s Word</span></span>
@@ -1156,7 +1108,6 @@ gtag('config', 'G-2SJCBS84VD');
     <a href="ai-playground.html">AI Playground</a> &nbsp;&middot;&nbsp;
     <a href="missions.html">Missions</a> &nbsp;&middot;&nbsp;
     <a href="living-word.html">Living the Word</a> &nbsp;&middot;&nbsp;
-    <a href="guestbook.html">Guestbook</a> &nbsp;&middot;&nbsp;
     <a href="devotion.html">Devotion</a> &nbsp;&middot;&nbsp;
     <a href="prayer.html">Prayer</a> &nbsp;&middot;&nbsp;
     <a href="comfort.html">Comfort</a>
@@ -1200,7 +1151,7 @@ window.applyPageLanguage=function(lang){
   const text=lang==='ko'
     ? {
         sidebarGroups:['성경 검색','갤러리','더 보기'],
-        sidebarLinks:['성경 검색','감정','상황','주제','황혼의 계절','갤러리','AI 놀이터','영어와 말씀','전도','말씀대로 살기','방명록','묵상','기도','위로'],
+        sidebarLinks:['성경 검색','감정','상황','주제','황혼의 계절','갤러리','AI 놀이터','영어와 말씀','전도','말씀대로 살기','묵상','기도','위로'],
         sidebarVerse:'“주의 말씀은 내 발에 등이요 내 길에 빛이니이다.”',
         sidebarRef:'시편 119:105',
         nav:['감정','상황','주제','황혼 시절','묵상','기도','위로'],
@@ -1213,7 +1164,7 @@ window.applyPageLanguage=function(lang){
         backToStart:'처음으로 돌아가기',
         heroPlaceholder:'검색: 슬픔, 두려움, 질병, 소망, 용서, 결혼…',
         heroButton:'성경 검색',
-        heroQuick:['성경 찾기','말씀대로 살기','방명록'],
+        heroQuick:['성경 찾기','말씀대로 살기'],
         pathways:{
           kicker:'조금 더 머무는 시간',
           title:'묵상, 기도, 위로로 더 깊이 머물러 보세요.',
@@ -1268,15 +1219,14 @@ window.applyPageLanguage=function(lang){
         aiToolDescs:['일반 질문과 이어지는 대화','출처가 보이는 자료 검색','빠른 Google 스타일 도움','Microsoft 검색과 일상 도움','프라이버시 중심 검색','글쓰기, 요약, 부드러운 표현','실시간 질문과 최신 이슈 탐색','검색과 콘텐츠 도구 모음','다국어 요약과 자료 탐색','간단한 문장으로 음악 아이디어 만들기','카드, 포스터, 소셜 디자인 만들기','목소리와 나레이션 만들기','영상과 움직임 AI 실험','자료와 문서를 정리하는 학습 도구','Gemini 모델을 시험하는 Google AI 실험실'],
         missions:['전도 자료','전도','복음을 더 쉽게 전할 수 있도록 돕는 전도 자료와 성경 읽기표를 살펴보세요. 구원의 메시지를 나누고, 말씀을 꾸준히 읽도록 돕는 자료입니다.','영원한 생명으로 인도하는 하나님의 다리','Majestic Media의 영문 전도 자료로, 개인 전도와 나눔에 활용할 수 있도록 복음을 시각적으로 분명하게 전합니다.','이 자료는 새 탭에서 열리므로 홈 페이지를 그대로 두고 읽거나 인쇄 자료로 활용할 수 있습니다.','영문 전도지 열기','성경 읽기표','M’Cheyne 성경 읽기표','매일 정해진 본문을 따라 구약과 신약을 함께 읽으며, 한 해 동안 말씀을 꾸준히 묵상하도록 돕는 성경 읽기표입니다. 개인 경건 시간, 가정 예배, 전도 후 양육 자료로 활용해 보세요.','성경 읽기표 열기'],
         living:['원본 가르침 콘텐츠','말씀대로 살기','팟캐스트, 글, 파워포인트 강의, 묵상 글을 통해 믿음 안에서 계속 자라가도록 돕는 공개 자료실입니다.','아직 게시된 Living the Word 글이 없습니다.'],
-        fellowship:['공동체','방명록','방명록에 오신 것을 환영합니다. 이곳은 기도 제목, 위로의 말, 짧은 간증, 믿음의 나눔을 함께 나눌 수 있는 따뜻하고 평안한 공간입니다. 하나님의 사랑 안에서 서로를 위로하고, 격려하고, 축복하는 자리가 되기를 바랍니다.','메모 남기기','이름','메시지','짧은 댓글을 남겨 주세요...','메시지 남기기','아직 방명록 메시지가 없습니다. 첫 번째 메시지를 남겨 보세요.','여기에 남긴 글은 온라인으로 저장되며 한국어 페이지 방문자들과 함께 보입니다.','빠른 이모지'],
-        footerLinks:['감정','상황','주제','황혼의 계절','갤러리','AI 놀이터','전도','말씀대로 살기','방명록','묵상','기도','위로'],
+        footerLinks:['감정','상황','주제','황혼의 계절','갤러리','AI 놀이터','전도','말씀대로 살기','묵상','기도','위로'],
         footerEsv:'모든 성경 구절은 King James Version과 English Standard Version (ESV)에서 인용했습니다. 원문에 충실하고, 읽기 쉽고 품위 있는 번역으로 널리 사용됩니다.',
         createdBy:'Created by Tea Park',
         copyright:'© 2026 Life’s Moments, God’s Word. All Rights Reserved.'
       }
     : {
         sidebarGroups:['Bible Search','Gallery','More'],
-        sidebarLinks:['Search Verses','Emotions','Situations','Topics','Twilight Season','Gallery','AI Playground','English & Bible','Missions','Living the Word','Guestbook','Devotion','Prayer','Comfort'],
+        sidebarLinks:['Search Verses','Emotions','Situations','Topics','Twilight Season','Gallery','AI Playground','English & Bible','Missions','Living the Word','Devotion','Prayer','Comfort'],
         sidebarVerse:'“Thy word is a lamp unto my feet, and a light unto my path.”',
         sidebarRef:'Psalm 119:105',
         nav:['Emotions','Situations','Topics','Twilight Season','Devotion','Prayer','Comfort'],
@@ -1289,7 +1239,7 @@ window.applyPageLanguage=function(lang){
         backToStart:'Back to Start',
         heroPlaceholder:'Search: grief, fear, sick, hope, forgive, marriage…',
         heroButton:'Search Bible',
-        heroQuick:['Search Verses','Living the Word','Guestbook'],
+        heroQuick:['Search Verses','Living the Word'],
         pathways:{
           kicker:'Stay a While',
           title:'Go deeper with Devotion, Prayer, and Comfort.',
@@ -1344,8 +1294,7 @@ window.applyPageLanguage=function(lang){
         aiToolDescs:['General questions and follow-up conversation','Research with sources','Quick Google-style help','Microsoft search and everyday help','Privacy-focused search','Writing, summaries, and gentle wording','Real-time questions and current topics','Search and content tools in one place','Multilingual summaries and source browsing','Music ideas from simple prompts','Cards, posts, flyers, and simple designs','Voice and narration generation','Video and motion AI experiments','Research and learning with documents','Google Gemini model playground'],
         missions:['Outreach','Missions','Explore gospel outreach resources and a Bible reading plan that can help you share salvation clearly and encourage steady Scripture reading.','God’s Bridge to Eternal Life','An evangelism resource from Majestic Media that presents the gospel in a clear, visual way for personal sharing and outreach.','This external page opens in a new tab so you can read, share, or print the tract while keeping your home page easy to return to.','Open English Tract','Bible Reading Plan','M’Cheyne Bible Reading Plan','A daily Bible reading schedule that helps readers walk through the Old and New Testaments with steady, prayerful discipline throughout the year. It can be used for personal devotion, family worship, or follow-up after outreach.','Open Bible Reading Plan'],
         living:['Original Teaching Content','Living the Word','A public library for your podcasts, articles, PowerPoint teachings, and journal writing so people can keep growing in faith through your original content.','No Living the Word posts are published yet.'],
-        fellowship:['Community','Guestbook','Welcome to the Guestbook. This is a warm and peaceful space where you can share a prayer request, a word of encouragement, a short testimony, or a message of faith. May we comfort, strengthen, and bless one another in God\'s love.','Leave a Note','Name','Message','Write a short comment...','Post Message','No guestbook messages yet. Be the first to leave a note.','Messages posted here are stored online and shared with visitors on the English page.','Quick Emoji'],
-        footerLinks:['Emotions','Situations','Topics','Twilight Season','Gallery','AI Playground','Missions','Living the Word','Guestbook','Devotion','Prayer','Comfort'],
+        footerLinks:['Emotions','Situations','Topics','Twilight Season','Gallery','AI Playground','Missions','Living the Word','Devotion','Prayer','Comfort'],
         footerEsv:'All verses are from the King James and English Standard Version (ESV) — known for accuracy to the original texts and readable, dignified prose. Published in 2001 and widely used in churches and Bible study worldwide.',
         createdBy:'Created by Tea Park',
         copyright:'© 2026 Life’s Moments, God’s Word. All Rights Reserved.'
@@ -1511,12 +1460,10 @@ window.applyPageLanguage=function(lang){
   setText('#hero-guide', text.heroGuide);
   setText('#results-back-btn', text.backToStart);
   setText('#living-back-btn', text.backToStart);
-  setText('#guestbook-back-btn', text.backToStart);
   setPlaceholder('#hero-input', text.heroPlaceholder);
   setText('.search-wrap button.go', text.heroButton);
   setText('#hero-quick-search', text.heroQuick[0]);
   setText('#hero-quick-living', text.heroQuick[1]);
-  setText('#hero-quick-guestbook', text.heroQuick[2]);
   setText('#pathways-kicker', text.pathways.kicker);
   setText('#pathways-title', text.pathways.title);
   setText('#pathways-copy', text.pathways.copy);
@@ -1712,18 +1659,6 @@ window.applyPageLanguage=function(lang){
   setText('#living-word .s-title', text.living[1]);
   setText('#living-word .s-intro', text.living[2]);
   setText('#living-word-empty', text.living[3]);
-  setText('#fellowship .s-lbl', text.fellowship[0]);
-  setText('#fellowship .s-title', text.fellowship[1]);
-  setText('#fellowship .s-intro', text.fellowship[2]);
-  setText('#fellowship .guestbook-kicker', text.fellowship[3]);
-  setText('label[for="guestbook-name"]', text.fellowship[4]);
-  setText('label[for="guestbook-message"]', text.fellowship[5]);
-  setPlaceholder('#guestbook-name', text.fellowship[4]);
-  setPlaceholder('#guestbook-message', text.fellowship[6]);
-  setText('#fellowship button[onclick="submitGuestbookEntry()"]', text.fellowship[7]);
-  setText('#guestbook-empty', text.fellowship[8]);
-  setText('.guestbook-note', text.fellowship[9]);
-  setText('.guestbook-emoji-label', text.fellowship[10]);
   setList('footer .footer-nav a', text.footerLinks);
   setText('.footer-esv', text.footerEsv);
   setText('footer p[style*="font-size:13px"]', text.createdBy);
@@ -1808,7 +1743,7 @@ window.closePopularBiblePage = function(){
   }
 };
 </script>
-<script src="assets/js/app.js?v=20261114b"></script>
+<script src="assets/js/app.js?v=20261227a"></script>
 <script src="assets/js/lang.js?v=20260815c"></script>
 <script src="assets/js/pwa.js?v=20260606b"></script>
 

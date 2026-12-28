@@ -1,7 +1,6 @@
 ﻿const ADMIN_PASSWORD = 'TeaPark2026';
 const ADMIN_SESSION_KEY = 'lifeword.galleryAdmin.auth';
 const STORAGE_GALLERY = 'lifeword.travelGallery.v2';
-const STORAGE_GUESTBOOK = 'lifeword.guestbook.v1';
 const STORAGE_LIVING = 'lifeword.livingWord.v1';
 const LIVING_ARTICLE_TEXT_LIMIT = 50000;
 const STORAGE_HOMEPAGE_VISITS = 'lifeword.homepageVisits.v1';
@@ -76,18 +75,15 @@ const DEFAULT_LIVING_ITEMS = [
 ];
 
 let galleryItems = normalizeGalleryItems(loadStoredItems(STORAGE_GALLERY, DEFAULT_GALLERY_ITEMS));
-let guestbookEntries = normalizeGuestbookEntries(loadStoredItems(STORAGE_GUESTBOOK, []));
 let galleryFeedbackAdminEntries = [];
 let livingWordItems = normalizeLivingWordItems(loadStoredItems(STORAGE_LIVING, DEFAULT_LIVING_ITEMS));
 let galleryPendingImage = '';
 let galleryPreviewValid = false;
 let livingPendingMedia = { src:'', kind:'', mime:'', name:'' };
-const GUESTBOOK_EMOJI_CHOICES = ['🙏','❤️','😊','✨','👍','🎉'];
 const GALLERY_FEEDBACK_ADMIN_EMOJIS = ['🙏','❤️','😊','✨','👍','🎉','🌿','✝️'];
 const supabaseClient = window.supabase && SUPABASE_PROJECT_URL && SUPABASE_PUBLISHABLE_KEY
   ? window.supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_PUBLISHABLE_KEY)
   : null;
-let guestbookUsesSupabase = Boolean(supabaseClient);
 
 const loginCard = document.getElementById('login-card');
 const dashboard = document.getElementById('admin-dashboard');
@@ -266,7 +262,6 @@ async function refreshData(){
   await Promise.all([
     loadGalleryAdminItems(),
     loadLivingAdminItems(),
-    loadGuestbookAdminEntries(),
     loadGalleryFeedbackAdminEntries()
   ]);
   renderGalleryFeedbackAdminEntries();
@@ -456,56 +451,6 @@ async function saveGalleryReactionIcons(){
   }
 }
 
-async function loadGuestbookAdminEntries(){
-  if (!supabaseClient || !guestbookUsesSupabase) {
-    guestbookEntries = normalizeGuestbookEntries(loadStoredItems(STORAGE_GUESTBOOK, []));
-    renderGuestbookAdminList();
-    return;
-  }
-
-  try {
-    let data = null;
-    let error = null;
-    ({ data, error } = await supabaseClient
-      .from('guestbook_entries')
-      .select('id, name, message, language, created_at, is_visible, reaction_emoji, reply_text')
-      .eq('is_visible', true)
-      .order('created_at', { ascending: false }));
-    if (error) {
-      ({ data, error } = await supabaseClient
-        .from('guestbook_entries')
-        .select('id, name, message, language, created_at, is_visible')
-        .eq('is_visible', true)
-        .order('created_at', { ascending: false }));
-    }
-
-    if (error) throw error;
-
-    guestbookEntries = normalizeGuestbookEntries((data || []).map(entry => ({
-      id: `gb-${entry.id}`,
-      name: entry.name || '',
-      message: entry.message || '',
-      language: entry.language === 'ko' ? 'ko' : 'en',
-      reactionEmoji: entry.reaction_emoji || '',
-      replyText: entry.reply_text || '',
-      createdAt: entry.created_at || new Date().toISOString()
-    })));
-    renderGuestbookAdminList();
-  } catch (error) {
-    const fallbackEntries = normalizeGuestbookEntries(loadStoredItems(STORAGE_GUESTBOOK, []));
-    guestbookEntries = fallbackEntries;
-    renderGuestbookAdminList();
-    if (!fallbackEntries.length) {
-      const list = document.getElementById('guestbook-admin-list');
-      if (list) {
-        list.innerHTML = `<div class="admin-empty">Guestbook messages could not be loaded from Supabase.<br><br>${escapeHtml(formatSupabaseError(error))}</div>`;
-      }
-    } else {
-      alert(`Supabase could not load Fellowship Corner messages. Showing browser-saved messages instead.\n\n${formatSupabaseError(error)}`);
-    }
-  }
-}
-
 async function loadGalleryAdminItems(){
   if (!supabaseClient) {
     galleryItems = normalizeGalleryItems(loadStoredItems(STORAGE_GALLERY, DEFAULT_GALLERY_ITEMS));
@@ -597,15 +542,6 @@ function normalizeGalleryItems(items){
     language: item && item.language === 'ko' ? 'ko' : 'en',
     title: item && item.title ? String(item.title).replace(/[*＊﹡✱✲✳✴⁎∗]/g,'').trim() : '',
     caption: item && item.caption ? String(item.caption).replace(/[*＊﹡✱✲✳✴⁎∗]/g,'').trim() : ''
-  }));
-}
-
-function normalizeGuestbookEntries(items){
-  return (Array.isArray(items) ? items : []).map(item => ({
-    ...item,
-    language: item && item.language === 'ko' ? 'ko' : 'en',
-    reactionEmoji: item && item.reactionEmoji ? String(item.reactionEmoji) : '',
-    replyText: item && item.replyText ? String(item.replyText) : ''
   }));
 }
 
@@ -986,91 +922,9 @@ window.removeGallery = async function(id){
   clearGalleryForm();
 };
 
-function renderGuestbookAdminList(){
-  const list = document.getElementById('guestbook-admin-list');
-  if (!list) return;
-  if (!guestbookEntries.length) {
-    list.innerHTML = '<div class="admin-empty">No guestbook messages have been posted yet.</div>';
-    return;
-  }
-
-  list.innerHTML = guestbookEntries.map(entry => `
-    <article class="admin-item" style="grid-template-columns:1fr;">
-      <div>
-        <h3>${escapeHtml(entry.name || 'Guest')}</h3>
-        <p>${escapeHtml(entry.message || '')}</p>
-        <p class="admin-meta">${escapeHtml(entry.language === 'ko' ? 'Korean Site' : 'English Site')} &middot; ${formatGuestbookDate(entry.createdAt)}</p>
-        ${entry.reactionEmoji ? `<p class="admin-meta">Guest Emoji: ${escapeHtml(entry.reactionEmoji)}</p>` : ''}
-        ${entry.replyText ? `<div class="admin-reply-preview"><strong>Current Reply</strong><div>${escapeHtml(entry.replyText)}</div></div>` : ''}
-        <div class="admin-inline-field">
-          <label>Reply Emoji</label>
-          <div class="admin-emoji-row">
-            ${GUESTBOOK_EMOJI_CHOICES.map(emoji => `<button class="admin-emoji-chip" type="button" onclick="setGuestbookReplyEmoji('${entry.id}','${emoji.replace(/'/g, "\\'")}')">${emoji}</button>`).join('')}
-          </div>
-        </div>
-        <div class="admin-inline-field">
-          <label>Reply</label>
-          <textarea id="guestbook-reply-${entry.id}" placeholder="Write a short reply for this guestbook message...">${escapeHtml(entry.replyText || '')}</textarea>
-        </div>
-        <div class="admin-item-actions">
-          <button class="admin-btn primary" type="button" onclick="saveGuestbookResponse('${entry.id}')">Save Reply</button>
-          <button class="admin-btn secondary" type="button" onclick="clearGuestbookResponse('${entry.id}')">Clear Reply</button>
-          <button class="admin-btn danger" type="button" onclick="removeGuestbookEntry('${entry.id}')">Delete Message</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
-}
-
-window.setGuestbookReplyEmoji = function(id, emoji){
-  const input = document.getElementById(`guestbook-reply-${id}`);
-  if (!input || !emoji) return;
-  const current = input.value || '';
-  input.value = current ? `${current} ${emoji}` : emoji;
-  input.focus();
-};
-
-window.clearGuestbookResponse = async function(id){
-  const replyInput = document.getElementById(`guestbook-reply-${id}`);
-  if (replyInput) replyInput.value = '';
-  await saveGuestbookResponse(id);
-};
-
-window.saveGuestbookResponse = async function(id){
-  const entry = guestbookEntries.find(item => item.id === id);
-  if (!entry) return;
-  const replyInput = document.getElementById(`guestbook-reply-${id}`);
-  const replyText = (replyInput ? replyInput.value : '').trim().slice(0, 700);
-
-  if (supabaseClient && guestbookUsesSupabase) {
-    const numericId = String(id).startsWith('gb-') ? String(id).slice(3) : String(id);
-    try {
-      const { error } = await supabaseClient
-        .rpc('admin_update_guestbook_response', {
-          entry_id: Number(numericId),
-          emoji_value: entry.reactionEmoji || null,
-          reply_value: replyText || null
-        });
-      if (error) throw error;
-      await loadGuestbookAdminEntries();
-      return;
-    } catch (error) {
-      alert(`Supabase could not save this reply yet. Please run the guestbook reply SQL once, then try again.\n\n${formatSupabaseError(error)}`);
-      return;
-    }
-  }
-
-  guestbookEntries = guestbookEntries.map(item => item.id === id ? {
-    ...item,
-    replyText
-  } : item);
-  saveStoredItems(STORAGE_GUESTBOOK, guestbookEntries);
-  renderGuestbookAdminList();
-};
-
-function formatGuestbookDate(value){
+function formatContentDate(value){
   const date = value ? new Date(value) : new Date();
-  if (Number.isNaN(date.getTime())) return 'Recent message';
+  if (Number.isNaN(date.getTime())) return 'Recent date';
   return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
@@ -1267,28 +1121,6 @@ function renderVisitComparisonChart(containerId, buckets){
     `;
   }).join('');
 }
-
-window.removeGuestbookEntry = async function(id){
-  const entry = guestbookEntries.find(item => item.id === id);
-  if (!entry) return;
-  if (!confirm(`Delete the guestbook message from "${entry.name || 'Guest'}"?`)) return;
-  if (supabaseClient && guestbookUsesSupabase) {
-    const numericId = String(id).startsWith('gb-') ? String(id).slice(3) : String(id);
-    try {
-      const { error } = await supabaseClient
-        .rpc('admin_hide_guestbook_entry', { entry_id: Number(numericId) });
-      if (error) throw error;
-      await loadGuestbookAdminEntries();
-      return;
-    } catch (error) {
-      alert(`Supabase could not hide this guestbook message. Please refresh and try again.\n\n${formatSupabaseError(error)}`);
-      return;
-    }
-  }
-  guestbookEntries = guestbookEntries.filter(item => item.id !== id);
-  saveStoredItems(STORAGE_GUESTBOOK, guestbookEntries);
-  renderGuestbookAdminList();
-};
 
 function updateLivingSummaryCount(){
   const field = document.getElementById('living-summary');
@@ -1521,7 +1353,7 @@ function renderLivingAdminList(){
     <article class="admin-item" style="grid-template-columns:1fr;">
       <div>
         <h3>${escapeHtml(item.title || 'Untitled Entry')}</h3>
-        <p class="admin-meta">${escapeHtml(item.language === 'ko' ? 'Korean Site' : 'English Site')} &middot; ${escapeHtml(item.type || 'Article')}${item.createdAt ? ' &middot; ' + escapeHtml(formatGuestbookDate(item.createdAt)) : ''}</p>
+        <p class="admin-meta">${escapeHtml(item.language === 'ko' ? 'Korean Site' : 'English Site')} &middot; ${escapeHtml(item.type || 'Article')}${item.createdAt ? ' &middot; ' + escapeHtml(formatContentDate(item.createdAt)) : ''}</p>
         <p>${escapeHtml(item.summary || '')}</p>
         ${item.mediaKind ? `<p class="admin-meta">Media: ${escapeHtml(item.mediaKind)}${item.mediaName ? ' &middot; ' + escapeHtml(item.mediaName) : ''}</p>` : ''}
         <div class="admin-item-actions">

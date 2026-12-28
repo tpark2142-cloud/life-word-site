@@ -2127,7 +2127,6 @@ function runAiWorkspaceSearch(){
       +'<a class="ai-submit" href="#topics" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Topics</a>'
       +'<a class="ai-submit" href="#missions" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Missions</a>'
       +'<a class="ai-submit" href="#living-word" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Living the Word</a>'
-      +'<a class="ai-submit" href="#fellowship" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Guestbook</a>'
       +'<a class="ai-submit" href="#about" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Home Content</a>';
   }
 
@@ -3491,26 +3490,12 @@ function getHomepageVisitRemoteSessionKey(){
   return generated;
 }
 
-const GUESTBOOK_STORAGE='lifeword.guestbook.v1';
 const SUPABASE_PROJECT_URL='https://ytfjmlhfkgvdoifhknxq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_LBT8442LBjSc0ZOvaUxkFg_MIIBacTw';
-const DEFAULT_GUESTBOOK_ENTRIES=[
-  {
-    id:'gb1',
-    name:'A grateful visitor',
-    message:'Thank you for creating a peaceful place to find Bible verses and encouragement.',
-    language:'en',
-    reactionEmoji:'',
-    replyText:'',
-    createdAt:'2026-05-14T09:00:00.000Z'
-  }
-];
 
 const supabaseClient=window.supabase && SUPABASE_PROJECT_URL && SUPABASE_PUBLISHABLE_KEY
   ? window.supabase.createClient(SUPABASE_PROJECT_URL,SUPABASE_PUBLISHABLE_KEY)
   : null;
-let guestbookEntries=loadStoredItems(GUESTBOOK_STORAGE,DEFAULT_GUESTBOOK_ENTRIES);
-let guestbookUsesSupabase=Boolean(supabaseClient);
 const GALLERY_FEEDBACK_STORAGE='lifeword.galleryFeedback.v1';
 const GALLERY_FEEDBACK_ICON_SETTINGS_PATH='site-settings/gallery-feedback-icons.json';
 const DEFAULT_GALLERY_FEEDBACK_ICONS=['🙏','❤️','😊','✨','👍'].map(emoji=>({emoji,imagePath:'',useImage:false}));
@@ -3550,97 +3535,6 @@ async function loadGalleryFeedbackIconSettings(){
   }
 }
 
-async function loadGuestbookEntries(){
-  if(!supabaseClient){
-    guestbookEntries=normalizeGuestbookEntries(loadStoredItems(GUESTBOOK_STORAGE,DEFAULT_GUESTBOOK_ENTRIES));
-    renderGuestbook();
-    return;
-  }
-  try{
-    let data=null;
-    let error=null;
-    ({data,error}=await supabaseClient
-      .from('guestbook_entries')
-      .select('id,name,message,language,created_at,is_visible,reaction_emoji,reply_text')
-      .eq('is_visible',true)
-      .order('created_at',{ascending:false}));
-    if(error){
-      ({data,error}=await supabaseClient
-        .from('guestbook_entries')
-        .select('id,name,message,language,created_at,is_visible')
-        .eq('is_visible',true)
-        .order('created_at',{ascending:false}));
-    }
-    if(error)throw error;
-    guestbookEntries=normalizeGuestbookEntries((data||[]).map(entry=>({
-      id:'gb-'+String(entry.id),
-      name:entry.name||'',
-      message:entry.message||'',
-      language:entry.language==='ko'?'ko':'en',
-      reactionEmoji:entry.reaction_emoji||'',
-      replyText:entry.reply_text||'',
-      createdAt:entry.created_at||new Date().toISOString()
-    })));
-    renderGuestbook();
-  }catch(_error){
-    guestbookUsesSupabase=false;
-    guestbookEntries=normalizeGuestbookEntries(loadStoredItems(GUESTBOOK_STORAGE,DEFAULT_GUESTBOOK_ENTRIES));
-    renderGuestbook();
-  }
-}
-
-function renderGuestbook(){
-  const list=document.getElementById('guestbook-list');
-  const empty=document.getElementById('guestbook-empty');
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  if(!list||!empty)return;
-  if(!guestbookEntries.length){
-    list.innerHTML='';
-    empty.style.display='block';
-    return;
-  }
-  empty.style.display='none';
-  list.innerHTML=guestbookEntries.map(entry=>{
-    return '<article class="guestbook-entry">'
-      +'<div class="guestbook-entry-head">'
-      +'<div class="guestbook-entry-name">'+escapeHtml(entry.name||(lang==='ko'?'방문자':'Guest'))+'</div>'
-      +'<div class="guestbook-entry-date">'+formatGuestbookDate(entry.createdAt)+'</div>'
-      +'</div>'
-      +'<div class="guestbook-entry-message">'+escapeHtml(entry.message||'')+'</div>'
-      +'</article>';
-  }).join('');
-}
-
-function submitGuestbookEntry(){
-  const nameInput=document.getElementById('guestbook-name');
-  const messageInput=document.getElementById('guestbook-message');
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  if(!nameInput||!messageInput)return;
-  const name=(nameInput.value||'').trim();
-  const message=(messageInput.value||'').trim();
-  if(!name||!message){
-    alert(lang==='ko'?'이름과 메시지를 모두 입력해 주세요.':'Please enter both your name and your message.');
-    return;
-  }
-  guestbookEntries.unshift({
-    id:makeId('gb'),
-    name:name.slice(0,50),
-    message:message.slice(0,500),
-    createdAt:new Date().toISOString()
-  });
-  saveStoredItems(GUESTBOOK_STORAGE,guestbookEntries);
-  nameInput.value='';
-  messageInput.value='';
-  renderGuestbook();
-}
-
-function formatGuestbookDate(value){
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  const date=value?new Date(value):new Date();
-  if(Number.isNaN(date.getTime()))return lang==='ko'?'최근 메시지':'Recent Message';
-  return date.toLocaleDateString(lang==='ko'?'ko-KR':undefined,{year:'numeric',month:'short',day:'numeric'});
-}
-
 function getLocalizedPhotoCount(count){
   const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
   if(lang==='ko')return count+'개의 사진';
@@ -3672,17 +3566,7 @@ function normalizeGalleryItems(items){
     });
   }
 
-function normalizeGuestbookEntries(items){
-  return (Array.isArray(items) ? items : []).map(item => ({
-    ...item,
-    language: item && item.language === 'ko' ? 'ko' : 'en',
-    reactionEmoji: item && item.reactionEmoji ? String(item.reactionEmoji) : '',
-    replyText: item && item.replyText ? String(item.replyText) : ''
-  }));
-}
-
   galleryItems = normalizeGalleryItems(galleryItems);
-  guestbookEntries = normalizeGuestbookEntries(guestbookEntries);
 
   function buildGalleryCaptionHtml(item){
     const title=(item.title||'').trim();
@@ -3881,175 +3765,12 @@ function checkGalleryEmpty(countOverride){
   if(empty)empty.style.display=count===0?'block':'none';
 }
 
-const GUESTBOOK_PREVIEW_LIMIT=20;
-
-function getGuestbookPreview(message){
-  const text=String(message||'').trim();
-  if(text.length<=GUESTBOOK_PREVIEW_LIMIT){
-    return {preview:text,isLong:false};
-  }
-  return {preview:text.slice(0,GUESTBOOK_PREVIEW_LIMIT).trimEnd()+'...',isLong:true};
-}
-
-window.toggleGuestbookEntry=function(button){
-  const entry=button.closest('.guestbook-entry');
-  if(!entry)return;
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  const expanded=entry.classList.toggle('expanded');
-  button.textContent=expanded?(lang==='ko'?'접기':'Show Less'):(lang==='ko'?'전체 보기':'Read More');
-  button.setAttribute('aria-expanded',expanded?'true':'false');
-};
-
-window.toggleGuestbookReply=function(button){
-  const reply=button.closest('.guestbook-entry-reply');
-  if(!reply)return;
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  const expanded=reply.classList.toggle('expanded');
-  button.textContent=expanded?(lang==='ko'?'접기':'Show Less'):(lang==='ko'?'전체 보기':'Read More');
-  button.setAttribute('aria-expanded',expanded?'true':'false');
-};
-
-function renderGuestbook(){
-  const leftList=document.getElementById('guestbook-list-left');
-  const list=document.getElementById('guestbook-list');
-  const listCard=document.getElementById('guestbook-list-card');
-  const empty=document.getElementById('guestbook-empty');
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  const visibleEntries=guestbookEntries.filter(entry => (entry.language === 'ko' ? 'ko' : 'en') === lang);
-  const replyLabel=lang==='ko'?'운영자 답글':'Reply from Admin';
-  if(!list||!empty)return;
-  if(!visibleEntries.length){
-    if(leftList)leftList.innerHTML='';
-    list.innerHTML='';
-    if(listCard)listCard.style.display='none';
-    empty.style.display='block';
-    return;
-  }
-  empty.style.display='none';
-  if(listCard)listCard.style.display='block';
-  const buildGuestbookEntry=entry=>{
-    return '<article class="guestbook-entry">'
-      +'<div class="guestbook-entry-head">'
-      +'<div class="guestbook-entry-topline">'
-      +'<div class="guestbook-entry-name">'+escapeHtml(entry.name||(lang==='ko'?'방문자':'Guest'))+'</div>'
-      +(entry.reactionEmoji?'<div class="guestbook-entry-reaction" aria-label="Guestbook reaction">'+escapeHtml(entry.reactionEmoji)+'</div>':'')
-      +'</div>'
-      +'<div class="guestbook-entry-date">'+formatGuestbookDate(entry.createdAt)+'</div>'
-      +'</div>'
-      +'<div class="guestbook-entry-message">'+escapeHtml(entry.message||'')+'</div>'
-      +(entry.replyText?'<div class="guestbook-entry-reply"><span class="guestbook-entry-reply-label">'+escapeHtml(replyLabel)+'</span><div class="guestbook-entry-reply-text">'+escapeHtml(entry.replyText||'')+'</div></div>':'')
-      +'</article>';
-  };
-  const leftCount=leftList?Math.min(visibleEntries.length,Math.max(1,Math.ceil(visibleEntries.length/2)-1)):0;
-  const leftEntries=visibleEntries.slice(0,leftCount);
-  const rightEntries=visibleEntries.slice(leftCount);
-  if(leftList)leftList.innerHTML=leftEntries.map(buildGuestbookEntry).join('');
-  list.innerHTML=rightEntries.map(buildGuestbookEntry).join('');
-  if(listCard)listCard.style.display=rightEntries.length?'block':'none';
-}
-
-window.appendGuestbookEmoji=function(emoji){
-  const messageInput=document.getElementById('guestbook-message');
-  if(!messageInput||!emoji)return;
-  const current=messageInput.value||'';
-  messageInput.value=current ? `${current} ${emoji}` : emoji;
-  messageInput.focus();
-};
-
-function submitGuestbookEntry(){
-  const nameInput=document.getElementById('guestbook-name');
-  const messageInput=document.getElementById('guestbook-message');
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  if(!nameInput||!messageInput)return;
-  const name=(nameInput.value||'').trim();
-  const message=(messageInput.value||'').trim();
-  if(!name||!message){
-    alert(lang==='ko'?'이름과 메시지를 모두 입력해 주세요.':'Please enter both your name and your message.');
-    return;
-  }
-  guestbookEntries.unshift({
-    id:makeId('gb'),
-    language:lang === 'ko' ? 'ko' : 'en',
-    name:name.slice(0,50),
-    message:message.slice(0,500),
-    createdAt:new Date().toISOString()
-  });
-  saveStoredItems(GUESTBOOK_STORAGE,guestbookEntries);
-  nameInput.value='';
-  messageInput.value='';
-  renderGuestbook();
-}
-
 window.refreshPublicLanguage=function(){
   renderGallery();
   renderLivingWord();
-  renderGuestbook();
 };
 
 renderLivingWord();
-renderGuestbook();
-
-async function submitGuestbookEntry(){
-  const nameInput=document.getElementById('guestbook-name');
-  const messageInput=document.getElementById('guestbook-message');
-  const button=document.querySelector('#fellowship button[onclick="submitGuestbookEntry()"]');
-  const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
-  if(!nameInput||!messageInput)return;
-  const name=(nameInput.value||'').trim();
-  const message=(messageInput.value||'').trim();
-  if(!name||!message){
-    alert(lang==='ko'?'이름과 메시지를 모두 입력해 주세요.':'Please enter both your name and your message.');
-    return;
-  }
-  const entry={
-    language:lang === 'ko' ? 'ko' : 'en',
-    name:name.slice(0,50),
-    message:message.slice(0,500),
-    reactionEmoji:'',
-    replyText:'',
-    createdAt:new Date().toISOString()
-  };
-  if(button)button.disabled=true;
-  if(supabaseClient && guestbookUsesSupabase){
-    try{
-      const {error}=await supabaseClient
-        .from('guestbook_entries')
-        .insert({
-          name:entry.name,
-          message:entry.message,
-          language:entry.language
-        });
-      if(error)throw error;
-      nameInput.value='';
-      messageInput.value='';
-      await loadGuestbookEntries();
-      if(button)button.disabled=false;
-      return;
-    }catch(_error){
-      guestbookUsesSupabase=false;
-      alert(lang==='ko'
-        ? '이 글은 온라인 Supabase에 저장되지 못했고, 현재 브라우저에만 임시 저장됩니다. 그래서 관리자 페이지에는 보이지 않을 수 있습니다.'
-        : 'This message could not be saved to online Supabase and is being stored only in this browser for now. That is why it may not appear on the admin page.');
-    }
-  }
-  guestbookEntries.unshift({
-    id:makeId('gb'),
-    language:entry.language,
-    name:entry.name,
-    message:entry.message,
-    reactionEmoji:'',
-    replyText:'',
-    createdAt:entry.createdAt
-  });
-  saveStoredItems(GUESTBOOK_STORAGE,guestbookEntries);
-  nameInput.value='';
-  messageInput.value='';
-  renderGuestbook();
-  if(button)button.disabled=false;
-}
-
-loadGuestbookEntries();
-
 function normalizeLivingWordTypeForDisplay(type){
   const normalized=(type||'article').toLowerCase();
   if(normalized==='podcast')return 'Podcast';

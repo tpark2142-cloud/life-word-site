@@ -47,14 +47,6 @@ const pages = [
     titleKo: '말씀대로 살기 | 삶의 순간들, 하나님의 말씀',
     description: 'Explore original teaching, audio, articles, lessons, and devotional resources.'
   },
-  {
-    file: 'guestbook.html',
-    className: 'page-guestbook',
-    activeHref: 'guestbook.html',
-    titleEn: "Guestbook | Life's Moments, God's Word",
-    titleKo: '방명록 | 삶의 순간들, 하나님의 말씀',
-    description: 'Share encouragement, prayer requests, testimonies, and messages of faith.'
-  }
 ];
 
 function escapeAttr(value) {
@@ -99,7 +91,7 @@ for (const page of pages) {
 }
 
 let homepage = fullTemplate;
-for (const id of ['home-spotlight','homepage-update','emotions','situations','topics','seniors','gallery','ai-summary','missions','living-word','fellowship']) {
+for (const id of ['home-spotlight','homepage-update','emotions','situations','topics','seniors','gallery','ai-summary','missions','living-word']) {
   homepage = removeElementById(homepage, id);
 }
 fs.writeFileSync(path.join(root, 'index.html'), homepage, 'utf8');
