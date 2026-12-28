@@ -1,15 +1,139 @@
 (function(){
 'use strict';
 const isKo=document.documentElement.lang==='ko';
-const words={"en":{"title":"Spiritual Sanctuary","site":"Life’s Moments, God’s Word","home":"Back to home","tag":"A place for your soul to rest","lead":"Come as you are. Rest in His presence. Find strength in His Word.","today":"Today's Scripture","translation":"King James Version","reflect":"A moment to reflect","prayer":"Quiet prayer","prayerIntro":"Choose a few minutes to be still before God. You do not need to say anything.","timer":"Minutes of silence","start":"Begin","pause":"Pause","resume":"Resume","reset":"Reset","complete":"May His peace remain with you.","ready":"Ready when you are.","running":"Take this time to rest.","paused":"Paused.","morning":"Morning prayer","morningText":"Lord, thank You for this new day. Guide my thoughts, words, and steps. Help me to seek Your kingdom first and trust Your care. Amen.","evening":"Evening prayer","eveningText":"Father, I give You the burdens of this day. Thank You for Your faithfulness. Let me rest in Your peace and renew my heart for tomorrow. Amen.","music":"Peaceful music","musicText":"Listen at your own pace to Tea’s mountain-lake ballads, then return to quiet reflection. Music never starts automatically.","listen":"Listen to the music collection","deeper":"Continue your journey","devotion":"Read a devotion","comfort":"Find comfort","prayers":"Explore prayers","scripture":"Search Scripture","menu":"Explore all resources","lang":"한국어","alt":"Curtain of Sky album cover","footer":"You are welcome here, just as you are."},"ko":{"title":"영혼의 안식처","site":"삶의 순간들, 하나님의 말씀","home":"홈으로 돌아가기","tag":"하나님의 말씀 안에서 영혼이 쉬어가는 곳","lead":"있는 모습 그대로 오세요. 주님의 임재 안에서 쉬고, 말씀으로 새 힘을 얻으세요.","today":"오늘의 말씀","translation":"KJV 영어 본문을 바탕으로 한 묵상용 번역","reflect":"잠시 묵상하기","prayer":"고요한 기도","prayerIntro":"잠시 시간을 정하여 하나님 앞에 고요히 머물러 보세요. 아무런 말도 하지 않아도 좋습니다.","timer":"고요히 머무는 시간","start":"시작","pause":"일시 정지","resume":"계속","reset":"다시 시작","complete":"주님의 평안이 마음에 머물기를 바랍니다.","ready":"준비되면 시작하세요.","running":"주님 안에서 잠시 쉬어 보세요.","paused":"일시 정지되었습니다.","morning":"아침 기도","morningText":"주님, 새로운 하루를 주셔서 감사합니다. 저의 생각과 말과 걸음을 인도해 주세요. 먼저 주님의 나라를 구하고 주님의 돌보심을 신뢰하게 하소서. 아멘.","evening":"저녁 기도","eveningText":"아버지, 오늘의 모든 짐을 주님께 맡깁니다. 주님의 신실하심에 감사드립니다. 주님의 평안 안에서 쉬고 내일을 위한 새 힘을 얻게 하소서. 아멘.","music":"평화로운 음악","musicText":"Tea의 호수 발라드를 편안하게 감상하고 다시 고요한 묵상으로 돌아오세요. 음악은 자동으로 재생되지 않습니다.","listen":"음악 모음 듣기","deeper":"신앙의 여정 이어가기","devotion":"묵상 읽기","comfort":"위로의 말씀","prayers":"기도문 보기","scripture":"성경 말씀 찾기","menu":"기존 메뉴 모두 보기","lang":"English","alt":"하늘의 커튼 앨범 표지","footer":"있는 모습 그대로 오신 여러분을 환영합니다."}};
-const verses=[["Matthew 11:28","Come unto me, all ye that labour and are heavy laden, and I will give you rest.","마태복음 11:28","수고하고 무거운 짐을 진 모든 사람아, 내게로 오라. 내가 너희를 쉬게 하리라.","What burden can you entrust to the Lord today?","오늘 주님께 맡길 수 있는 짐은 무엇인가요?"],["Psalm 46:10","Be still, and know that I am God:","시편 46:10","잠잠히 머물며 내가 하나님인 줄 알라.","Let go of the need to solve everything right now. Spend a moment remembering who God is.","모든 문제를 지금 해결해야 한다는 마음을 내려놓고 하나님이 어떤 분이신지 기억해 보세요."],["Psalm 23:1","The LORD is my shepherd; I shall not want.","시편 23:1","주님은 나의 목자시니 내게 부족함이 없으리라.","Where have you experienced God's care in your life?","삶의 어느 순간에 하나님의 돌보심을 경험하셨나요?"],["1 Peter 5:7","Casting all your care upon him; for he careth for you.","베드로전서 5:7","너희의 모든 염려를 그분께 맡기라. 그분이 너희를 돌보시기 때문이다.","Name one worry and offer it to God in prayer.","한 가지 염려를 떠올리고 기도로 하나님께 맡겨 보세요."],["John 14:27","Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.","요한복음 14:27","내가 너희에게 평안을 남기며 나의 평안을 주노라. 세상이 주는 것과 같지 아니하니라.","What does it mean to receive Christ's peace rather than strive for it?","그리스도의 평안을 얻으려고 애쓰기보다 선물로 받는다는 것은 어떤 의미일까요?"],["Isaiah 40:31","But they that wait upon the LORD shall renew their strength;","이사야 40:31","주님을 기다리는 자들은 새 힘을 얻으리라.","Be patient with yourself today. Ask God for renewed strength.","오늘은 자신에게도 너그러워지세요. 하나님께 새 힘을 구해 보세요."],["Matthew 6:33","But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.","마태복음 6:33","먼저 하나님의 나라와 그분의 의를 구하라. 그리하면 이 모든 것이 너희에게 더해지리라.","What would seeking God's kingdom first look like in one small decision today?","오늘 한 가지 작은 결정 속에서 하나님의 나라를 먼저 구하는 것은 어떤 모습일까요?"]];
-const t=words[isKo?'ko':'en'];
+const t=isKo?{start:'시작',pause:'일시 정지',resume:'계속',reset:'다시 시작',complete:'주님의 평안이 마음에 머물기를 바랍니다.',ready:'준비되면 시작하세요.',running:'주님 안에서 잠시 쉬어 보세요.',paused:'일시 정지되었습니다.'}:{start:'Begin',pause:'Pause',resume:'Resume',reset:'Reset',complete:'May His peace remain with you.',ready:'Ready when you are.',running:'Take this time to rest.',paused:'Paused.'};
 try{localStorage.setItem('lifeword.siteLang',isKo?'ko':'en');}catch(_error){}
-const now=new Date();const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
-const verse=verses[((day%verses.length)+verses.length)%verses.length];
-document.getElementById('verse').textContent='“'+verse[isKo?3:1]+'”';
-document.getElementById('reference').textContent=verse[isKo?2:0];
-document.getElementById('reflection').textContent=verse[isKo?5:4];
+// Select the same Scripture in EN/KR by the visitor's local calendar date.
+const daily=window.LifeMomentSanctuaryDaily;
+const $=id=>document.getElementById(id);
+const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function calendarIndex(d){
+  if(d.getMonth()===1&&d.getDate()===29)return 365;
+  return Math.round((Date.UTC(2001,d.getMonth(),d.getDate())-Date.UTC(2001,0,1))/86400000);
+}
+const prompts=[
+ ["What word or phrase in this passage stays with you today?","오늘 이 말씀에서 마음에 남는 단어나 구절은 무엇인가요?"],
+ ["How might this passage shape one ordinary decision today?","이 말씀이 오늘의 작은 결정 하나를 어떻게 이끌어 줄까요?"],
+ ["What does this verse invite you to entrust to God?","이 말씀을 통해 하나님께 맡기고 싶은 것은 무엇인가요?"],
+ ["Where could you practice the truth of this passage in a relationship?","어떤 관계에서 이 말씀의 진리를 실천할 수 있을까요?"],
+ ["What does this passage help you remember about God's character?","이 말씀은 하나님의 어떤 성품을 기억하게 하나요?"],
+ ["Take a breath and read the verse again. What do you notice now?","한숨 고르고 말씀을 다시 읽어 보세요. 새롭게 발견되는 것은 무엇인가요?"],
+ ["What small act of faithfulness could follow from this reading?","이 말씀을 읽고 실천할 수 있는 작은 믿음의 행동은 무엇인가요?"],
+ ["What would you like to carry from this passage into your evening?","이 말씀에서 오늘 저녁까지 마음에 품고 싶은 것은 무엇인가요?"],
+ ["How could this passage help you pray for another person?","이 말씀으로 다른 사람을 위해 어떻게 기도할 수 있을까요?"],
+ ["What question or hope would you like to bring to God after reading?","말씀을 읽고 하나님께 가져가고 싶은 질문이나 소망은 무엇인가요?"]
+];
+const endings=[
+ ["Let this Word take root in me today.","오늘 이 말씀이 제 안에 뿌리내리게 하소서."],
+ ["Guide my next small choice.","저의 다음 작은 선택을 인도하소서."],
+ ["Teach me to trust You more deeply.","주님을 더욱 깊이 신뢰하게 하소서."],
+ ["Let Your love be visible in my relationships.","제 관계 속에 주님의 사랑이 드러나게 하소서."],
+ ["Help me remember who You are.","주님이 어떤 분이신지 기억하게 하소서."],
+ ["Give me a quiet and receptive heart.","고요하고 열린 마음을 주소서."],
+ ["Help me put faith into action.","믿음을 행동으로 옮기게 하소서."],
+ ["Keep me close to You throughout this day.","오늘 하루 주님 가까이 머물게 하소서."],
+ ["Teach me to pray with compassion for others.","다른 이를 긍휼히 여기며 기도하게 하소서."],
+ ["Receive my questions and hopes with mercy.","제 질문과 소망을 자비로 받아 주소서."]
+];
+let lastDaily='';
+function refreshDaily(d=new Date()){
+ const key=dateKey(d);if(lastDaily===key)return;
+ if(!daily||!Array.isArray(daily.entries)||daily.entries.length!==366){
+   $('daily-date').textContent=isKo?'오늘의 말씀을 불러오지 못했습니다. 다시 접속해 주세요.':'Daily readings could not load. Please reopen the page.';
+   return;
+ }
+ const idx=calendarIndex(d),row=daily.entries[idx],theme=daily.themes[row[2]],n=isKo?1:0;
+ const occasion=daily.entries.slice(0,idx).filter(v=>v[2]===row[2]).length%prompts.length;
+ $('daily-date').textContent=d.toLocaleDateString(isKo?'ko-KR':'en-CA',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+ $('daily-theme').textContent=isKo?theme[0]:row[2];
+ $('verse').textContent='“'+row[isKo?4:3]+'”';
+ $('reference').textContent=row[isKo?1:0];
+ $('reflection-note').textContent=theme[isKo?2:1];
+ $('reflection').textContent=prompts[occasion][n];
+ $('daily-prayer').textContent=theme[isKo?4:3]+' '+endings[occasion][n]+(isKo?' 아멘.':' Amen.');
+ lastDaily=key;
+}
+refreshDaily();
+setInterval(refreshDaily,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDaily();});
+
+// Personal journal: explicit save, local browser storage only, shared across languages.
+const JOURNAL_KEY='lifemoment.sanctuary.journal.v1';
+const dateInput=$('journal-date'),entryInput=$('journal-text'),historySelect=$('journal-history'),journalStatus=$('journal-status');
+const j=isKo?{
+ saved:'이 기기에 저장했습니다.',deleted:'이 날짜의 일기를 삭제했습니다.',empty:'기록할 내용을 입력해 주세요.',none:'저장된 일기가 없습니다.',dirty:'저장하지 않은 내용이 있습니다.',discard:'저장하지 않은 변경 사항을 버릴까요?',confirmDelete:'이 날짜의 일기를 삭제하시겠습니까?',fail:'저장 공간을 사용할 수 없습니다. 내용을 복사하거나 파일로 보관하세요.',invalid:'날짜를 선택해 주세요.',history:'저장한 날짜 선택',download:'내려받기를 시작했습니다.',nothing:'이 날짜에 저장된 일기가 없습니다.'
+}:{
+ saved:'Saved on this device.',deleted:'This entry was deleted.',empty:'Please write something to save.',none:'There are no saved entries.',dirty:'You have unsaved changes.',discard:'Discard your unsaved changes?',confirmDelete:'Delete the journal entry for this date?',fail:'Browser storage is unavailable. Copy your writing or download a backup.',invalid:'Please choose a date.',history:'Choose a saved date',download:'Download started.',nothing:'No entry saved for this date.'
+};
+let journal=Object.create(null),storageReadable=true;
+function readJournal(){
+ try {
+   const raw=localStorage.getItem(JOURNAL_KEY);
+   const parsed=raw?JSON.parse(raw):{};
+   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('bad journal');
+   const clean=Object.create(null);
+   for(const [k,v] of Object.entries(parsed))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof v==='string')clean[k]=v;
+   journal=clean;storageReadable=true;return true;
+ }catch(_){storageReadable=false;return false;}
+}
+function persist(next){
+ if(!storageReadable){journalStatus.textContent=j.fail;return false;}
+ try{localStorage.setItem(JOURNAL_KEY,JSON.stringify(next));journal=next;return true;}
+ catch(_){journalStatus.textContent=j.fail;return false;}
+}
+let selected=dateKey(),dirty=false;
+function renderHistory(){
+ historySelect.replaceChildren();
+ const first=document.createElement('option');first.value='';first.textContent=j.history;historySelect.append(first);
+ for(const k of Object.keys(journal).sort().reverse()){
+   const o=document.createElement('option');o.value=k;o.textContent=k;historySelect.append(o);
+ }
+ historySelect.value=Object.hasOwn(journal,selected)?selected:'';
+}
+function setEntry(key){
+ selected=key;dateInput.value=key;entryInput.value=journal[key]||'';dirty=false;
+ journalStatus.textContent=storageReadable?'':j.fail;renderHistory();
+}
+function navigateEntry(key){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(key)){dateInput.value=selected;renderHistory();journalStatus.textContent=j.invalid;return;}
+ if(key===selected)return;
+ if(dirty&&!window.confirm(j.discard)){dateInput.value=selected;renderHistory();return;}
+ readJournal();setEntry(key);
+}
+readJournal();setEntry(selected);
+dateInput.addEventListener('change',()=>navigateEntry(dateInput.value));
+historySelect.addEventListener('change',()=>{if(historySelect.value)navigateEntry(historySelect.value);});
+$('journal-today').addEventListener('click',()=>navigateEntry(dateKey()));
+entryInput.addEventListener('input',()=>{dirty=entryInput.value!==(journal[selected]||'');journalStatus.textContent=dirty?j.dirty:'';});
+$('journal-save').addEventListener('click',()=>{
+ const value=entryInput.value;
+ if(!value.trim()){journalStatus.textContent=j.empty;return;}
+ if(!readJournal()){journalStatus.textContent=j.fail;return;}
+ const next={...journal,[selected]:value};
+ if(persist(next)){dirty=false;renderHistory();journalStatus.textContent=j.saved;}
+});
+$('journal-delete').addEventListener('click',()=>{
+ if(!readJournal()){journalStatus.textContent=j.fail;return;}
+ if(!Object.hasOwn(journal,selected)){journalStatus.textContent=j.nothing;return;}
+ if(!window.confirm(j.confirmDelete))return;
+ const next={...journal};delete next[selected];
+ if(persist(next)){entryInput.value='';dirty=false;renderHistory();journalStatus.textContent=j.deleted;}
+});
+$('journal-export').addEventListener('click',()=>{
+ readJournal();
+ const backup={...journal};
+ // Include unsaved writing in the download without changing stored records.
+ if(dirty&&entryInput.value.trim())backup[selected]=entryInput.value;
+ const keys=Object.keys(backup).sort();
+ if(!keys.length){journalStatus.textContent=storageReadable?j.none:j.fail;return;}
+ const heading=isKo?'나의 묵상 일기':'My Spiritual Journal';
+ const content=heading+'\n\n'+keys.map(k=>k+'\n'+backup[k]).join('\n\n--------------------\n\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',content],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='lifemoment-journal-'+dateKey()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);journalStatus.textContent=j.download;
+});
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+window.addEventListener('storage',event=>{if(event.key===JOURNAL_KEY&&!dirty){readJournal();setEntry(selected);}});
+
 const duration=document.getElementById('duration'),clock=document.getElementById('time'),status=document.getElementById('timer-status'),start=document.getElementById('start'),reset=document.getElementById('reset');
 let remaining=Number(duration.value)*60,deadline=0,interval=null,running=false,paused=false;
 function render(){const sec=Math.max(0,Math.ceil(remaining));clock.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}

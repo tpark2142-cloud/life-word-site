@@ -1,12 +1,13 @@
-const CACHE = 'lifemoment-static-v224';
+const CACHE = 'lifemoment-static-v225';
 const PRECACHE = [
       './',
       './index.html',
       './ko/index.html',
       './sanctuary.html',
       './ko/sanctuary.html',
-      './assets/css/sanctuary.css?v=20261227c',
-      './assets/js/sanctuary.js',
+      './assets/css/sanctuary.css?v=20261227d',
+      './assets/js/sanctuary.js?v=20261227d',
+      './assets/js/sanctuary-daily.js?v=20261227d',
       './robots.txt',
       './sitemap.xml',
       './open-gemini.html',
@@ -74,9 +75,10 @@ const PRECACHE = [
 const CORE = [
   './sanctuary.html',
   './ko/sanctuary.html',
-  './assets/css/sanctuary.css?v=20261227c',
+  './assets/css/sanctuary.css?v=20261227d',
   './assets/css/app.css?v=20261114d',
-  './assets/js/sanctuary.js'
+  './assets/js/sanctuary.js?v=20261227d',
+  './assets/js/sanctuary-daily.js?v=20261227d'
 ];
 
 self.addEventListener('install', event => {
@@ -102,7 +104,7 @@ self.addEventListener('activate', event => {
 function isSanctuaryResource(url) {
   return url.origin === self.location.origin && [
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
-    '/assets/js/sanctuary.js'
+    '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js'
   ].includes(url.pathname);
 }
 
