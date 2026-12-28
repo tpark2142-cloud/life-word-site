@@ -18,9 +18,19 @@
 #ai-summary .ap-note{margin:22px 0 0;font-size:14px}
 #ai-summary .ap-wrap :focus-visible{outline:3px solid #f0cb77;outline-offset:3px}
 
-/* Keep the decorative background from creating a hidden horizontal scroll area.
-   Focusing a category must never move the workspace beneath the fixed sidebar. */
-.section-page.page-ai #ai-summary{overflow:hidden;overflow:clip}
-.section-page.page-ai #ai-summary::before{right:0;pointer-events:none}
-#ai-summary .ap-wrap{box-sizing:border-box;width:100%;min-width:0;position:relative;z-index:1}
-@media(max-width:768px){.section-page.page-ai #ai-summary{padding-top:52px}}
+/* Compact phone layout; scoped to AI Playground. */
+@media (max-width: 767px) {
+ body.page-ai #ai-summary {padding:72px 0 20px!important;scroll-margin-top:72px;}
+ body.page-ai #ai-summary .ap-wrap {padding:0 14px!important;width:100%;box-sizing:border-box;}
+ #ai-summary .ap-title {font-size:26px;line-height:1.2;margin-bottom:8px;}
+ #ai-summary .ap-intro {font-size:14px;line-height:1.45;margin-bottom:12px;}
+ #ai-summary .ap-compose {padding:12px;margin-bottom:14px;}
+ #ai-summary .ap-compose label {font-size:14px;line-height:1.4;margin-bottom:6px;}
+ #ai-summary .ap-compose textarea {height:72px;min-height:72px;padding:8px;font-size:16px;}
+ #ai-summary .ap-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;}
+ #ai-summary .ap-actions button {min-width:0;padding:6px 4px;font-size:13px;line-height:1.25;}
+ #ai-summary #ap-status:empty {display:none;}
+ #ai-summary .ap-filters {gap:6px;margin-bottom:12px;}
+ #ai-summary .ap-filters button {padding:6px 9px;font-size:13px;}
+ #ai-summary .ap-tool {padding:12px;}
+}

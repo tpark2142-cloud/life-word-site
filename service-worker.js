@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v238';
+const CACHE = 'lifemoment-static-v241';
 const PRECACHE = [
       './',
       './index.html',
@@ -18,7 +18,7 @@ const PRECACHE = [
       './topics.html',
       './gallery.html',
       './ai-playground.html',
-      './assets/css/ai-playground-v2.css?v=20261228a',
+      './assets/css/ai-playground-v2.css?v=20261228d',
       './assets/js/ai-playground-v2.js?v=20261228a',
       './missions.html',
       './paul-missionary-journeys-en.html',
