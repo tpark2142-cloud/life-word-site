@@ -11,9 +11,9 @@
 <link rel="icon" href="/assets/img/app-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/app.css?v=20261114d">
-<link rel="stylesheet" href="/assets/css/sanctuary.css?v=20261227d">
+<link rel="stylesheet" href="/assets/css/sanctuary.css?v=20261227e">
 <script src="/assets/js/sanctuary-daily.js?v=20261227d" defer></script>
-<script src="/assets/js/sanctuary.js?v=20261227d" defer></script>
+<script src="/assets/js/sanctuary.js?v=20261227e" defer></script>
 </head>
 <body class="section-page page-sanctuary">
 <div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div><button class="sb-toggle" id="sb-toggle" onclick="toggleSidebar()" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
@@ -104,7 +104,7 @@
 <section class="sanc-hero">
 <div class="sanc-hero-inner"><p class="sanc-eyebrow">A place for your soul to rest</p><h1 style="color:var(--gold-light,#d4aa70)">Spiritual Sanctuary</h1><p class="sanc-hero-lead">Come as you are. Rest in His presence. Find strength in His Word.</p><a class="sanc-primary" href="#daily">Begin a moment of rest</a></div>
 </section>
-<nav class="sanc-quicklinks" aria-label="Sanctuary sections"><a href="#daily">Daily Scripture & reflection</a><a href="#quiet">Quiet prayer</a><a href="#journal">My spiritual journal</a><a href="#music">Meditation music</a></nav>
+<nav class="sanc-quicklinks" aria-label="Sanctuary sections"><a href="#daily">Daily Scripture & reflection</a><a href="#quiet">Quiet prayer</a><a href="#journal">Spiritual &amp; gratitude journal</a><a href="#music">Meditation music</a></nav>
 <section class="sanc-section sanc-daily" id="daily" aria-labelledby="daily-heading">
 <div class="sanc-section-label">Today's Scripture</div><h2 id="daily-heading">A word to carry with you</h2>
 <p class="sanc-daily-date" id="daily-date"></p><p class="sanc-daily-theme" id="daily-theme"></p>
@@ -119,15 +119,20 @@
 <section class="sanc-section sanc-prayers" aria-label="Explore prayers"><article><h2>Morning prayer</h2><p>Lord, thank You for this new day. Guide my thoughts, words, and steps. Help me to seek Your kingdom first and trust Your care. Amen.</p></article><article><h2>Evening prayer</h2><p>Father, I give You the burdens of this day. Thank You for Your faithfulness. Let me rest in Your peace and renew my heart for tomorrow. Amen.</p></article></section>
 <section class="sanc-section sanc-journal" id="journal" aria-labelledby="journal-heading">
 <div class="sanc-section-label">A space of your own</div>
-<h2 id="journal-heading">My Spiritual Journal</h2>
+<h2 id="journal-heading">My Spiritual &amp; Gratitude Journal</h2>
 <p>Take a moment to record what you received from today's Word, gratitude and prayers.</p>
 <p class="sanc-privacy">Your journal stays in this browser; it is not sent to a server. <strong>Even the website administrator cannot access your journal entries through the server.</strong> EN and KR share the same entries. On a shared device (for example, at a library, church or home), anyone who uses the same browser profile can read your saved entries. Clearing browser data may erase them. Download a backup of anything you wish to keep.</p>
 <div class="sanc-journal-controls"><label for="journal-date">Date</label><input type="date" id="journal-date"><button class="sanc-secondary" id="journal-today" type="button">Today</button></div>
 <label for="journal-text">My reflections and prayers</label>
-<textarea id="journal-text" rows="7" maxlength="20000" placeholder="What stayed with me from today's Scripture? What am I grateful for? What is on my heart?"></textarea>
+<textarea id="journal-text" rows="7" maxlength="20000" placeholder="What stayed with me from today's Scripture? What is on my heart?"></textarea>
+<div class="sanc-gratitude">
+<label for="journal-gratitude">Today's gratitude</label>
+<p>Think of three things you are thankful for today, however small.</p>
+<textarea id="journal-gratitude" rows="4" maxlength="20000" placeholder="1. I am thankful for…&#10;2. I am thankful for…&#10;3. I am thankful for…"></textarea>
+</div>
 <div class="sanc-journal-actions"><button class="sanc-primary" id="journal-save" type="button">Save</button><button class="sanc-secondary" id="journal-delete" type="button">Delete this entry</button><button class="sanc-secondary" id="journal-export" type="button">Download all entries</button></div>
 <p id="journal-status" role="status" aria-live="polite"></p>
-<label for="journal-history">Past journal entries</label><select id="journal-history"><option value="">Choose a saved date</option></select>
+<label for="journal-history">Past reflection and gratitude entries</label><select id="journal-history"><option value="">Choose a saved date</option></select>
 </section>
 <section class="sanc-section sanc-music" id="music"><img src="/assets/img/curtain-of-sky-cover.jpg" alt="Curtain of Sky album cover" loading="lazy"><div><p class="sanc-section-label">Music & reflection</p><h2>Peaceful music</h2><p>Listen at your own pace to Tea’s mountain-lake ballads, then return to quiet reflection. Music never starts automatically.</p><a class="sanc-secondary" href="/#music-notice">Listen to the music collection</a></div></section>
 <section class="sanc-section sanc-journey"><h2>Continue your journey</h2><div class="sanc-journey-links"><a href="/#home-start">Search Scripture</a><a href="/devotion.html">Read a devotion</a><a href="/prayer.html">Explore prayers</a><a href="/comfort.html">Find comfort</a></div></section>

@@ -21,3 +21,9 @@
 .sanc-journal #journal-status{min-height:1.6em;color:var(--forest);font-size:1rem;margin:.6rem 0}
 .sanc-journal input:focus-visible,.sanc-journal textarea:focus-visible{outline:3px solid #b68b46;outline-offset:3px}
 @media(max-width:700px){.sanc-quicklinks{padding:.85rem;justify-content:stretch}.sanc-quicklinks a{flex:1 1 42%;text-align:center}.sanc-journal-actions button{flex:1 1 auto}}
+
+/* Gratitude shares the same date and save controls as the personal journal. */
+.sanc-gratitude{margin:1.35rem 0 0;padding:1rem 1.2rem;background:#e6ece1;border:1px solid var(--line);border-radius:10px}
+.sanc-gratitude p{margin:0 0 .7rem;color:var(--muted);font-size:1rem}
+.sanc-gratitude textarea{min-height:7rem}
+@media(max-width:700px){.sanc-gratitude{padding:.85rem}}

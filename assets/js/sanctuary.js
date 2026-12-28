@@ -58,40 +58,60 @@ setInterval(refreshDaily,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDaily();});
 
 // Personal journal: explicit save, local browser storage only, shared across languages.
+// Keep original reflection storage intact; gratitude is a separate local field.
 const JOURNAL_KEY='lifemoment.sanctuary.journal.v1';
-const dateInput=$('journal-date'),entryInput=$('journal-text'),historySelect=$('journal-history'),journalStatus=$('journal-status');
+const GRATITUDE_KEY='lifemoment.sanctuary.gratitude.v1';
+const dateInput=$('journal-date'),entryInput=$('journal-text'),gratitudeInput=$('journal-gratitude'),historySelect=$('journal-history'),journalStatus=$('journal-status');
 const j=isKo?{
- saved:'이 기기에 저장했습니다.',deleted:'이 날짜의 일기를 삭제했습니다.',empty:'기록할 내용을 입력해 주세요.',none:'저장된 일기가 없습니다.',dirty:'저장하지 않은 내용이 있습니다.',discard:'저장하지 않은 변경 사항을 버릴까요?',confirmDelete:'이 날짜의 일기를 삭제하시겠습니까?',fail:'저장 공간을 사용할 수 없습니다. 내용을 복사하거나 파일로 보관하세요.',invalid:'날짜를 선택해 주세요.',history:'저장한 날짜 선택',download:'내려받기를 시작했습니다.',nothing:'이 날짜에 저장된 일기가 없습니다.'
+ saved:'묵상과 감사 일기를 이 브라우저에 저장했습니다.',deleted:'이 날짜의 묵상과 감사 일기를 삭제했습니다.',empty:'묵상 또는 감사한 일을 입력해 주세요.',none:'저장된 일기가 없습니다.',dirty:'저장하지 않은 내용이 있습니다.',discard:'저장하지 않은 변경 사항을 버릴까요?',confirmDelete:'이 날짜의 묵상과 감사 일기를 모두 삭제하시겠습니까?',fail:'저장 공간을 사용할 수 없습니다. 내용을 복사하거나 파일로 보관하세요.',invalid:'날짜를 선택해 주세요.',history:'저장한 날짜 선택',download:'내려받기를 시작했습니다.',nothing:'이 날짜에 저장된 일기가 없습니다.',reflection:'나의 묵상과 기도',gratitude:'오늘의 감사'
 }:{
- saved:'Saved on this device.',deleted:'This entry was deleted.',empty:'Please write something to save.',none:'There are no saved entries.',dirty:'You have unsaved changes.',discard:'Discard your unsaved changes?',confirmDelete:'Delete the journal entry for this date?',fail:'Browser storage is unavailable. Copy your writing or download a backup.',invalid:'Please choose a date.',history:'Choose a saved date',download:'Download started.',nothing:'No entry saved for this date.'
+ saved:'Reflection and gratitude saved in this browser.',deleted:'This date’s reflection and gratitude entry was deleted.',empty:'Please write a reflection or gratitude entry.',none:'There are no saved entries.',dirty:'You have unsaved changes.',discard:'Discard your unsaved changes?',confirmDelete:'Delete both the reflection and gratitude entry for this date?',fail:'Browser storage is unavailable. Copy your writing or download a backup.',invalid:'Please choose a date.',history:'Choose a saved date',download:'Download started.',nothing:'No entry saved for this date.',reflection:'My reflections and prayers',gratitude:'Today’s gratitude'
 };
-let journal=Object.create(null),storageReadable=true;
+let journal=Object.create(null),gratitude=Object.create(null),storageReadable=true;
+function readMap(key){
+ const raw=localStorage.getItem(key);
+ const parsed=raw?JSON.parse(raw):{};
+ if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('bad journal');
+ const clean=Object.create(null);
+ for(const [k,v] of Object.entries(parsed))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof v==='string')clean[k]=v;
+ return clean;
+}
 function readJournal(){
  try {
-   const raw=localStorage.getItem(JOURNAL_KEY);
-   const parsed=raw?JSON.parse(raw):{};
-   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('bad journal');
-   const clean=Object.create(null);
-   for(const [k,v] of Object.entries(parsed))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof v==='string')clean[k]=v;
-   journal=clean;storageReadable=true;return true;
+  const reflections=readMap(JOURNAL_KEY),thanks=readMap(GRATITUDE_KEY);
+  journal=reflections;gratitude=thanks;storageReadable=true;return true;
  }catch(_){storageReadable=false;return false;}
 }
-function persist(next){
+function persist(next,thanks){
  if(!storageReadable){journalStatus.textContent=j.fail;return false;}
- try{localStorage.setItem(JOURNAL_KEY,JSON.stringify(next));journal=next;return true;}
- catch(_){journalStatus.textContent=j.fail;return false;}
+ let originalJournal=null,originalGratitude=null,firstWritten=false,secondWritten=false;
+ try{
+  originalJournal=localStorage.getItem(JOURNAL_KEY);
+  originalGratitude=localStorage.getItem(GRATITUDE_KEY);
+  localStorage.setItem(JOURNAL_KEY,JSON.stringify(next));firstWritten=true;
+  localStorage.setItem(GRATITUDE_KEY,JSON.stringify(thanks));secondWritten=true;
+  journal=next;gratitude=thanks;return true;
+ }catch(_){
+  // Restore the previous value if either write fails (e.g. storage quota).
+  try{
+   if(firstWritten){if(originalJournal===null)localStorage.removeItem(JOURNAL_KEY);else localStorage.setItem(JOURNAL_KEY,originalJournal);}
+   if(secondWritten){if(originalGratitude===null)localStorage.removeItem(GRATITUDE_KEY);else localStorage.setItem(GRATITUDE_KEY,originalGratitude);}
+  }catch(_){}
+  journalStatus.textContent=j.fail;return false;
+ }
 }
 let selected=dateKey(),dirty=false;
+function keysOf(a,b){return [...new Set([...Object.keys(a),...Object.keys(b)])];}
 function renderHistory(){
  historySelect.replaceChildren();
  const first=document.createElement('option');first.value='';first.textContent=j.history;historySelect.append(first);
- for(const k of Object.keys(journal).sort().reverse()){
-   const o=document.createElement('option');o.value=k;o.textContent=k;historySelect.append(o);
+ for(const k of keysOf(journal,gratitude).sort().reverse()){
+  const o=document.createElement('option');o.value=k;o.textContent=k;historySelect.append(o);
  }
- historySelect.value=Object.hasOwn(journal,selected)?selected:'';
+ historySelect.value=Object.hasOwn(journal,selected)||Object.hasOwn(gratitude,selected)?selected:'';
 }
 function setEntry(key){
- selected=key;dateInput.value=key;entryInput.value=journal[key]||'';dirty=false;
+ selected=key;dateInput.value=key;entryInput.value=journal[key]||'';gratitudeInput.value=gratitude[key]||'';dirty=false;
  journalStatus.textContent=storageReadable?'':j.fail;renderHistory();
 }
 function navigateEntry(key){
@@ -100,39 +120,49 @@ function navigateEntry(key){
  if(dirty&&!window.confirm(j.discard)){dateInput.value=selected;renderHistory();return;}
  readJournal();setEntry(key);
 }
+function updateDirty(){
+ dirty=entryInput.value!==(journal[selected]||'')||gratitudeInput.value!==(gratitude[selected]||'');
+ journalStatus.textContent=dirty?j.dirty:'';
+}
 readJournal();setEntry(selected);
 dateInput.addEventListener('change',()=>navigateEntry(dateInput.value));
 historySelect.addEventListener('change',()=>{if(historySelect.value)navigateEntry(historySelect.value);});
 $('journal-today').addEventListener('click',()=>navigateEntry(dateKey()));
-entryInput.addEventListener('input',()=>{dirty=entryInput.value!==(journal[selected]||'');journalStatus.textContent=dirty?j.dirty:'';});
+entryInput.addEventListener('input',updateDirty);
+gratitudeInput.addEventListener('input',updateDirty);
 $('journal-save').addEventListener('click',()=>{
- const value=entryInput.value;
- if(!value.trim()){journalStatus.textContent=j.empty;return;}
+ const value=entryInput.value,thanks=gratitudeInput.value;
+ if(!value.trim()&&!thanks.trim()){journalStatus.textContent=j.empty;return;}
  if(!readJournal()){journalStatus.textContent=j.fail;return;}
- const next={...journal,[selected]:value};
- if(persist(next)){dirty=false;renderHistory();journalStatus.textContent=j.saved;}
+ const next={...journal},nextThanks={...gratitude};
+ if(value.trim())next[selected]=value;else delete next[selected];
+ if(thanks.trim())nextThanks[selected]=thanks;else delete nextThanks[selected];
+ if(persist(next,nextThanks)){dirty=false;renderHistory();journalStatus.textContent=j.saved;}
 });
 $('journal-delete').addEventListener('click',()=>{
  if(!readJournal()){journalStatus.textContent=j.fail;return;}
- if(!Object.hasOwn(journal,selected)){journalStatus.textContent=j.nothing;return;}
+ if(!Object.hasOwn(journal,selected)&&!Object.hasOwn(gratitude,selected)){journalStatus.textContent=j.nothing;return;}
  if(!window.confirm(j.confirmDelete))return;
- const next={...journal};delete next[selected];
- if(persist(next)){entryInput.value='';dirty=false;renderHistory();journalStatus.textContent=j.deleted;}
+ const next={...journal},nextThanks={...gratitude};delete next[selected];delete nextThanks[selected];
+ if(persist(next,nextThanks)){entryInput.value='';gratitudeInput.value='';dirty=false;renderHistory();journalStatus.textContent=j.deleted;}
 });
 $('journal-export').addEventListener('click',()=>{
  readJournal();
- const backup={...journal};
- // Include unsaved writing in the download without changing stored records.
- if(dirty&&entryInput.value.trim())backup[selected]=entryInput.value;
- const keys=Object.keys(backup).sort();
+ const backup={...journal},backupThanks={...gratitude};
+ // Include unstored writing in the text backup without modifying saved data.
+ if(dirty){
+  if(entryInput.value.trim())backup[selected]=entryInput.value;
+  if(gratitudeInput.value.trim())backupThanks[selected]=gratitudeInput.value;
+ }
+ const keys=keysOf(backup,backupThanks).sort();
  if(!keys.length){journalStatus.textContent=storageReadable?j.none:j.fail;return;}
- const heading=isKo?'나의 묵상 일기':'My Spiritual Journal';
- const content=heading+'\n\n'+keys.map(k=>k+'\n'+backup[k]).join('\n\n--------------------\n\n');
+ const heading=isKo?'나의 묵상 및 감사 일기':'My Spiritual & Gratitude Journal';
+ const content=heading+'\n\n'+keys.map(k=>[k,backup[k]?j.reflection+'\n'+backup[k]:'',backupThanks[k]?j.gratitude+'\n'+backupThanks[k]:''].filter(Boolean).join('\n\n')).join('\n\n--------------------\n\n');
  const url=URL.createObjectURL(new Blob(['\ufeff',content],{type:'text/plain;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='lifemoment-journal-'+dateKey()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);journalStatus.textContent=j.download;
 });
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
-window.addEventListener('storage',event=>{if(event.key===JOURNAL_KEY&&!dirty){readJournal();setEntry(selected);}});
+window.addEventListener('storage',event=>{if((event.key===JOURNAL_KEY||event.key===GRATITUDE_KEY||event.key===null)&&!dirty){readJournal();setEntry(selected);}});
 
 const duration=document.getElementById('duration'),clock=document.getElementById('time'),status=document.getElementById('timer-status'),start=document.getElementById('start'),reset=document.getElementById('reset');
 let remaining=Number(duration.value)*60,deadline=0,interval=null,running=false,paused=false;

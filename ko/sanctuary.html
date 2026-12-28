@@ -11,9 +11,9 @@
 <link rel="icon" href="/assets/img/app-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/app.css?v=20261114d">
-<link rel="stylesheet" href="/assets/css/sanctuary.css?v=20261227d">
+<link rel="stylesheet" href="/assets/css/sanctuary.css?v=20261227e">
 <script src="/assets/js/sanctuary-daily.js?v=20261227d" defer></script>
-<script src="/assets/js/sanctuary.js?v=20261227d" defer></script>
+<script src="/assets/js/sanctuary.js?v=20261227e" defer></script>
 </head>
 <body class="section-page page-sanctuary">
 <div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div><button class="sb-toggle" id="sb-toggle" onclick="toggleSidebar()" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
@@ -104,7 +104,7 @@
 <section class="sanc-hero">
 <div class="sanc-hero-inner"><p class="sanc-eyebrow">하나님의 말씀 안에서 영혼이 쉬어가는 곳</p><h1 style="color:var(--gold-light,#d4aa70)">영혼의 안식처</h1><p class="sanc-hero-lead">있는 모습 그대로 오세요. 주님의 임재 안에서 쉬고, 말씀으로 새 힘을 얻으세요.</p><a class="sanc-primary" href="#daily">묵상 시작하기</a></div>
 </section>
-<nav class="sanc-quicklinks" aria-label="안식처 바로가기"><a href="#daily">오늘의 말씀과 묵상</a><a href="#quiet">고요한 기도</a><a href="#journal">나의 묵상 일기</a><a href="#music">묵상 음악</a></nav>
+<nav class="sanc-quicklinks" aria-label="안식처 바로가기"><a href="#daily">오늘의 말씀과 묵상</a><a href="#quiet">고요한 기도</a><a href="#journal">묵상 및 감사 일기</a><a href="#music">묵상 음악</a></nav>
 <section class="sanc-section sanc-daily" id="daily" aria-labelledby="daily-heading">
 <div class="sanc-section-label">오늘의 말씀</div><h2 id="daily-heading">마음에 품는 말씀</h2>
 <p class="sanc-daily-date" id="daily-date"></p><p class="sanc-daily-theme" id="daily-theme"></p>
@@ -119,15 +119,20 @@
 <section class="sanc-section sanc-prayers" aria-label="기도문 보기"><article><h2>아침 기도</h2><p>주님, 새로운 하루를 주셔서 감사합니다. 저의 생각과 말과 걸음을 인도해 주세요. 먼저 주님의 나라를 구하고 주님의 돌보심을 신뢰하게 하소서. 아멘.</p></article><article><h2>저녁 기도</h2><p>아버지, 오늘의 모든 짐을 주님께 맡깁니다. 주님의 신실하심에 감사드립니다. 주님의 평안 안에서 쉬고 내일을 위한 새 힘을 얻게 하소서. 아멘.</p></article></section>
 <section class="sanc-section sanc-journal" id="journal" aria-labelledby="journal-heading">
 <div class="sanc-section-label">나만의 공간</div>
-<h2 id="journal-heading">나의 묵상 일기</h2>
+<h2 id="journal-heading">나의 묵상 및 감사 일기</h2>
 <p>오늘 받은 은혜, 감사한 일, 기도 제목을 조용히 기록해 보세요.</p>
 <p class="sanc-privacy">이 일기는 서버에 전송되지 않으며 이 브라우저에만 저장됩니다. <strong>홈페이지 관리자도 서버를 통해 작성하신 묵상 일기를 열람할 수 없습니다.</strong> EN/KR에서 같은 일기를 사용합니다. 도서관, 교회 또는 가정에서 여러 사람이 같은 기기의 동일한 브라우저 프로필을 사용하면 저장된 일기를 읽을 수 있습니다. 브라우저 데이터를 지우면 일기가 사라질 수 있으니 필요한 기록은 파일로 내려받아 보관하세요.</p>
 <div class="sanc-journal-controls"><label for="journal-date">날짜</label><input type="date" id="journal-date"><button class="sanc-secondary" id="journal-today" type="button">오늘</button></div>
 <label for="journal-text">나의 묵상과 기도</label>
-<textarea id="journal-text" rows="7" maxlength="20000" placeholder="오늘 말씀에서 마음에 남은 것, 감사한 일, 기도 제목…"></textarea>
+<textarea id="journal-text" rows="7" maxlength="20000" placeholder="오늘 말씀에서 마음에 남은 것, 기도 제목…"></textarea>
+<div class="sanc-gratitude">
+<label for="journal-gratitude">오늘의 감사</label>
+<p>오늘 감사한 일 세 가지를 떠올려 보세요. 작은 일도 좋습니다.</p>
+<textarea id="journal-gratitude" rows="4" maxlength="20000" placeholder="1. 감사한 일&#10;2. 감사한 일&#10;3. 감사한 일"></textarea>
+</div>
 <div class="sanc-journal-actions"><button class="sanc-primary" id="journal-save" type="button">저장</button><button class="sanc-secondary" id="journal-delete" type="button">이 날짜 일기 삭제</button><button class="sanc-secondary" id="journal-export" type="button">전체 일기 내려받기</button></div>
 <p id="journal-status" role="status" aria-live="polite"></p>
-<label for="journal-history">지난 묵상 일기</label><select id="journal-history"><option value="">저장한 날짜 선택</option></select>
+<label for="journal-history">지난 묵상 및 감사 일기</label><select id="journal-history"><option value="">저장한 날짜 선택</option></select>
 </section>
 <section class="sanc-section sanc-music" id="music"><img src="/assets/img/curtain-of-sky-korean-cover.jpg" alt="하늘의 커튼 앨범 표지" loading="lazy"><div><p class="sanc-section-label">음악과 묵상</p><h2>평화로운 음악</h2><p>Tea의 호수 발라드를 편안하게 감상하고 다시 고요한 묵상으로 돌아오세요. 음악은 자동으로 재생되지 않습니다.</p><a class="sanc-secondary" href="/ko/#music-notice-ko">음악 모음 듣기</a></div></section>
 <section class="sanc-section sanc-journey"><h2>신앙의 여정 이어가기</h2><div class="sanc-journey-links"><a href="/ko/#home-start">성경 말씀 찾기</a><a href="/devotion.html">묵상 읽기</a><a href="/prayer.html">기도문 보기</a><a href="/comfort.html">위로의 말씀</a></div></section>
