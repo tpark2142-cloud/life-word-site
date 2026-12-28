@@ -1,12 +1,12 @@
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open('lifemoment-static-v222').then(cache => cache.addAll([
+    caches.open('lifemoment-static-v223').then(cache => cache.addAll([
       './',
       './index.html',
       './ko/index.html',
       './sanctuary.html',
       './ko/sanctuary.html',
-      './assets/css/sanctuary.css?v=20261227b',
+      './assets/css/sanctuary.css?v=20261227c',
       './assets/js/sanctuary.js',
       './robots.txt',
       './sitemap.xml',
@@ -79,7 +79,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
       keys
-        .filter(key => key !== 'lifemoment-static-v222')
+        .filter(key => key !== 'lifemoment-static-v223')
         .map(key => caches.delete(key))
     )).then(() => self.clients.claim())
   );
@@ -96,7 +96,7 @@ self.addEventListener('fetch', event => {
       }
       return fetch(event.request).then(response => {
         const copy = response.clone();
-        caches.open('lifemoment-static-v222').then(cache => cache.put(event.request, copy));
+        caches.open('lifemoment-static-v223').then(cache => cache.put(event.request, copy));
         return response;
       }).catch(() => caches.match('./index.html'));
     })
