@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v233';
+const CACHE = 'lifemoment-static-v234';
 const PRECACHE = [
       './',
       './index.html',
@@ -107,7 +107,7 @@ function isFreshResource(url) {
   return url.origin === self.location.origin && [
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
     '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js',
-    '/assets/css/app.css', '/assets/js/app.js', '/devotion.html', '/prayer.html', '/comfort.html'
+    '/assets/css/app.css', '/assets/js/app.js', '/devotion.html', '/prayer.html', '/comfort.html', '/topics.html', '/living-word.html'
   ].includes(url.pathname);
 }
 
