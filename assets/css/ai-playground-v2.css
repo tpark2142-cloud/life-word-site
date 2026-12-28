@@ -53,3 +53,8 @@
 @media (min-width: 768px) and (max-width: 1600px) and (pointer: coarse) and (orientation: landscape) {
  #ai-summary .ap-tools {grid-template-columns:repeat(3,minmax(0,1fr));}
 }
+
+/* Keep decorative background behind the interactive workspace and prevent hidden horizontal scroll. */
+.section-page.page-ai #ai-summary{overflow:hidden;overflow:clip}
+.section-page.page-ai #ai-summary::before{right:0;pointer-events:none}
+#ai-summary .ap-wrap{box-sizing:border-box;width:100%;min-width:0;position:relative;z-index:1}

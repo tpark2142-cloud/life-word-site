@@ -80,7 +80,8 @@
   $('ap-example').addEventListener('click',()=>{
     const example=examples[category]||examples.recommended;
     if ($('ap-prompt').value.trim() && !window.confirm(t('Replace your current text with an example?','현재 글을 예시로 변경할까요?'))) return;
-    $('ap-prompt').value=t(...example); $('ap-prompt').focus();
+    $('ap-prompt').value=t(...example);
+    $('ap-status').textContent=t('Example added. Tap the question box to edit it.','예시를 넣었습니다. 수정하려면 입력창을 눌러 주세요.');
   });
   $('ap-copy').addEventListener('click',async()=>{
     const value=$('ap-prompt').value.trim();
