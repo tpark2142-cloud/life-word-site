@@ -105,6 +105,31 @@ footer a:hover{color:var(--gold-light)}
     .sb-brand-sub{font-family:'EB Garamond',serif;font-size:11px;font-style:italic;color:#f4d889;margin-top:8px;line-height:1.5;text-shadow:0 0 14px rgba(244,216,137,.16)}
     .sb-group{padding:16px 0 4px;flex:1}
     .sb-group-label{font-family:'Cinzel',serif;font-size:9.6px;letter-spacing:.28em;color:rgba(255,255,255,.25);text-transform:uppercase;padding:0 22px 10px;display:block}
+
+/* Distinct, accessible group labels; leave active link highlighting unchanged. */
+.sidebar .sb-group > .sb-group-label {
+  margin: 0 14px 7px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  border-left: 3px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.45;
+}
+.sidebar .sb-group > .sb-group-label:nth-of-type(1) {
+  color: #F4D889;
+  background: rgba(244,216,137,.11);
+}
+.sidebar .sb-group > .sb-group-label:nth-of-type(2) {
+  color: #9DDDE8;
+  background: rgba(157,221,232,.11);
+}
+.sidebar .sb-group > .sb-group-label:nth-of-type(3) {
+  color: #D9C2F6;
+  background: rgba(217,194,246,.11);
+}
+
     .sb-link{display:flex;align-items:center;gap:12px;padding:11px 22px;font-family:'EB Garamond',serif;font-size:16px;color:rgba(255,255,255,.62);text-decoration:none;transition:background .18s,color .18s;position:relative}
     .sb-link::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2.5px;background:var(--gold);border-radius:0 2px 2px 0;transform:scaleY(0);transition:transform .2s}
     .sb-link:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.9)}

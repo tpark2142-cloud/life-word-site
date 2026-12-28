@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v225';
+const CACHE = 'lifemoment-static-v226';
 const PRECACHE = [
       './',
       './index.html',
@@ -64,6 +64,8 @@ const PRECACHE = [
       './manifest.json',
       './ko/manifest.json',
       './assets/css/app.css?v=20261114d',
+      './assets/css/app.css?v=20260813g',
+      './assets/css/app.css?v=20261001b',
       './assets/css/seo-pages.css?v=20260924a',
       './assets/js/app.js?v=20261227a',
       './assets/js/lang.js?v=20260815c',
@@ -101,10 +103,11 @@ self.addEventListener('activate', event => {
   })());
 });
 
-function isSanctuaryResource(url) {
+function isFreshResource(url) {
   return url.origin === self.location.origin && [
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
-    '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js'
+    '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js',
+    '/assets/css/app.css', '/devotion.html', '/prayer.html', '/comfort.html'
   ].includes(url.pathname);
 }
 
@@ -132,8 +135,8 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    // Fresh online Sanctuary pages and stylesheet; cached copy only when unavailable.
-    if (isSanctuaryResource(url)) return fromNetwork(request, cache, url);
+    // Fresh online Sanctuary pages, shared styles and standalone spiritual pages; cached copy when unavailable.
+    if (isFreshResource(url)) return fromNetwork(request, cache, url);
     const saved = await cache.match(request);
     if (saved) return saved;
     try {
