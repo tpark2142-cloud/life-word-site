@@ -1824,26 +1824,16 @@ html[lang="ko"] #popular-search-pages .home-update-list li{font-size:15px;line-h
   line-height: 1.45;
   cursor: pointer;
 }
-.sidebar .sb-group > .sb-group-label::before {
-  content: '';
-  position: absolute;
-  left: 18px;
-  top: 15%;
-  bottom: 15%;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: #69D7C5;
-  transform: scaleY(0);
-  transition: transform .18s ease;
+.sidebar .sb-group > .sb-group-label.is-group-active,
+.sidebar .sb-group > .sb-group-label:hover {
+  color: #A4F0E3;
 }
-.sidebar .sb-group > .sb-group-label.is-group-active::before {
-  transform: scaleY(1);
+.sidebar .sb-group > .sb-group-label::before {
+  content: none;
 }
 .sidebar .sb-group > .sb-group-label:focus-visible {
   outline: 2px solid #69D7C5;
   outline-offset: -3px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .sidebar .sb-group > .sb-group-label::before { transition: none; }
-}
+
 
