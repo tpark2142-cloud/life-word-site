@@ -1,0 +1,21 @@
+/* Mission resource viewer – contained in this site, no pop-up windows. */
+#mission-frame-dialog{box-sizing:border-box;width:min(1240px,94vw);height:92vh;height:92dvh;max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid #41635a;border-radius:14px;background:#10201e;color:#e6e5dc;font:16px/1.5 system-ui,sans-serif;box-shadow:0 18px 70px #0009;z-index:2147483000}
+#mission-frame-dialog[open]{display:flex;flex-direction:column}
+#mission-frame-dialog::backdrop{background:#050c0be0}
+#mission-frame-dialog .mf-header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;background:#20382d;border-bottom:1px solid #41635a;flex-shrink:0}
+#mission-frame-dialog .mf-title{font-size:clamp(17px,2.4vw,22px);color:#ead4a5;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere;margin:0}
+#mission-frame-dialog .mf-controls{display:flex;gap:7px;flex-shrink:0}
+#mission-frame-dialog button{appearance:none;font:600 15px/1.25 system-ui,sans-serif;min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid #53786b;background:#28483b;color:#fff;cursor:pointer;touch-action:manipulation}
+#mission-frame-dialog button:focus-visible,#mission-frame-dialog input:focus-visible{outline:3px solid #e7c278;outline-offset:2px}
+#mission-frame-dialog button:disabled{opacity:.4;cursor:default}
+#mission-frame-dialog .mf-notice{font-size:14px;color:#ced9d2;background:#182c25;padding:8px 14px;margin:0;flex-shrink:0;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+#mission-frame-dialog .mf-notice p{margin:0;flex:1;min-width:180px}
+#mission-frame-dialog .mf-main{flex:1;min-height:0;position:relative;background:#152620;overflow:auto}
+#mission-frame-dialog .mf-frame{display:block;border:0;width:100%;height:100%;background:white}
+#mission-frame-dialog .mf-frame[hidden],#mission-frame-dialog [hidden]{display:none!important}
+#mission-frame-dialog .mf-blocked{max-width:660px;margin:30px auto;padding:20px;color:#e6e5dc}
+#mission-frame-dialog .mf-blocked h3{color:#ead4a5;font-size:22px;margin:0 0 12px}
+#mission-frame-dialog .mf-blocked p{line-height:1.65}
+#mission-frame-dialog .mf-copy-status{color:#9fe3d6;font-size:13px}
+#mission-frame-dialog .mf-url{width:100%;padding:11px 12px;border:1px solid #57766d;border-radius:6px;color:#e6e5dc;background:#10201e;font:inherit}
+@media(max-width:700px){#mission-frame-dialog{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;margin:0}.mf-header{padding:9px!important}.mf-controls{gap:4px!important}.mf-controls button{padding:8px 10px!important}.mf-title{font-size:17px!important}#mission-frame-dialog .mf-notice{font-size:13px;padding:6px 9px}#mission-frame-dialog .mf-blocked{margin:10px auto;padding:15px}}

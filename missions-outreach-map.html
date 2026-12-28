@@ -9,8 +9,32 @@
 <style>
 :root{color-scheme:dark;--bg:#10201e;--card:#172725;--line:#41635a;--gold:#ead4a5;--text:#e6e5dc;--muted:#c8d2cb;--green:#83cbbd}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,sans-serif;color:var(--text)}main{max-width:1200px;margin:auto;padding:12px}h1{font-size:clamp(22px,3vw,30px);line-height:1.25;color:var(--gold);margin:8px 0}p{margin:6px 0;color:var(--muted)}a{color:#9fe3d6}button,.button{font:inherit;font-weight:600;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#243c35;color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}button.primary{background:#83cbbd;color:#10201e;border-color:#83cbbd}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #f0cb77;outline-offset:3px}.top,.buttons,.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between}.toolbar{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}.info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.pill{font-size:16px;font-weight:700;color:#9fe3d6}.legend{font-size:14px;color:var(--muted);margin:6px 0}.swatch{display:inline-block;width:18px;height:18px;vertical-align:middle;margin-right:4px;border:2px solid #64748b;background:rgba(100,116,139,.13)}.swatch.visited{border-color:#006a43;background:#36af72}.swatch.selected{border:3px solid #bc7b06;background:#f4c568}.map-wrap{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#d7ded6}#map{height:clamp(360px,62vh,690px);width:100%;background:#d7ded6;isolation:isolate}.leaflet-container{font:14px system-ui,sans-serif;color:#172725}.leaflet-popup-content-wrapper,.leaflet-popup-tip{color:#162923;background:white}.leaflet-popup-content a{color:#075b51}.leaflet-control-attribution a{color:#075b51}.church-pin{background:#155e59;color:white;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #0008;display:grid;place-items:center;font-size:20px}.status{min-height:24px;color:#ead4a5;font-size:15px;margin:7px 0}.privacy{font-size:14px;color:var(--muted)}.notice{background:#fff5db;color:#443016;padding:12px;border-radius:8px}.notice a{color:#075b51}.small{font-size:14px}.backup{margin:12px 0}.backup summary{cursor:pointer;color:#9fe3d6;font-weight:600;padding:8px 0}.frame-mode .standalone{display:none}@media(max-width:550px){main{padding:8px}.buttons button{flex:1 1 130px}.top{align-items:flex-start}#map{height:430px}.toolbar{padding:8px}.legend{gap:8px}.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important}}
 </style>
+<style id="missions-frame-inline-css">
+/* Mission resource viewer – contained in this site, no pop-up windows. */
+#mission-frame-dialog{box-sizing:border-box;width:min(1240px,94vw);height:92vh;height:92dvh;max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid #41635a;border-radius:14px;background:#10201e;color:#e6e5dc;font:16px/1.5 system-ui,sans-serif;box-shadow:0 18px 70px #0009;z-index:2147483000}
+#mission-frame-dialog[open]{display:flex;flex-direction:column}
+#mission-frame-dialog::backdrop{background:#050c0be0}
+#mission-frame-dialog .mf-header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;background:#20382d;border-bottom:1px solid #41635a;flex-shrink:0}
+#mission-frame-dialog .mf-title{font-size:clamp(17px,2.4vw,22px);color:#ead4a5;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere;margin:0}
+#mission-frame-dialog .mf-controls{display:flex;gap:7px;flex-shrink:0}
+#mission-frame-dialog button{appearance:none;font:600 15px/1.25 system-ui,sans-serif;min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid #53786b;background:#28483b;color:#fff;cursor:pointer;touch-action:manipulation}
+#mission-frame-dialog button:focus-visible,#mission-frame-dialog input:focus-visible{outline:3px solid #e7c278;outline-offset:2px}
+#mission-frame-dialog button:disabled{opacity:.4;cursor:default}
+#mission-frame-dialog .mf-notice{font-size:14px;color:#ced9d2;background:#182c25;padding:8px 14px;margin:0;flex-shrink:0;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+#mission-frame-dialog .mf-notice p{margin:0;flex:1;min-width:180px}
+#mission-frame-dialog .mf-main{flex:1;min-height:0;position:relative;background:#152620;overflow:auto}
+#mission-frame-dialog .mf-frame{display:block;border:0;width:100%;height:100%;background:white}
+#mission-frame-dialog .mf-frame[hidden],#mission-frame-dialog [hidden]{display:none!important}
+#mission-frame-dialog .mf-blocked{max-width:660px;margin:30px auto;padding:20px;color:#e6e5dc}
+#mission-frame-dialog .mf-blocked h3{color:#ead4a5;font-size:22px;margin:0 0 12px}
+#mission-frame-dialog .mf-blocked p{line-height:1.65}
+#mission-frame-dialog .mf-copy-status{color:#9fe3d6;font-size:13px}
+#mission-frame-dialog .mf-url{width:100%;padding:11px 12px;border:1px solid #57766d;border-radius:6px;color:#e6e5dc;background:#10201e;font:inherit}
+@media(max-width:700px){#mission-frame-dialog{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;margin:0}.mf-header{padding:9px!important}.mf-controls{gap:4px!important}.mf-controls button{padding:8px 10px!important}.mf-title{font-size:17px!important}#mission-frame-dialog .mf-notice{font-size:13px;padding:6px 9px}#mission-frame-dialog .mf-blocked{margin:10px auto;padding:15px}}
+
+</style>
 </head>
-<body>
+<body data-mission-frame-root>
 <main>
 <div class="top"><a class="standalone" href="./missions.html#mission-resource-menu" data-t="back">← Missions</a><div class="buttons standalone" aria-label="Language"><button id="en">EN</button><button id="ko">한글</button></div></div>
 <h1 data-t="title">Mill Woods &amp; Meadows Outreach Map</h1>
@@ -27,11 +51,11 @@
 <div class="legend"><span><i class="swatch visited"></i><span data-t="visited">Visited</span></span><span><i class="swatch"></i><span data-t="notmarked">Not marked</span></span><span><i class="swatch selected"></i><span data-t="selected">Selected</span></span><span data-t="size">Each square ≈ 250 × 250 m</span></div>
 </div>
 <div id="map" role="region" aria-label="Interactive outreach area map"></div>
-<div id="fallback" class="notice" hidden><span data-t="loadfail">The interactive map could not load. Check your internet connection and reload.</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Meadowlands+Baptist+Church+Edmonton" target="_blank" rel="noopener" data-t="google">View church in Google Maps</a></div>
+<div id="fallback" class="notice" hidden><span data-t="loadfail">The interactive map could not load. Check your internet connection and reload.</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Meadowlands+Baptist+Church+Edmonton" target="_self" rel="noopener" data-t="google">View church in Google Maps</a></div>
 <p id="status" class="status" role="status"></p>
 <p class="privacy" data-t="privacy">Only area squares are recorded, not houses or residents. A mark means the team visited the area, not every home. Records are saved in this browser on this device only; they are not automatically shared with other people or devices.</p>
 <details class="backup"><summary data-t="backup">Backup / transfer visited areas</summary><p class="small" data-t="backuphelp">Export a file for safekeeping or transfer to another device. Import adds the saved area marks to your current map; it does not delete existing marks.</p><div class="buttons"><button id="export" data-t="export">Export visits</button><button id="import" data-t="import">Import visits</button><input type="file" id="file" accept=".json,application/json" hidden></div></details>
-<p class="small"><a href="https://meadowlandsbaptist.com/" target="_blank" rel="noopener" data-t="website">Church website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Meadowlands+Baptist+Church+Edmonton" target="_blank" rel="noopener" data-t="google">View church in Google Maps</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+<p class="small"><a href="https://meadowlandsbaptist.com/" target="_self" rel="noopener" data-t="website">Church website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Meadowlands+Baptist+Church+Edmonton" target="_self" rel="noopener" data-t="google">View church in Google Maps</a> · <a href="https://www.openstreetmap.org/copyright" target="_self" rel="noopener">© OpenStreetMap contributors</a></p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script>
@@ -73,11 +97,97 @@ map=L.map('map',{minZoom:12,maxZoom:19,maxBounds:bounds,maxBoundsViscosity:1,scr
 const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);
 tiles.on('tileerror',()=>say('tiles'));tiles.on('load',()=>{if(lastStatus==='tiles')say('')});
 layer=L.layerGroup().addTo(map);
-L.marker(church,{icon:L.divIcon({className:'church-pin',html:'✝',iconSize:[32,32],iconAnchor:[16,16]}),title:'Meadowlands Baptist Church',alt:'Meadowlands Baptist Church'}).addTo(map).bindPopup('<strong>Meadowlands Baptist Church</strong><br>2215 17 St NW, Edmonton<br><a href="https://meadowlandsbaptist.com/" target="_blank" rel="noopener">Church website</a>');
+L.marker(church,{icon:L.divIcon({className:'church-pin',html:'✝',iconSize:[32,32],iconAnchor:[16,16]}),title:'Meadowlands Baptist Church',alt:'Meadowlands Baptist Church'}).addTo(map).bindPopup('<strong>Meadowlands Baptist Church</strong><br>2215 17 St NW, Edmonton<br><a href="https://meadowlandsbaptist.com/" target="_self" rel="noopener">Church website</a>');
 map.on('moveend zoomend',draw);map.on('click',e=>choose(e.latlng));draw();render();
 new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('map'));
 }catch(e){map=null;$('map').hidden=true;$('fallback').hidden=false;render()}
 }
+</script>
+<script id="missions-frame-inline-js">
+/* Internal mission resource viewer. Third-party framing restrictions are respected. */
+(function(){
+  'use strict';
+  var root=document.getElementById('missions')||document.querySelector('[data-mission-frame-root]');
+  if(!root)return;
+  var embedded=window.parent!==window, missionPage=!!document.getElementById('missions');
+  var lang=function(){return /^ko/i.test(document.documentElement.lang)?'ko':'en'};
+  var t={
+    en:{title:'Mission resource',back:'Back',close:'Close',copy:'Copy link',copied:'Link copied',copyFail:'Select the address to copy it.',note:'If the external page is blank or refuses to display, it does not allow this viewer. Copy its address if needed. No new window will open.',blockedTitle:'This source restricts embedded viewing',blocked:'The source website does not permit display in another website’s frame. Its original address is provided below. The Missions page will stay open.',address:'Resource address',local:'Resource opens inside the Missions page. Close this viewer to return.'},
+    ko:{title:'전도 자료 보기',back:'뒤로',close:'닫기',copy:'주소 복사',copied:'주소를 복사했습니다.',copyFail:'주소를 선택하여 복사하세요.',note:'외부 자료가 비어 있거나 표시를 거부하면 해당 사이트의 프레임 제한일 수 있습니다. 필요시 주소를 복사하세요. 새 창은 열리지 않습니다.',blockedTitle:'이 자료는 외부 프레임 표시가 제한됩니다',blocked:'원본 사이트가 다른 홈페이지 안에서 자료를 표시하는 것을 허용하지 않습니다. 아래에 원본 주소를 제공하며 Missions 페이지는 그대로 유지됩니다.',address:'자료 주소',local:'Missions 페이지 안에서 자료를 보고, 닫기를 눌러 돌아갈 수 있습니다.'}
+  };
+  // Explicit frame-ancestors or X-Frame-Options restrictions observed for these hosts.
+  var blockedHosts=new Set(['www.oikoumene.org','oikoumene.org','www.edmonton.ca','edmonton.ca','www.alberta.ca','alberta.ca']);
+  function safe(raw){
+    try{var u=new URL(raw,location.href);return u.protocol==='https:'||u.protocol==='http:'&&u.origin===location.origin?u:null}catch(e){return null}
+  }
+  function info(anchor){
+    var u=safe(anchor.getAttribute('href'));
+    if(!u||u.hash&&u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search)return null;
+    return {url:u.href,title:(anchor.textContent||anchor.getAttribute('aria-label')||u.hostname).trim().replace(/\s*↗\s*$/,'').slice(0,160)};
+  }
+  var dialog=null,frame=null,status=null,notice=null,blocked=null,urlField=null,backBtn=null,closeBtn=null,copyBtn=null,titleNode=null,blockedTitle=null,blockedCopy=null,stack=[],lastFocus=null,previousOverflow='';
+  function create(){
+    if(dialog)return;
+    dialog=document.createElement('dialog');dialog.id='mission-frame-dialog';dialog.setAttribute('aria-labelledby','mission-frame-title');
+    dialog.innerHTML='<div class="mf-header"><h2 id="mission-frame-title" class="mf-title"></h2><div class="mf-controls"><button type="button" id="mf-back"></button><button type="button" id="mf-close"></button></div></div><div class="mf-notice"><p id="mf-note"></p><button type="button" id="mf-copy"></button><span id="mf-status" class="mf-copy-status" role="status"></span></div><div class="mf-main"><iframe class="mf-frame" id="mission-resource-frame" name="mission-resource-frame" title="Mission resource" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="mf-blocked" id="mf-blocked" hidden><h3 id="mf-blocked-title"></h3><p id="mf-blocked-copy"></p><input class="mf-url" id="mf-url" type="text" readonly></div></div>';
+    document.body.appendChild(dialog);
+    var find=function(id){return document.getElementById(id)};
+    frame=find('mission-resource-frame');status=find('mf-status');notice=find('mf-note');blocked=find('mf-blocked');urlField=find('mf-url');backBtn=find('mf-back');closeBtn=find('mf-close');copyBtn=find('mf-copy');titleNode=find('mission-frame-title');blockedTitle=find('mf-blocked-title');blockedCopy=find('mf-blocked-copy');
+    closeBtn.onclick=function(){dialog.close()};
+    backBtn.onclick=function(){if(stack.length>1){stack.pop();render(stack[stack.length-1])}};
+    copyBtn.onclick=async function(){
+      var current=stack[stack.length-1];if(!current)return;
+      var s=t[lang()];try{await navigator.clipboard.writeText(current.url);status.textContent=s.copied;}catch(e){
+        var input=document.createElement('textarea');input.value=current.url;input.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;opacity:0';dialog.appendChild(input);input.focus();input.select();
+        var ok=false;try{ok=document.execCommand('copy')}catch(_e){}
+        if(ok){input.remove();copyBtn.focus();status.textContent=s.copied;}else{input.style.cssText='display:block;width:100%;min-height:65px;font-size:16px';status.textContent=s.copyFail;input.addEventListener('blur',function(){input.remove()},{once:true})}
+      }
+    };
+    dialog.addEventListener('close',function(){frame.src='about:blank';stack=[];document.body.style.overflow=previousOverflow;if(lastFocus&&lastFocus.isConnected)lastFocus.focus();lastFocus=null});
+  }
+  function render(item){
+    var u=safe(item.url);if(!u)return;
+    var s=t[lang()],foreign=u.origin!==location.origin,restricted=blockedHosts.has(u.hostname);
+    titleNode.textContent=item.title||s.title;frame.title=item.title||s.title;
+    backBtn.textContent=s.back;backBtn.disabled=stack.length<2;closeBtn.textContent=s.close;copyBtn.textContent=s.copy;status.textContent='';
+    notice.textContent=foreign?s.note:s.local;copyBtn.hidden=!foreign;
+    blockedTitle.textContent=s.blockedTitle;blockedCopy.textContent=s.blocked;urlField.setAttribute('aria-label',s.address);urlField.value=u.href;
+    blocked.hidden=!restricted;frame.hidden=restricted;
+    frame.src=restricted?'about:blank':u.href;
+  }
+  function open(item){
+    var u=safe(item.url);if(!u)return;
+    if(embedded&&!missionPage){
+      // Same-origin parent receives resource links from the map or a PDF page.
+      window.parent.postMessage({type:'lifemoment-mission-resource',url:u.href,title:item.title},location.origin);return;
+    }
+    create();
+    if(!dialog.open){lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;stack=[];dialog.showModal();document.body.style.overflow='hidden';}
+    if(stack.length&&stack[stack.length-1].url===u.href)return;
+    stack.push({url:u.href,title:String(item.title||'').slice(0,160)});render(stack[stack.length-1]);closeBtn.focus();
+  }
+  function handle(event){
+    var a=event.target.closest&&event.target.closest('a[href]');
+    if(!a||!root.contains(a))return;
+    if(event.type==='auxclick'&&event.button!==1)return;
+    var item=info(a);if(!item)return;
+    event.preventDefault();event.stopImmediatePropagation();open(item);
+  }
+  root.addEventListener('click',handle,true);
+  root.addEventListener('auxclick',handle,true);
+  if(missionPage){
+    // Accept messages only from our direct, same-origin embedded tool frames.
+    window.addEventListener('message',function(event){
+      if(event.origin!==location.origin||!event.data)return;
+      var candidate=frame&&event.source===frame.contentWindow;
+      if(!candidate){candidate=Array.from(root.querySelectorAll('iframe.mr-map-frame')).some(function(el){return event.source===el.contentWindow})}
+      if(!candidate)return;
+      if(event.data.type==='lifemoment-mission-resource'){open({url:event.data.url,title:event.data.title});}
+      if(event.data.type==='lifemoment-mission-close'&&dialog&&dialog.open)dialog.close();
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
