@@ -86,6 +86,24 @@
     .admin-thumb{width:100%;height:220px;}
     .stats-summary-grid,.stats-chart-grid,.stats-explain-grid{grid-template-columns:1fr;}
   }
+  #visit-dashboard .visit-charts{display:grid;gap:16px;margin-top:20px}
+  #visit-dashboard .visit-table-wrap{overflow-x:auto;margin-top:12px}
+  #visit-dashboard .visit-table{width:100%;border-collapse:collapse;font:15px/1.4 system-ui,sans-serif;color:#263d36;min-width:420px}
+  #visit-dashboard .visit-table th,#visit-dashboard .visit-table td{padding:10px 9px;border-bottom:1px solid #d9ddd5;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #visit-dashboard .visit-table th:first-child,#visit-dashboard .visit-table td:first-child{text-align:left}
+  #visit-dashboard .visit-table th:last-child,#visit-dashboard .visit-table td:last-child{text-align:left;min-width:140px;width:38%}
+  #visit-dashboard .visit-table thead th{background:#e8efe9;color:#243f37;font-weight:700}
+  #visit-dashboard .visit-meter{display:flex;height:12px;background:#e5e6e1;border-radius:4px;overflow:hidden;width:100%}
+  #visit-dashboard .visit-meter .en{background:#b38237}
+  #visit-dashboard .visit-meter .ko{background:#287c70}
+  #visit-dashboard .visit-legend{font:14px system-ui,sans-serif;margin:8px 0;color:#334c43}
+  #visit-dashboard .visit-legend i{width:11px;height:11px;display:inline-block;margin-right:5px;border-radius:2px}
+  #visit-dashboard .visit-legend .en{background:#b38237}
+  #visit-dashboard .visit-legend .ko{background:#287c70;margin-left:14px}
+  #visit-dashboard .visit-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  #visit-dashboard .visit-kpi{border:1px solid #d8ded5;border-radius:10px;background:#f7faf5;padding:14px}
+  #visit-dashboard .visit-kpi strong{font-size:24px;color:#234a40;display:block}
+  #visit-dashboard .visit-kpi small{font:14px system-ui,sans-serif;color:#52665b}
 </style>
 </head>
 <body class="admin-body">
@@ -121,6 +139,22 @@
     </div>
 
     <div class="admin-dashboard" id="admin-dashboard">
+      <div class="admin-card admin-panel" id="visit-dashboard" style="margin-bottom:24px;">
+        <div class="admin-panel-head">
+          <div><h2>Homepage Visits · 홈페이지 접속 통계</h2><p class="admin-subtext">English / Korean / Total · 영어 / 한국어 / 합계</p></div>
+          <button class="admin-btn secondary" id="refresh-homepage-visits" type="button">Refresh · 새로고침</button>
+        </div>
+        <p class="admin-session" id="visit-source" role="status">Sign in to load recorded homepage visits.</p>
+        <div class="admin-list" id="homepage-visits-list"></div>
+        <div id="homepage-visits-summary"></div>
+        <div class="visit-charts">
+          <div class="stats-chart-card"><h3>Daily · 일별</h3><p>Last 7 days · 최근 7일</p><div id="daily-visits-chart"></div></div>
+          <div class="stats-chart-card"><h3>Monthly · 월별</h3><p>Last 6 months · 최근 6개월</p><div id="monthly-visits-chart"></div></div>
+          <div class="stats-chart-card"><h3>Yearly · 연별</h3><p>Last 5 years · 최근 5년</p><div id="yearly-visits-chart"></div></div>
+        </div>
+        <p class="admin-session">Counts are recorded homepage visits by browser session and language, not unique people or all page views. Dates use your device time zone. AI tool usage and private journals are not included.</p>
+      </div>
+      
       <div class="admin-card admin-panel">
         <div class="admin-panel-head">
           <div>
@@ -184,48 +218,6 @@
         <p class="admin-session" id="gallery-reaction-icons-status" role="status">Sign in, then load or change the reaction icons.</p>
         <div class="admin-actions">
           <button class="admin-btn primary" id="save-gallery-reaction-icons" type="button">Save Reaction Icons</button>
-        </div>
-      </div>
-
-      <div class="admin-card admin-panel" style="margin-top:24px;">
-        <div class="admin-panel-head">
-          <div>
-            <h2>Homepage Visits</h2>
-            <p class="admin-subtext">A simple homepage visit summary, separated into English and Korean.</p>
-          </div>
-        </div>
-        <p class="admin-session">If Supabase is connected, these numbers come from all devices. If not, this panel falls back to this browser only.</p>
-        <div class="stats-explain-grid">
-          <article class="stats-explain-card">
-            <h3>Supabase Counts</h3>
-            <p>Use this panel when you want a simple English and Korean homepage count across phones, tablets, and computers.</p>
-          </article>
-          <article class="stats-explain-card">
-            <h3>Google Analytics</h3>
-            <p>Use Google Analytics for broader traffic details like traffic sources, pages, and longer visitor trends.</p>
-          </article>
-        </div>
-        <div class="admin-list" id="homepage-visits-list"></div>
-        <div class="stats-summary-grid" id="homepage-visits-summary"></div>
-        <div class="stats-chart-grid">
-          <div class="stats-chart-card">
-            <h3>Daily Visits</h3>
-            <p>Last 7 days</p>
-            <div class="stats-legend"><span><i class="legend-en"></i>English</span><span><i class="legend-ko"></i>Korean</span></div>
-            <div class="stats-bars" id="daily-visits-chart"></div>
-          </div>
-          <div class="stats-chart-card">
-            <h3>Monthly Visits</h3>
-            <p>Last 6 months</p>
-            <div class="stats-legend"><span><i class="legend-en"></i>English</span><span><i class="legend-ko"></i>Korean</span></div>
-            <div class="stats-bars" id="monthly-visits-chart"></div>
-          </div>
-          <div class="stats-chart-card">
-            <h3>Yearly Visits</h3>
-            <p>Last 5 years</p>
-            <div class="stats-legend"><span><i class="legend-en"></i>English</span><span><i class="legend-ko"></i>Korean</span></div>
-            <div class="stats-bars" id="yearly-visits-chart"></div>
-          </div>
         </div>
       </div>
 
@@ -302,6 +294,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/travel-admin.js?v=20261227a"></script>
+  <script src="assets/js/travel-admin.js?v=20261228a"></script>
 </body>
 </html>

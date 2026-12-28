@@ -1,0 +1,19 @@
+#ai-summary .ap-wrap{max-width:1050px;margin:0 auto;padding:clamp(16px,3vw,36px);color:#e9e6d9}
+#ai-summary .ap-title{font-family:inherit;color:#d8b56d;font-size:clamp(28px,5vw,44px);margin:0 0 12px;line-height:1.2}
+#ai-summary .ap-intro,#ai-summary .ap-note{font-size:16px;line-height:1.65;color:#b9c5bf;margin:0 0 22px}
+#ai-summary .ap-compose{background:#172725;border:1px solid #35524e;border-radius:14px;padding:20px;margin-bottom:24px}
+#ai-summary .ap-compose label{display:block;font-weight:600;font-size:16px;color:#e5eadf;margin-bottom:10px}
+#ai-summary .ap-compose textarea{display:block;width:100%;box-sizing:border-box;background:#101c1b;color:#f2f2ec;border:1px solid #54736d;border-radius:9px;font:inherit;font-size:16px;line-height:1.5;padding:12px;resize:vertical}
+#ai-summary .ap-actions,#ai-summary .ap-filters{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+#ai-summary .ap-filters{margin:0 0 18px}
+#ai-summary .ap-actions button,#ai-summary .ap-filters button{background:#192a28;color:#d0e4df;border:1px solid #4b7771;border-radius:9px;padding:10px 14px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+#ai-summary .ap-filters button[aria-pressed=true],#ai-summary #ap-copy{background:#8dd2c5;color:#102521;border-color:#8dd2c5;font-weight:700}
+#ai-summary #ap-status{font-size:14px;color:#a7dfd0;margin:8px 0 0;min-height:1.3em}
+#ai-summary .ap-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+#ai-summary .ap-tool{background:#172725;border:1px solid #35524e;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px}
+#ai-summary .ap-tool h3{font:inherit;font-size:19px;font-weight:700;color:#e2d2ab;margin:0}
+#ai-summary .ap-tool p{color:#c4d0ca;font-size:15px;line-height:1.5;margin:0 0 8px}
+#ai-summary .ap-tool a{align-self:flex-start;margin-top:auto;color:#9fe3d6;font-weight:600;padding:10px 0;min-height:44px;box-sizing:border-box;text-decoration:none;font-size:15px}
+#ai-summary .ap-tool a:hover{text-decoration:underline}
+#ai-summary .ap-note{margin:22px 0 0;font-size:14px}
+#ai-summary .ap-wrap :focus-visible{outline:3px solid #f0cb77;outline-offset:3px}

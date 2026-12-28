@@ -45,6 +45,7 @@ gtag('config', 'G-2SJCBS84VD');
   }catch(_e){}
 })();
 </script><link rel="stylesheet" href="assets/css/app.css?v=20260813g">
+<link rel="stylesheet" href="assets/css/ai-playground-v2.css?v=20261228a">
 </head>
 <body class="section-page page-ai" data-title-en="AI Playground | Life's Moments, God's Word" data-title-ko="AI 놀이터 | 삶의 순간들, 하나님의 말씀">
 
@@ -918,83 +919,18 @@ gtag('config', 'G-2SJCBS84VD');
 
 <!-- AI SEARCH -->
 <section class="gallery-section" id="ai-summary">
-  <div class="ai-inner">
-    <p class="s-lbl">Helpful Tools</p>
-    <h2 class="s-title">AI Playground</h2>
-    <p class="s-intro">Try friendly AI tools for questions, music, images, voice, design, and learning. Each link opens in a new tab so your Home page remains easy to return to. Updated November 2026: most tools are free to try — s</p>
-    <div class="ai-card">
-      <div class="ai-card-head">
-        <div class="ai-head-icon">
-          <img src="assets/img/ai-search-icon.jpg" alt="AI Playground icon">
-        </div>
-        <div class="ai-head-text">
-          <h3>Ask One Question, Try Several AI Tools</h3>
-          <p>Type a Bible question, everyday question, writing idea, music idea, or learning topic. The page prepares one clear question for several AI tools.</p>
-        </div>
-      </div>
-      <div class="ai-card-body">
-        <div class="ai-playground-grid">
-          <details class="ai-playground-window" open>
-            <summary class="ai-search-shell">
-              <span class="ai-search-placeholder">Ask: Bible help, daily life, writing, learning...</span>
-              <span class="ai-search-button">AI Search</span>
-            </summary>
-            <div class="ai-window-body">
-              <label class="ai-hub-label" id="ai-helper-label" for="ai-hub-query">Type any question. We will prepare it for AI.</label>
-              <div class="ai-hub-search">
-                <input class="ai-hub-input" id="ai-hub-query" type="text" placeholder="Type your question here..." autocomplete="off">
-                <button class="ai-submit" id="ai-helper-button" type="button" onclick="runAiWorkspaceSearch()">Prepare Question</button>
-              </div>
-              <div class="ai-hub-chips" aria-label="AI question examples">
-                <button class="ai-mini-chip" type="button" onclick="fillAiWorkspace('What Bible verses can comfort someone who feels lonely?')">Bible Comfort</button>
-                <button class="ai-mini-chip" type="button" onclick="fillAiWorkspace('Help me write a warm short note for someone who is discouraged.')">Writing</button>
-                <button class="ai-mini-chip" type="button" onclick="fillAiWorkspace('Give me a peaceful music idea for a quiet evening video.')">Music Idea</button>
-                <button class="ai-mini-chip" type="button" onclick="fillAiWorkspace('Explain this topic in simple English for a beginner.')">Learning</button>
-              </div>
-              <ol class="ai-guide-steps" aria-label="How to get better AI answers">
-                <li id="ai-guide-step-1">Write one clear question.</li>
-                <li id="ai-guide-step-2">Choose a tool: answer, research, writing, music, or design.</li>
-                <li id="ai-guide-step-3">If the tool opens blank, paste the copied question.</li>
-              </ol>
-              <p class="ai-hub-note" id="ai-helper-note">Some tools open with your question. Others need you to paste it after the new tab opens.</p>
-              <div class="ai-workspace-result" id="ai-workspace-result" aria-live="polite"></div>
-              <div class="ai-result-label">AI Search Tools</div>
-              <div class="ai-result-verses">
-<details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">1. Muse</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Meta's personal AI assistant — chat, plan, and get help with everyday tasks like email, schedules, and web research.</p><a class="ai-tool-open" href="https://muse.ai" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">2. ChatGPT Search</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Helpful for natural-language searching, quick summaries, and easy follow-up questions in one place.</p><a class="ai-tool-open" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">3. Google Gemini</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Good for broad question-and-answer searching with quick summaries and practical next steps.</p><a class="ai-tool-open" href="open-gemini.html">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">4. Grok</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Helpful for real-time questions, current topics, and quick idea exploration.</p><a class="ai-tool-open" href="open-grok.html">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">5. Claude</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Helpful for thoughtful writing, longer summaries, gentle wording, and careful idea organization.</p><a class="ai-tool-open" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">6. Microsoft Copilot</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">A helpful option if you prefer Microsoft tools and a familiar search layout.</p><a class="ai-tool-open" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">7. Genspark</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">A multi-tool AI workspace that can combine chat, search, and content tools in one place.</p><a class="ai-tool-open" href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">8. Felo AI</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">A useful AI search option for fast summaries, source-based browsing, and multilingual research.</p><a class="ai-tool-open" href="https://felo.ai/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">9. Perplexity</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Useful for research-style searching with clear source links and organized answers.</p><a class="ai-tool-open" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">10. Wrtn</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">A Korean AI assistant for chatting, writing help, and image creation. Free to start, and easy to use in Korean.</p><a class="ai-tool-open" href="https://wrtn.ai" target="_blank" rel="noopener noreferrer">Open</a></div></details>  
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">11. Brave Search / Ask Brave</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">A privacy-focused option that combines AI-style answers with standard search results.</p><a class="ai-tool-open" href="https://search.brave.com/" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">12. Manus AI</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">An autonomous AI agent — give it a goal and it researches, builds, and finishes multi-step tasks on its own.</p><a class="ai-tool-open" href="https://manus.im" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">13. DeepSeek</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">A free AI chat from China, strong at coding, math, and step-by-step reasoning.</p><a class="ai-tool-open" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">14. Meta AI</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Meta's free AI assistant for chat, questions, and images — also inside Facebook, Instagram, and WhatsApp.</p><a class="ai-tool-open" href="https://www.meta.ai" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-              </div>
-            </div>
-          </details>
-          <details class="ai-playground-window" open>
-            <summary class="ai-search-shell">
-              <span class="ai-search-placeholder">Create: music, images, design, voice, video...</span>
-              <span class="ai-search-button">Creative AI</span>
-            </summary>
-            <div class="ai-window-body">
-              <div class="ai-result-label">Creative AI Tools</div>
-              <div class="ai-workspace-result ai-creative-workspace-result" id="ai-creative-workspace-result" aria-live="polite"></div>
-              <div class="ai-result-verses">
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">1. Suno AI</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Music playground for creating song ideas from simple prompts.</p><a class="ai-tool-open" href="https://suno.com/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">2. Canva AI</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Easy design help for cards, posts, flyers, and simple visual projects.</p><a class="ai-tool-open" href="https://www.canva.com/ai/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">3. ElevenLabs</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Voice and text-to-speech playground for narration and audio tests.</p><a class="ai-tool-open" href="https://elevenlabs.io/text-to-speech" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">4. Runway</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Video and motion AI tools for creative experiments.</p><a class="ai-tool-open" href="https://runwayml.com/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">5. Google NotebookLM</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Research and learning workspace for notes, documents, links, and summaries.</p><a class="ai-tool-open" href="https://notebooklm.google/" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-                <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">6. Google AI Studio</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Google's Gemini model playground for prompts, experiments, and AI prototypes.</p><a class="ai-tool-open" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">7. Ideogram</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">AI image maker that puts text inside images unusually well — posters, logos, and signs.</p><a class="ai-tool-open" href="https://ideogram.ai" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">8. CapCut</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Free video editor with AI captions and effects — handy for Shorts and Reels.</p><a class="ai-tool-open" href="https://www.capcut.com" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">9. Udio</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">Make full songs with vocals from a short text prompt — Suno's biggest rival.</p><a class="ai-tool-open" href="https://www.udio.com" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">10. Mureka</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">AI song maker that turns your lyrics or a melody into finished songs.</p><a class="ai-tool-open" href="https://www.mureka.ai" target="_blank" rel="noopener noreferrer">Open</a></div></details> <details class="ai-verse-card"><summary class="ai-verse-topic"><span class="ai-tool-name">11. Soundraw</span></summary><div class="ai-verse-detail"><p class="ai-verse-text ai-tool-desc">AI background-music maker for videos — pick a mood and length; instrumental only.</p><a class="ai-tool-open" href="https://soundraw.io" target="_blank" rel="noopener noreferrer">Open</a></div></details>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
+  <div class="ap-wrap" id="ap-workspace">
+    <h2 class="ap-title" id="ap-title">AI Playground</h2>
+    <p class="ap-intro" id="ap-intro">Choose what you want to do. Open a tool directly, or prepare a prompt first.</p>
+    <div class="ap-compose">
+      <label for="ap-prompt" id="ap-label">Your question or idea (optional)</label>
+      <textarea id="ap-prompt" rows="3" placeholder="What would you like to do?"></textarea>
+      <div class="ap-actions"><button type="button" id="ap-example">Try an example</button><button type="button" id="ap-copy">Copy prompt</button></div>
+      <p id="ap-status" role="status" aria-live="polite"></p>
     </div>
+    <div id="ap-filters" class="ap-filters" role="group" aria-label="Tool categories"></div>
+    <div id="ap-tools" class="ap-tools"></div>
+    <p class="ap-note" id="ap-note">Tools open in a new tab. Paste your copied prompt there. Some services require an account or payment. Do not enter private information.</p>
   </div>
 </section>
 
@@ -1752,7 +1688,8 @@ window.closePopularBiblePage = function(){
 <script src="assets/js/lang.js?v=20260815c"></script>
 <script src="assets/js/pwa.js?v=20260606b"></script>
 
-<script>document.querySelectorAll('.sidebar .sb-link').forEach(function(link){link.classList.remove('active')});var current=document.querySelector('.sidebar .sb-link[href="ai-playground.html"]');if(current)current.classList.add('active');</script></body>
+<script>document.querySelectorAll('.sidebar .sb-link').forEach(function(link){link.classList.remove('active')});var current=document.querySelector('.sidebar .sb-link[href="ai-playground.html"]');if(current)current.classList.add('active');</script><script src="assets/js/ai-playground-v2.js?v=20261228a"></script>
+</body>
 </html>
 
 

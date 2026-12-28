@@ -74,6 +74,7 @@ const DEFAULT_LIVING_ITEMS = [
   }
 ];
 
+let visitRenderSequence = 0;
 let galleryItems = normalizeGalleryItems(loadStoredItems(STORAGE_GALLERY, DEFAULT_GALLERY_ITEMS));
 let galleryFeedbackAdminEntries = [];
 let livingWordItems = normalizeLivingWordItems(loadStoredItems(STORAGE_LIVING, DEFAULT_LIVING_ITEMS));
@@ -110,6 +111,7 @@ passwordInput.addEventListener('keydown', event => {
 });
 document.getElementById('logout-button').addEventListener('click', logout);
 document.getElementById('refresh-public-button').addEventListener('click', refreshData);
+document.getElementById('refresh-homepage-visits')?.addEventListener('click', renderHomepageVisitStats);
 document.getElementById('refresh-gallery-feedback').addEventListener('click', loadGalleryFeedbackAdminEntries);
 document.getElementById('gallery-photo-stem').addEventListener('change', event => {
   const stem = event.target.value.trim();
@@ -244,6 +246,8 @@ async function logout(){
 }
 
 function showLogin(){
+  ++visitRenderSequence;
+  ['homepage-visits-list','homepage-visits-summary','daily-visits-chart','monthly-visits-chart','yearly-visits-chart'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
   loginCard.style.display = 'block';
   dashboard.style.display = 'none';
 }
@@ -620,36 +624,31 @@ function loadHomepageVisitStats(){
 }
 
 async function loadHomepageVisitStatsRemote(){
-  if (!supabaseClient) {
-    return null;
-  }
+  if (!supabaseClient) return null;
   try {
-    const { data, error } = await supabaseClient
-      .from('homepage_visits')
-      .select('id, visited_at, language, session_key')
-      .order('visited_at', { ascending: false });
-    if (error) throw error;
-    const rows = Array.isArray(data) ? data : [];
-    const history = rows
-      .map(item => ({
-        at: item.visited_at || '',
-        lang: item.language === 'ko' ? 'ko' : 'en'
-      }))
-      .filter(item => item.at);
-    const sessionKeys = new Set(
-      rows
-        .map(item => String(item.session_key || '').trim())
-        .filter(Boolean)
-    );
-    return {
-      totalViews: rows.length,
-      browserSessions: sessionKeys.size,
-      lastVisitedAt: rows.length ? (rows[0].visited_at || '') : '',
-      history
-    };
-  } catch (_error) {
-    return null;
-  }
+    const { data: sessionData, error: authError } = await supabaseClient.auth.getSession();
+    if (authError || !sessionData?.session) return null;
+    // Supabase normally caps a response at 1,000 rows. Count all pages.
+    const rows = [];
+    const pageSize = 500;
+    let expected = null;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error, count } = await supabaseClient.from('homepage_visits')
+        .select('id, visited_at, language, session_key', { count: 'exact' })
+        .order('visited_at', { ascending: false }).order('id', {ascending:false})
+        .range(offset, offset + pageSize - 1);
+      if (error || !Array.isArray(data)) throw error || new Error('Unavailable visit data');
+      if (expected === null) expected = count;
+      rows.push(...data);
+      if (data.length < pageSize) break;
+    }
+    const uniqueRows = [...new Map(rows.map(item=>[item.id,item])).values()];
+    if (expected !== null && uniqueRows.length !== expected) throw new Error('Visit records changed during retrieval; refresh again.');
+    const history = uniqueRows.map(item=>({at:item.visited_at||'',lang:item.language==='ko'?'ko':'en'}))
+      .filter(item=>item.at && !Number.isNaN(new Date(item.at).getTime()));
+    const sessionKeys = new Set(uniqueRows.map(item=>String(item.session_key||'').trim()).filter(Boolean));
+    return {totalViews:history.length, browserSessions:sessionKeys.size, lastVisitedAt:uniqueRows[0]?.visited_at||'', history};
+  } catch (_error) { return null; }
 }
 
 function saveStoredItems(key, value){
@@ -943,72 +942,34 @@ function formatVisitDateTime(value){
 async function renderHomepageVisitStats(){
   const list = document.getElementById('homepage-visits-list');
   const summary = document.getElementById('homepage-visits-summary');
-  if (!list) return;
-  const stats = await loadHomepageVisitStatsRemote() || loadHomepageVisitStats();
+  const source = document.getElementById('visit-source');
+  if (!list || !summary || !source) return;
+  const generation = ++visitRenderSequence;
+  source.textContent = 'Loading visit records… · 접속 기록 불러오는 중…';
+  const remote = await loadHomepageVisitStatsRemote();
+  if (generation !== visitRenderSequence || dashboard.style.display === 'none') return;
+  const stats = remote || loadHomepageVisitStats();
   const history = Array.isArray(stats.history) ? stats.history : [];
-  const todayEnglish = countVisitsOnDate(history, new Date(), 'en');
-  const monthEnglish = countVisitsInMonth(history, new Date(), 'en');
-  const yearEnglish = countVisitsInYear(history, new Date(), 'en');
-  const totalEnglish = countVisitsAll(history, 'en');
-  const todayKorean = countVisitsOnDate(history, new Date(), 'ko');
-  const monthKorean = countVisitsInMonth(history, new Date(), 'ko');
-  const yearKorean = countVisitsInYear(history, new Date(), 'ko');
-  const totalKorean = countVisitsAll(history, 'ko');
-  list.innerHTML = `
-    <article class="admin-item" style="grid-template-columns:repeat(3,minmax(0,1fr));">
-      <div>
-        <h3>${escapeHtml(String(stats.totalViews || 0))}</h3>
-        <p class="admin-meta">Total homepage visits counted here</p>
-      </div>
-      <div>
-        <h3>${escapeHtml(String(stats.browserSessions || 0))}</h3>
-        <p class="admin-meta">Unique open sessions across devices</p>
-      </div>
-      <div>
-        <h3>${escapeHtml(formatVisitDateTime(stats.lastVisitedAt))}</h3>
-        <p class="admin-meta">Most recent homepage visit</p>
-      </div>
-    </article>
-  `;
-  if (summary) {
-    summary.innerHTML = `
-      <article class="stats-card">
-        <h3>${escapeHtml(String(todayEnglish))}</h3>
-        <p>English Today</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(monthEnglish))}</h3>
-        <p>English This Month</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(yearEnglish))}</h3>
-        <p>English This Year</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(totalEnglish))}</h3>
-        <p>English Total</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(todayKorean))}</h3>
-        <p>Korean Today</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(monthKorean))}</h3>
-        <p>Korean This Month</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(yearKorean))}</h3>
-        <p>Korean This Year</p>
-      </article>
-      <article class="stats-card">
-        <h3>${escapeHtml(String(totalKorean))}</h3>
-        <p>Korean Total</p>
-      </article>
-    `;
-  }
-  renderVisitComparisonChart('daily-visits-chart', buildDailyVisitBuckets(history, 7));
-  renderVisitComparisonChart('monthly-visits-chart', buildMonthlyVisitBuckets(history, 6));
-  renderVisitComparisonChart('yearly-visits-chart', buildYearlyVisitBuckets(history, 5));
+  const now = new Date();
+  source.textContent = remote
+    ? 'Source: Supabase server records · 서버 접속 기록 | Updated: ' + now.toLocaleString()
+    : 'Server records unavailable. This browser only · 서버 기록을 불러오지 못했습니다. 현재 브라우저 기록만 표시합니다.';
+  const number = n=>Number(n||0).toLocaleString();
+  list.innerHTML = '<div class="visit-kpis">'+[
+    [number(stats.totalViews),'Recorded visits · 기록된 접속'],
+    [number(stats.browserSessions),'Browser sessions · 브라우저 세션'],
+    [formatVisitDateTime(stats.lastVisitedAt),'Latest visit · 최근 접속']
+  ].map(([v,l])=>'<div class="visit-kpi"><strong>'+escapeHtml(v)+'</strong><small>'+escapeHtml(l)+'</small></div>').join('')+'</div>';
+  const buckets = [
+    {label:'Today · 오늘',en:countVisitsOnDate(history,now,'en'),ko:countVisitsOnDate(history,now,'ko')},
+    {label:'This month · 이번 달',en:countVisitsInMonth(history,now,'en'),ko:countVisitsInMonth(history,now,'ko')},
+    {label:'This year · 올해',en:countVisitsInYear(history,now,'en'),ko:countVisitsInYear(history,now,'ko')},
+    {label:'All recorded · 전체 기록',en:countVisitsAll(history,'en'),ko:countVisitsAll(history,'ko')}
+  ];
+  renderVisitComparisonChart('homepage-visits-summary',buckets);
+  renderVisitComparisonChart('daily-visits-chart',buildDailyVisitBuckets(history,7));
+  renderVisitComparisonChart('monthly-visits-chart',buildMonthlyVisitBuckets(history,6));
+  renderVisitComparisonChart('yearly-visits-chart',buildYearlyVisitBuckets(history,5));
 }
 
 function countVisitsOnDate(history, targetDate, lang){
@@ -1079,7 +1040,7 @@ function buildMonthlyVisitBuckets(history, months){
     const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
     const key = formatMonthKey(date);
     buckets.push({
-      label: date.toLocaleDateString(undefined, { month: 'short' }),
+      label: date.toLocaleDateString(undefined, { year:'numeric', month: 'short' }),
       en: history.reduce((sum, item) => sum + (formatMonthKey(item.at) === key && getVisitItemLang(item) === 'en' ? 1 : 0), 0),
       ko: history.reduce((sum, item) => sum + (formatMonthKey(item.at) === key && getVisitItemLang(item) === 'ko' ? 1 : 0), 0)
     });
@@ -1102,24 +1063,16 @@ function buildYearlyVisitBuckets(history, years){
   return buckets;
 }
 
-function renderVisitComparisonChart(containerId, buckets){
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  const maxCount = Math.max(...buckets.flatMap(bucket => [bucket.en || 0, bucket.ko || 0]), 1);
-  container.innerHTML = buckets.map(bucket => {
-    const enHeight = bucket.en ? Math.max(8, Math.round((bucket.en / maxCount) * 150)) : 8;
-    const koHeight = bucket.ko ? Math.max(8, Math.round((bucket.ko / maxCount) * 150)) : 8;
-    return `
-      <div class="stats-bar-wrap">
-        <div class="stats-bar-values"><span>E ${escapeHtml(String(bucket.en || 0))}</span><span>K ${escapeHtml(String(bucket.ko || 0))}</span></div>
-        <div class="stats-bar-group">
-          <div class="stats-bar stats-bar-en" style="height:${enHeight}px;"></div>
-          <div class="stats-bar stats-bar-ko" style="height:${koHeight}px;"></div>
-        </div>
-        <div class="stats-bar-label">${escapeHtml(bucket.label)}</div>
-      </div>
-    `;
+function renderVisitComparisonChart(containerId,buckets){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  const max=Math.max(1,...buckets.map(b=>b.en+b.ko));
+  const num=n=>Number(n||0).toLocaleString();
+  const rows=buckets.map(({label,en,ko})=>{
+    const total=en+ko;
+    return '<tr><th scope="row">'+escapeHtml(label)+'</th><td>'+num(en)+'</td><td>'+num(ko)+'</td><td><strong>'+num(total)+'</strong></td><td><div class="visit-meter" aria-hidden="true"><span class="en" style="width:'+(en/max*100)+'%"></span><span class="ko" style="width:'+(ko/max*100)+'%"></span></div></td></tr>';
   }).join('');
+  container.innerHTML='<div class="visit-legend"><i class="en"></i>EN · English <i class="ko"></i>KR · 한국어</div><div class="visit-table-wrap"><table class="visit-table"><thead><tr><th scope="col">Period · 기간</th><th scope="col">EN</th><th scope="col">KR</th><th scope="col">Total</th><th scope="col">Graph · 그래프</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
 function updateLivingSummaryCount(){
