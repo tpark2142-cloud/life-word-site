@@ -17,3 +17,10 @@
 #ai-summary .ap-tool a:hover{text-decoration:underline}
 #ai-summary .ap-note{margin:22px 0 0;font-size:14px}
 #ai-summary .ap-wrap :focus-visible{outline:3px solid #f0cb77;outline-offset:3px}
+
+/* Keep the decorative background from creating a hidden horizontal scroll area.
+   Focusing a category must never move the workspace beneath the fixed sidebar. */
+.section-page.page-ai #ai-summary{overflow:hidden;overflow:clip}
+.section-page.page-ai #ai-summary::before{right:0;pointer-events:none}
+#ai-summary .ap-wrap{box-sizing:border-box;width:100%;min-width:0;position:relative;z-index:1}
+@media(max-width:768px){.section-page.page-ai #ai-summary{padding-top:52px}}
