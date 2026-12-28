@@ -1,6 +1,5 @@
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open('lifemoment-static-v223').then(cache => cache.addAll([
+const CACHE = 'lifemoment-static-v224';
+const PRECACHE = [
       './',
       './index.html',
       './ko/index.html',
@@ -71,34 +70,82 @@ self.addEventListener('install', event => {
       './assets/js/data.js?v=20260602a',
       './assets/img/app-icon.png',
       './assets/img/social-preview-v11.png'
-    ])).then(() => self.skipWaiting())
-  );
+    ];
+const CORE = [
+  './sanctuary.html',
+  './ko/sanctuary.html',
+  './assets/css/sanctuary.css?v=20261227c',
+  './assets/css/app.css?v=20261114d',
+  './assets/js/sanctuary.js'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // One missing optional resource must not prevent the new worker activating.
+    await cache.addAll(CORE.map(path => new Request(new URL(path, self.location.href), {cache:'reload'})));
+    await Promise.allSettled(PRECACHE.filter(path => !CORE.includes(path)).map(path =>
+      cache.add(new Request(new URL(path, self.location.href), {cache:'reload'}))
+    ));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys
-        .filter(key => key !== 'lifemoment-static-v223')
-        .map(key => caches.delete(key))
-    )).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('lifemoment-static-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') {
-    return;
+function isSanctuaryResource(url) {
+  return url.origin === self.location.origin && [
+    '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
+    '/assets/js/sanctuary.js'
+  ].includes(url.pathname);
+}
+
+async function fromNetwork(request, cache, url) {
+  try {
+    const response = await fetch(request, {cache:'no-cache'});
+    if (response.ok) {
+      try { await cache.put(request, response.clone()); } catch (_) {}
+      return response;
+    }
+    if (response.status < 500) return response;
+    const saved = await cache.match(request);
+    return saved || response;
+  } catch (error) {
+    const saved = await cache.match(request);
+    if (saved) return saved;
+    throw error;
   }
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) {
-        return cached;
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    // Fresh online Sanctuary pages and stylesheet; cached copy only when unavailable.
+    if (isSanctuaryResource(url)) return fromNetwork(request, cache, url);
+    const saved = await cache.match(request);
+    if (saved) return saved;
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        try { await cache.put(request, response.clone()); } catch (_) {}
       }
-      return fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open('lifemoment-static-v223').then(cache => cache.put(event.request, copy));
-        return response;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
+      return response;
+    } catch (error) {
+      if (request.mode === 'navigate') {
+        const home = await cache.match('./index.html');
+        if (home) return home;
+      }
+      throw error;
+    }
+  })());
 });

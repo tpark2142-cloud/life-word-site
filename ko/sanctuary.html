@@ -101,7 +101,7 @@
 </header>
 <main class="sanctuary-content" id="sanctuary">
 <section class="sanc-hero">
-<div class="sanc-hero-inner"><p class="sanc-eyebrow">하나님의 말씀 안에서 영혼이 쉬어가는 곳</p><h1>영혼의 안식처</h1><p class="sanc-hero-lead">있는 모습 그대로 오세요. 주님의 임재 안에서 쉬고, 말씀으로 새 힘을 얻으세요.</p><a class="sanc-primary" href="#daily">묵상 시작하기</a></div>
+<div class="sanc-hero-inner"><p class="sanc-eyebrow">하나님의 말씀 안에서 영혼이 쉬어가는 곳</p><h1 style="color:var(--gold-light,#d4aa70)">영혼의 안식처</h1><p class="sanc-hero-lead">있는 모습 그대로 오세요. 주님의 임재 안에서 쉬고, 말씀으로 새 힘을 얻으세요.</p><a class="sanc-primary" href="#daily">묵상 시작하기</a></div>
 </section>
 <section class="sanc-section sanc-daily" id="daily" aria-labelledby="daily-heading">
 <div class="sanc-section-label">오늘의 말씀</div><h2 id="daily-heading">마음에 품는 말씀</h2>
@@ -143,6 +143,13 @@
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('open');document.getElementById('sb-toggle').setAttribute('aria-expanded','false');}
 function toggleSidebar(){const sidebar=document.getElementById('sidebar');const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);document.getElementById('sb-overlay').classList.toggle('open',open);document.getElementById('sb-toggle').setAttribute('aria-expanded',String(open));}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSidebar();});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/service-worker.js?v=173', {scope:'/', updateViaCache:'none'})
+    .then(function(registration){ return registration.update(); })
+    .catch(function(){});
+}
 </script>
 </body>
 </html>

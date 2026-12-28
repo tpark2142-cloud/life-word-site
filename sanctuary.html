@@ -101,7 +101,7 @@
 </header>
 <main class="sanctuary-content" id="sanctuary">
 <section class="sanc-hero">
-<div class="sanc-hero-inner"><p class="sanc-eyebrow">A place for your soul to rest</p><h1>Spiritual Sanctuary</h1><p class="sanc-hero-lead">Come as you are. Rest in His presence. Find strength in His Word.</p><a class="sanc-primary" href="#daily">Begin a moment of rest</a></div>
+<div class="sanc-hero-inner"><p class="sanc-eyebrow">A place for your soul to rest</p><h1 style="color:var(--gold-light,#d4aa70)">Spiritual Sanctuary</h1><p class="sanc-hero-lead">Come as you are. Rest in His presence. Find strength in His Word.</p><a class="sanc-primary" href="#daily">Begin a moment of rest</a></div>
 </section>
 <section class="sanc-section sanc-daily" id="daily" aria-labelledby="daily-heading">
 <div class="sanc-section-label">Today's Scripture</div><h2 id="daily-heading">A word to carry with you</h2>
@@ -143,6 +143,13 @@
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('open');document.getElementById('sb-toggle').setAttribute('aria-expanded','false');}
 function toggleSidebar(){const sidebar=document.getElementById('sidebar');const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);document.getElementById('sb-overlay').classList.toggle('open',open);document.getElementById('sb-toggle').setAttribute('aria-expanded',String(open));}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSidebar();});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/service-worker.js?v=173', {scope:'/', updateViaCache:'none'})
+    .then(function(registration){ return registration.update(); })
+    .catch(function(){});
+}
 </script>
 </body>
 </html>
