@@ -21,7 +21,7 @@ const prompts=[
  ["What small act of faithfulness could follow from this reading?","이 말씀을 읽고 실천할 수 있는 작은 믿음의 행동은 무엇인가요?"],
  ["What would you like to carry from this passage into your evening?","이 말씀에서 오늘 저녁까지 마음에 품고 싶은 것은 무엇인가요?"],
  ["How could this passage help you pray for another person?","이 말씀으로 다른 사람을 위해 어떻게 기도할 수 있을까요?"],
- ["What question or hope would you like to bring to God after reading?","말씀을 읽고 하나님께 가져가고 싶은 질문이나 소망은 무엇인가요?"]
+ ["What question or hope would you like to bring to God after reading?","말씀을 읽고 하나님께 드리고 싶은 질문이나 소망은 무엇인가요?"]
 ];
 const endings=[
  ["Let this Word take root in me today.","오늘 이 말씀이 제 안에 뿌리내리게 하소서."],

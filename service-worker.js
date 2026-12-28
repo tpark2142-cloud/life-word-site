@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v235';
+const CACHE = 'lifemoment-static-v236';
 const PRECACHE = [
       './',
       './index.html',
@@ -6,7 +6,7 @@ const PRECACHE = [
       './sanctuary.html',
       './ko/sanctuary.html',
       './assets/css/sanctuary.css?v=20261227e',
-      './assets/js/sanctuary.js?v=20261227e',
+      './assets/js/sanctuary.js?v=20261228a',
       './assets/js/sanctuary-daily.js?v=20261227d',
       './robots.txt',
       './sitemap.xml',
@@ -79,7 +79,7 @@ const CORE = [
   './ko/sanctuary.html',
   './assets/css/sanctuary.css?v=20261227e',
   './assets/css/app.css?v=20261114d',
-  './assets/js/sanctuary.js?v=20261227e',
+  './assets/js/sanctuary.js?v=20261228a',
   './assets/js/sanctuary-daily.js?v=20261227d'
 ];
 
