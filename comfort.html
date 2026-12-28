@@ -181,6 +181,7 @@ footer a:hover{color:var(--gold-light)}
   </div>
   <div class="sb-group">
     <span class="sb-group-label">Explore</span>
+    <a class="sb-link" data-sanctuary-link href="/sanctuary.html" onclick="closeSidebar()" style="font-weight:700;color:inherit"><span class="sb-icon">&#10047;</span> Spiritual Sanctuary</a>
     <a class="sb-link" href="index.html" onclick="closeSidebar()"><span class="sb-icon">&#8962;</span> Home</a>
     <a class="sb-link" href="index.html#emotions" onclick="closeSidebar()"><span class="sb-icon">&#9825;</span> Emotions</a>
     <a class="sb-link" href="index.html#situations" onclick="closeSidebar()"><span class="sb-icon">&#10022;</span> Situations</a>
@@ -394,7 +395,8 @@ footer a:hover{color:var(--gold-light)}
 
 <footer>
   <span class="footer-logo">Life&rsquo;s Moments, <span>God&rsquo;s Word</span></span>
-  <p>    <a href="index.html">Home</a> &nbsp;&middot;&nbsp;
+  <p>    <a data-sanctuary-link href="/sanctuary.html">Spiritual Sanctuary</a> &nbsp;&middot;&nbsp;
+    <a href="index.html">Home</a> &nbsp;&middot;&nbsp;
     <a href="index.html#emotions">Emotions</a> &nbsp;&middot;&nbsp;
     <a href="index.html#gallery">Gallery</a> &nbsp;&middot;&nbsp;
     <a href="index.html#ai-summary">AI Playground</a> &nbsp;&middot;&nbsp;
@@ -491,7 +493,7 @@ window.applyPageLanguage = function(lang){
   const t = lang === 'ko'
     ? {
         sidebarGroups: ['탐색', '나의 여정', '더 보기'],
-        sidebarLinks: ['홈', '감정', '상황', '주제', '황혼의 계절', '갤러리', 'AI 놀이터', '전도', '말씀대로 살기', '묵상', '기도', '위로'],
+        sidebarLinks: ['영혼의 안식처','홈', '감정', '상황', '주제', '황혼의 계절', '갤러리', 'AI 놀이터', '전도', '말씀대로 살기', '묵상', '기도', '위로'],
         nav: ['홈', '감정', '상황', '주제', '말씀대로 살기', '묵상', '기도', '위로'],
         heroBadge: '✦ 슬픔과 상실을 위한 말씀 ✦',
         heroTitle: '<span class="hero-title-icon">🤍</span>힘들 때에도<br><em>하나님은 위로하십니다</em>',
@@ -499,13 +501,13 @@ window.applyPageLanguage = function(lang){
         goBack: '홈 시작으로',
         comfortLabel: '✦ 위로의 말씀 ✦',
         comfortPrayer: '마치는 기도',
-        footerLinks: ['홈', '감정', '갤러리', 'AI 놀이터', '전도', '말씀대로 살기', '묵상', '기도', '위로'],
+        footerLinks: ['영혼의 안식처','홈', '감정', '갤러리', 'AI 놀이터', '전도', '말씀대로 살기', '묵상', '기도', '위로'],
         footerEsv: '모든 성경 구절은 King James Version과 English Standard Version (ESV)에서 인용했습니다. 원문에 충실하고 읽기 쉬운 번역으로 널리 사용됩니다.',
         created: 'Created by Tea Park'
       }
     : {
         sidebarGroups: ['Explore', 'My Journey', 'More'],
-        sidebarLinks: ['Home', 'Emotions', 'Situations', 'Topics', 'Twilight Season', 'Gallery', 'AI Playground', 'Missions', 'Living the Word', 'Devotion', 'Prayer', 'Comfort'],
+        sidebarLinks: ['Spiritual Sanctuary','Home', 'Emotions', 'Situations', 'Topics', 'Twilight Season', 'Gallery', 'AI Playground', 'Missions', 'Living the Word', 'Devotion', 'Prayer', 'Comfort'],
         nav: ['Home', 'Emotions', 'Situations', 'Topics', 'Living the Word', 'Devotion', 'Prayer', 'Comfort'],
         heroBadge: '✦ Scripture for Grief & Loss ✦',
         heroTitle: '<span class="hero-title-icon">🤍</span>When Words<br><em>Fail Us</em>',
@@ -513,13 +515,14 @@ window.applyPageLanguage = function(lang){
         goBack: 'Back to Home',
         comfortLabel: '✦ A Word of Comfort ✦',
         comfortPrayer: 'Closing Prayer',
-        footerLinks: ['Home', 'Emotions', 'Gallery', 'AI Playground', 'Missions', 'Living the Word', 'Devotion', 'Prayer', 'Comfort'],
+        footerLinks: ['Spiritual Sanctuary','Home', 'Emotions', 'Gallery', 'AI Playground', 'Missions', 'Living the Word', 'Devotion', 'Prayer', 'Comfort'],
         footerEsv: 'All verses are from the King James and English Standard Version (ESV) — known for accuracy to the original texts and readable, dignified prose. Published in 2001 and widely used in churches and Bible study worldwide.',
         created: 'Created by Tea Park'
       };
 
   setList('.sb-group-label', t.sidebarGroups);
   setSidebarLinks(t.sidebarLinks);
+  document.querySelectorAll('[data-sanctuary-link]').forEach(a=>a.href=lang==='ko'?'/ko/sanctuary.html':'/sanctuary.html');
   setHTML('.sb-brand-name', lang === 'ko' ? '삶의 순간들<span>하나님의 말씀</span>' : 'Life&rsquo;s Moments<span>God&rsquo;s Word</span>');
   setText('.sb-brand-sub', lang === 'ko' ? '삶의 모든 계절을 위한 성경 말씀' : 'Bible verses for every season of life.');
   setText('.sb-footer-verse', lang === 'ko' ? '주의 말씀은 내 발에 등이요 내 길에 빛이니이다.' : 'Thy word is a lamp unto my feet, and a light unto my path.');
