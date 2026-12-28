@@ -85,6 +85,27 @@ gtag('config', 'G-2SJCBS84VD');
 .christmas-message .christmas-time{font-size:15px;margin:6px 0 12px}
 @media(max-width:600px){.christmas-message .christmas-reading{font-size:17px}.christmas-message .christmas-prayer{padding:10px 12px}}
 </style>
+<style id="daily-reflection-popup-style">
+/* Small, bilingual daily reflection; no new browser window. */
+#daily-reflection-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:1px solid #d8bd82;border-radius:8px;background:#223c2e;color:#f2ddae;font:600 16px/1.4 system-ui,sans-serif;cursor:pointer;margin:6px auto 16px;touch-action:manipulation}
+#daily-reflection-open:focus-visible,#daily-reflection-popup button:focus-visible,#daily-reflection-popup a:focus-visible{outline:3px solid #f4d889;outline-offset:3px}
+#daily-reflection-popup{box-sizing:border-box;width:min(430px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 26px);margin:auto;padding:0;border:1px solid #9e8558;border-radius:16px;background:#172a20;color:#ece8dc;box-shadow:0 14px 48px #0008;font:16px/1.55 system-ui,sans-serif;overflow:auto;text-align:left}
+#daily-reflection-popup::backdrop{background:rgba(4,12,8,.58)}
+#daily-reflection-popup .drp-body{padding:19px 21px 20px}
+#daily-reflection-popup .drp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#daily-reflection-popup h2{color:#ead4a5;font:700 22px/1.35 system-ui,sans-serif;margin:0 0 3px}
+#daily-reflection-popup .drp-date{margin:0;font-size:14px;color:#c8d4c9}
+#daily-reflection-popup .drp-theme{margin:12px 0 6px;color:#c4dfcf;font-size:14px;font-weight:600}
+#daily-reflection-popup blockquote{margin:9px 0 4px;padding:0;border:0;color:#fff2d1;font:italic 600 clamp(19px,5vw,24px)/1.5 Georgia,'Noto Serif KR',serif;overflow-wrap:anywhere}
+#daily-reflection-popup .drp-ref{margin:0 0 14px;color:#d8bd82;font-size:14px}
+#daily-reflection-popup .drp-note{border-top:1px solid #446151;padding-top:12px;margin:0 0 9px;color:#e6e5dc;font-size:16px}
+#daily-reflection-popup .drp-prayer{margin:4px 0 14px;color:#d2e2d6;font-size:15px}
+#daily-reflection-popup .drp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#daily-reflection-popup button,#daily-reflection-popup a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:600 15px/1.3 system-ui,sans-serif;border:1px solid #587d66;border-radius:8px;background:#274b38;color:#f2e4c7;padding:8px 13px;text-decoration:none;cursor:pointer;touch-action:manipulation}
+#daily-reflection-popup .drp-x{font-size:20px;padding:0;width:44px;flex-shrink:0}
+#daily-reflection-popup .drp-close{background:transparent}
+@media(max-width:420px){#daily-reflection-popup .drp-body{padding:15px 16px}#daily-reflection-popup h2{font-size:20px}#daily-reflection-popup .drp-note{font-size:16px}}
+</style>
 </head>
 <body class="home-page">
 
@@ -211,6 +232,7 @@ gtag('config', 'G-2SJCBS84VD');
   <h1>Life&rsquo;s Moments,<br><em>God&rsquo;s Word</em></h1>
   <p class="hero-lead">Find Bible verses for what you are facing today.</p>
 
+<button type="button" id="daily-reflection-open">Today’s Meditation Verse</button>
   <div class="hero-search">
     <div class="search-wrap">
       <input type="text" id="hero-input" placeholder="검색: 슬픔, 두려움, 질병, 소망, 용서, 결혼&hellip;" autocomplete="off"/>
@@ -1196,6 +1218,84 @@ document.addEventListener('click',function(event){
 <script src="assets/js/lang.js?v=20260815c"></script>
 <script src="assets/js/pwa.js?v=20261114c"></script>
 
+<dialog id="daily-reflection-popup" aria-labelledby="drp-title">
+ <div class="drp-body">
+  <div class="drp-head"><div><h2 id="drp-title">Today’s Scripture &amp; Reflection</h2><p id="drp-date" class="drp-date"></p></div><button type="button" class="drp-x" id="drp-x" aria-label="Close">×</button></div>
+  <p id="drp-theme" class="drp-theme"></p>
+  <blockquote id="drp-verse"></blockquote><p id="drp-reference" class="drp-ref"></p>
+  <p id="drp-note" class="drp-note"></p><p id="drp-prayer" class="drp-prayer"></p>
+  <div class="drp-actions"><a id="drp-more" href="/sanctuary.html#daily">Spiritual Sanctuary</a><button type="button" id="drp-close" class="drp-close">Close</button></div>
+ </div>
+</dialog>
+<script src="/assets/js/sanctuary-daily.js?v=20261227d"></script>
+<script id="daily-reflection-popup-script">
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id), dialog=$('daily-reflection-popup'), trigger=$('daily-reflection-open');
+  if(!dialog||!trigger)return;
+  const dataset=window.LifeMomentSanctuaryDaily;
+  const storeKey='lifemoment.daily-reflection-popup.lastShown.v1';
+  const valid=dataset&&Array.isArray(dataset.entries)&&dataset.entries.length===366;
+  let shownMemory='',restoreFocus=null,autoTimer=null;
+  const ko=()=>/^ko/i.test(document.documentElement.lang);
+  const text={
+    en:{title:'Today’s Scripture & Reflection',button:'Today’s Meditation Verse',close:'Close',more:'Spiritual Sanctuary',reflection:'Reflection',prayer:'Prayer',unavailable:'Today’s reading is unavailable. Please refresh the page.'},
+    ko:{title:'오늘의 묵상 말씀',button:'오늘의 묵상 말씀 보기',close:'닫기',more:'영혼의 안식처',reflection:'묵상',prayer:'기도',unavailable:'오늘의 말씀을 불러오지 못했습니다. 새로고침해 주세요.'}
+  };
+  const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  // Same fixed calendar as the existing Spiritual Sanctuary, with a separate leap-day verse.
+  function calendarIndex(d){
+    if(d.getMonth()===1&&d.getDate()===29)return 365;
+    return Math.round((Date.UTC(2001,d.getMonth(),d.getDate())-Date.UTC(2001,0,1))/86400000);
+  }
+  function write(node,value){if(node&&node.textContent!==value)node.textContent=value}
+  function render(date=new Date()){
+    const k=ko(),t=text[k?'ko':'en'];
+    write(trigger,t.button);write($('drp-title'),t.title);write($('drp-close'),t.close);
+    $('drp-x').setAttribute('aria-label',t.close);
+    write($('drp-more'),t.more);$('drp-more').href=k?'/ko/sanctuary.html#daily':'/sanctuary.html#daily';
+    if(!valid){trigger.disabled=true;trigger.title=t.unavailable;return false}
+    const r=dataset.entries[calendarIndex(date)],theme=dataset.themes[r[2]];
+    if(!r||!theme)return false;
+    const verse='“'+r[k?4:3]+'”',ref=r[k?1:0],note=theme[k?2:1];
+    write($('drp-date'),date.toLocaleDateString(k?'ko-KR':'en-CA',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
+    write($('drp-theme'),k?theme[0]:r[2]);
+    write($('drp-verse'),verse);write($('drp-reference'),ref+(k?' (KJV 번역)':' (KJV)'));
+    write($('drp-note'),note);write($('drp-prayer'),theme[k?4:3]+(k?' 아멘.':' Amen.'));
+    // Keep the pre-existing homepage meditation band consistent with the popup.
+    write(document.querySelector('.votd-lbl'),k?'✦ 오늘의 묵상 말씀 ✦':'✦ Today’s Meditation Verse ✦');
+    write(document.querySelector('.votd-q'),verse);write(document.querySelector('.votd-ref'),ref+(k?' (KJV 번역)':' (KJV)'));
+    write(document.querySelector('.votd-note'),note);
+    return true;
+  }
+  function seen(key){if(shownMemory===key)return true;try{return localStorage.getItem(storeKey)===key}catch(_){return false}}
+  function remember(key){shownMemory=key;try{localStorage.setItem(storeKey,key)}catch(_){}}
+  function show(manual){
+    const d=new Date(),key=dateKey(d);
+    if(!render(d)||dialog.open||(!manual&&seen(key)))return;
+    if(!manual&&(document.hidden||document.querySelector('#modal-overlay.show')))return;
+    restoreFocus=document.activeElement;
+    try{dialog.showModal()}catch(_){return}
+    remember(key);
+    $('drp-x').focus({preventScroll:true});
+  }
+  trigger.addEventListener('click',()=>show(true));
+  $('drp-close').addEventListener('click',()=>dialog.close());
+  $('drp-x').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{if(restoreFocus&&restoreFocus!==document.body&&restoreFocus.isConnected)restoreFocus.focus({preventScroll:true});restoreFocus=null});
+  // Existing language function calls this hook; our render uses the same date in both languages.
+  if(valid)window.refreshDailyHomepageVerse=()=>render();
+  render();
+  const afterLoad=()=>{render();clearTimeout(autoTimer);autoTimer=setTimeout(()=>show(false),900)};
+  afterLoad();if(document.readyState!=='complete')window.addEventListener('load',()=>render(),{once:true});
+  window.addEventListener('lifeword:languagechange',()=>render());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();show(false)}});
+  // Restore correct date after midnight or the existing shared script's refresh.
+  setInterval(()=>{render();if(!document.hidden)show(false)},30000);
+  const band=document.querySelector('.votd-band');
+  if(valid&&band)new MutationObserver(()=>render()).observe(band,{childList:true,characterData:true,subtree:true});
+})();
+</script>
 </body>
 </html>
 
