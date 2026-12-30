@@ -1,0 +1,26 @@
+/* Independent viewport-level language switch for Scripture search detail pages. */
+body > .scripture-language-float {
+  position:fixed; top:8px; right:12px; left:auto; bottom:auto; z-index:12000;
+  display:flex; gap:3px; padding:3px; align-items:center;
+  border:1px solid rgba(184,147,90,.35); border-radius:999px;
+  background:rgba(253,248,240,.97);
+  box-shadow:0 6px 18px rgba(28,46,36,.16);
+  touch-action:none; user-select:none; cursor:grab;
+  max-width:calc(100vw - 12px);
+}
+.scripture-language-float .lang-btn {
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  padding:7px 16px; border:0; border-radius:999px; min-width:54px;
+  min-height:29px; box-sizing:border-box; color:#1c2e24;
+  font:700 12.8px Georgia,serif; letter-spacing:.07em; touch-action:none; cursor:pointer;
+}
+.scripture-language-float .lang-btn.active {color:#fff;background:#243b30}
+.scripture-language-float .lang-btn:focus-visible {outline:2px solid #b0853f;outline-offset:2px}
+.scripture-language-float .lang-btn:hover:not(.active){background:#eee5d7}
+@media(max-width:820px) {
+  body > .scripture-language-float {top:6px;right:8px;padding:3px}
+  .scripture-language-float .lang-btn {min-height:36px;min-width:48px;padding:6px 12px}
+  /* Leave space for the floating pair on the compact header. */
+  .site-sidebar .brand {padding-right:114px}
+}
+.scripture-language-float .lang-btn {-webkit-user-drag:none}
