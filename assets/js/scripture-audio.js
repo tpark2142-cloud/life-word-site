@@ -1,0 +1,174 @@
+/* LifeMoment: explicitly requested, on-device/browser Scripture reading. */
+(() => {
+  'use strict';
+  const synth = window.speechSynthesis;
+  const supported = !!(synth && window.SpeechSynthesisUtterance);
+  const groups = new Map();
+  let active = null, generation = 0, pending = false;
+  const language = () => /^ko/i.test(document.documentElement.lang || '') ? 'ko' : 'en';
+  const labels = {
+    en: {listen:'Listen', pause:'Pause', resume:'Resume', stop:'Stop', speed:'Speed', playing:'Reading…', paused:'Paused', ready:'Starting…', ended:'Finished', error:'Audio unavailable. Check your device’s text-to-speech voices and try again.', unsupported:'Audio reading is not supported by this browser.', empty:'No visible Scripture to read.', group:'Scripture audio'},
+    ko: {listen:'말씀 듣기', pause:'일시 정지', resume:'계속 듣기', stop:'정지', speed:'읽기 속도', playing:'낭독 중…', paused:'일시 정지됨', ready:'음성 준비 중…', ended:'낭독 완료', error:'음성을 재생할 수 없습니다. 기기의 텍스트 음성 변환 설정을 확인해 주세요.', unsupported:'이 브라우저는 음성 읽기를 지원하지 않습니다.', empty:'읽을 수 있는 말씀이 없습니다.', group:'말씀 오디오'}
+  };
+  const visible = el => !!(el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden], [aria-hidden="true"]'));
+  const clean = text => text.replace(/\s+/g,' ').trim();
+  function readNodes(root, selector) {
+    return Array.from(root.querySelectorAll(selector)).filter(visible).map(el => {
+      // Never read input values, editable text, or the other language's hidden content.
+      if (el.closest('textarea,input,[contenteditable="true"]')) return '';
+      return clean(el.innerText || el.textContent || '');
+    }).filter(Boolean);
+  }
+  const definitions = [
+    ['#daily-reflection-popup .drp-body', '#drp-verse, #drp-reference, #drp-note, #drp-prayer'],
+    ['.votd-inner', '.votd-q, .votd-ref, .votd-note'],
+    ['#m-verses .dual-verse, #m-verses .modal-v, #results-section .dual-verse, #results-section .res-verse', '.dv-content p, .dv-content blockquote, .dv-content cite, :scope > p, :scope > blockquote, :scope > cite'],
+    ['.faith-reading-body', '.faith-reading-verse p, .faith-reading-verse cite span'],
+    ['.page-memory-verse', '#page-memory-verse, #page-memory-ref'],
+    ['.senior-verse-box', '.s-memory-verse, .s-memory-ref'],
+    ['.sc', '.sc-verse, .sc-ref'],
+    ['#day-verse', '__day'],
+    ['#verse', '__sanctuary']
+  ];
+  function textFor(group) {
+    const {root, selector} = group;
+    if (selector === '__day') return readNodes(document, '#day-verse, #day-ref, #day-note').join('\n');
+    if (selector === '__sanctuary') return readNodes(document, '#verse, #reference, #reflection-note, #reflection, #daily-prayer').join('\n');
+    return readNodes(root, selector).join('\n');
+  }
+  function pieces(text) {
+    // Short utterances avoid the common browser cutoff on long text.
+    return text.split(/\n+/).flatMap(line => {
+      const sentences = line.match(/[^.!?。！？]+[.!?。！？]*|[.!?。！？]+/g) || [line];
+      return sentences.flatMap(sentence => {
+        const words = sentence.trim().split(/\s+/);
+        const chunks = []; let chunk = '';
+        for (const word of words) {
+          if (chunk && chunk.length + word.length > 180) { chunks.push(chunk); chunk = ''; }
+          chunk += (chunk ? ' ' : '') + word;
+        }
+        if (chunk) chunks.push(chunk);
+        return chunks;
+      });
+    }).filter(Boolean);
+  }
+  function paint(g, status = '') {
+    const t = labels[language()], playing = active && active.group === g, paused = playing && active.paused;
+    g.bar.setAttribute('aria-label',t.group);
+    g.listen.textContent = '🔊 ' + (paused ? t.resume : t.listen);
+    g.pause.textContent = t.pause; g.stop.textContent = t.stop;
+    g.speed.setAttribute('aria-label',t.speed);
+    g.speed.title = t.speed; g.listen.disabled = !supported || (!!playing && !paused);
+    g.pause.disabled = !playing || paused; g.stop.disabled = !playing;
+    if (status) g.status.textContent = t[status] || '';
+    else if (!supported) g.status.textContent = t.unsupported;
+    else if (!playing) g.status.textContent = '';
+  }
+  function stop(status = '') {
+    const old = active;
+    active = null; generation++;
+    if (old && synth) synth.cancel();
+    if (old) { clearTimeout(old.timer); paint(old.group,status); }
+  }
+  function speak() {
+    const a = active;
+    if (!a || a.paused) return;
+    if (a.index >= a.chunks.length) { stop('ended'); return; }
+    const token = ++generation;
+    const value = a.chunks[a.index];
+    const utterance = new SpeechSynthesisUtterance(value);
+    // Some Korean passages intentionally contain untranslated English.
+    const hasKorean = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(value);
+    const hasEnglish = /[A-Za-z]{2,}/.test(value);
+    utterance.lang = hasKorean ? 'ko-KR' : hasEnglish ? 'en-US' : (a.lang === 'ko' ? 'ko-KR' : 'en-US');
+    utterance.rate = Number(a.group.speed.value) || 1;
+    const voices = synth.getVoices().filter(v => v.lang.toLowerCase().startsWith(utterance.lang.slice(0,2)));
+    const voice = voices.find(v => v.localService && v.lang.toLowerCase() === utterance.lang.toLowerCase()) || voices.find(v => v.localService) || voices[0];
+    if (voice) utterance.voice = voice;
+    a.utterance = utterance;
+    clearTimeout(a.timer);
+    a.timer = setTimeout(() => { if (active === a && token === generation) stop('error'); }, 25000);
+    utterance.onstart = () => { if (active === a && token === generation) { clearTimeout(a.timer); paint(a.group,'playing'); } };
+    utterance.onend = () => { if (active === a && token === generation && !a.paused) { clearTimeout(a.timer); a.index++; speak(); } };
+    utterance.onerror = () => { if (active === a && token === generation) stop('error'); };
+    try { synth.speak(utterance); } catch (_) { stop('error'); }
+  }
+  function listen(g) {
+    if (!supported) return;
+    if (active && active.group === g && active.paused && active.text === textFor(g)) {
+      active.paused = false; paint(g,'ready'); speak(); return;
+    }
+    stop();
+    const text = textFor(g);
+    const chunks = pieces(text);
+    if (!chunks.length) { paint(g,'empty'); return; }
+    active = {group:g,text,chunks,index:0,paused:false,lang:language()};
+    paint(g,'ready'); speak();
+  }
+  function pause(g) {
+    if (!active || active.group !== g || active.paused) return;
+    // Android engines do not consistently implement native pause/resume:
+    // resume from the beginning of the current short spoken segment.
+    active.paused = true; generation++; clearTimeout(active.timer); synth.cancel(); paint(g,'paused');
+  }
+  function add(root, selector) {
+    if (groups.has(root)) return;
+    if (selector !== '__day' && selector !== '__sanctuary' && !root.querySelector(selector)) return;
+    const bar = document.createElement('div'); bar.className = 'scripture-audio'; bar.setAttribute('role','group');
+    const button = () => { const b=document.createElement('button');b.type='button';return b; };
+    const listenButton=button(), pauseButton=button(), stopButton=button();
+    listenButton.className='scripture-listen';
+    const speed=document.createElement('select');
+    for (const rate of [0.8,1,1.2]) { const option=document.createElement('option');option.value=rate;option.textContent=rate+'×';speed.append(option); }
+    speed.value='1';
+    const status=document.createElement('span');status.className='scripture-audio-status';status.setAttribute('role','status');
+    bar.append(listenButton,pauseButton,stopButton,speed,status);
+    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status};
+    groups.set(root,g);
+    listenButton.addEventListener('click',()=>listen(g));pauseButton.addEventListener('click',()=>pause(g));stopButton.addEventListener('click',()=>stop());
+    // Place the controls below verses, not inside a quote or a search form.
+    if (selector==='__day') (document.querySelector('#day-note') || root).after(bar);
+    else if (selector==='__sanctuary') (document.querySelector('#daily-prayer') || root).after(bar);
+    else if (root.matches('.drp-body')) { const actions=root.querySelector('.drp-actions'); if(actions) actions.before(bar); else root.append(bar); }
+    else root.append(bar);
+    paint(g);
+  }
+  let lastLanguage = language();
+  function scan() {
+    pending=false;
+    const lang=language();
+    if (active && (lang!==lastLanguage || !visible(active.group.root) || active.text!==textFor(active.group))) stop();
+    for (const [root,g] of groups) {
+      if (!root.isConnected || !g.bar.isConnected) { if(active && active.group===g) stop(); groups.delete(root); }
+      else if(lang!==lastLanguage) paint(g);
+    }
+    lastLanguage=lang;
+    for (const [selector,content] of definitions) {
+      document.querySelectorAll(selector).forEach(root => {
+        add(root,content);
+      });
+    }
+    // Older topic pages use an unclassed wrapper around translation tabs.
+    document.querySelectorAll('.dv-tabs').forEach(tabs => {
+      const root = tabs.parentElement;
+      if (root && root.querySelector(':scope > .dv-content')) {
+        add(root,'.dv-content p, .dv-content blockquote, .dv-content cite');
+      }
+    });
+  }
+  function schedule(){ if(!pending){ pending=true; requestAnimationFrame(scan); } }
+  function init() {
+    scan();
+    const observer = new MutationObserver(records => {
+      // Our own status/button changes must not start another scan.
+      if(records.some(r => !(r.target.nodeType===1 ? r.target : r.target.parentElement)?.closest('.scripture-audio'))) schedule();
+    });
+    observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang','class','style','hidden','open','aria-hidden']});
+    window.addEventListener('lifeword:languagechange',()=>{ stop(); schedule(); });
+    document.addEventListener('close',schedule,true);
+    document.addEventListener('click',schedule,true);
+    window.addEventListener('pagehide',()=>stop());
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();

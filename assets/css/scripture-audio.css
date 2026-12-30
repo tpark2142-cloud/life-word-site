@@ -1,0 +1,17 @@
+.scripture-audio {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  padding:8px 0 4px; margin:6px 0; text-align:left; font-family:system-ui,sans-serif;
+  font-size:13px; line-height:1.4; color:#285747;
+}
+.scripture-audio button, .scripture-audio select {
+  font:inherit; font-size:13px; font-weight:600; letter-spacing:0; text-transform:none;
+  border:1px solid #8aada0; color:#20584c; background:#f8fbf8;
+  border-radius:7px; padding:8px 10px; min-height:40px; cursor:pointer;
+  margin:0; max-width:100%; box-shadow:none;
+}
+.scripture-audio .scripture-listen { background:#226c61; color:white; border-color:#226c61; }
+.scripture-audio button:disabled { opacity:.5; cursor:default; }
+.scripture-audio button:focus-visible,.scripture-audio select:focus-visible { outline:3px solid #b0853f; outline-offset:2px; }
+.scripture-audio-status { flex-basis:100%; font-size:12px; color:inherit; }
+.scripture-audio-status:empty { display:none; }
+@media(max-width:600px) { .scripture-audio button,.scripture-audio select { min-height:44px; padding:8px 9px; } }
