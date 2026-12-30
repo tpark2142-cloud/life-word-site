@@ -62,7 +62,7 @@
     $('ap-prompt').placeholder = t('What would you like to do?','무엇을 하고 싶으신가요?');
     $('ap-example').textContent = t('Try an example','예시 사용');
     $('ap-copy').textContent = t('Copy prompt','질문 복사');
-    $('ap-note').textContent = t('Tools open in a new tab. Paste your copied question there. Some services require an account or payment. Avoid sharing private information.','도구는 새 탭에서 열립니다. 복사한 질문을 붙여 넣으세요. 일부 서비스는 가입 또는 결제가 필요합니다. 개인정보는 입력하지 마세요.');
+    $('ap-note').textContent = t('Tools open in LifeMoment when supported. For blocked sites, use the official website in a separate tab; return to this page when finished. Paste your copied question. Some services require an account or payment. Avoid sharing private information.','지원되는 도구는 홈페이지 안에서 열립니다. 제한된 사이트는 공식 사이트를 별도 탭에서 연 뒤 이곳으로 돌아오세요. 복사한 질문을 붙여 넣으세요. 가입이나 결제가 필요한 서비스도 있습니다. 개인정보 입력은 피하세요.');
     $('ap-filters').setAttribute('aria-label',t('Tool categories','도구 분류'));
     const filters = $('ap-filters'); filters.replaceChildren();
     for (const [id,en,kr] of categories) {
@@ -78,7 +78,7 @@
       const heading=document.createElement('h3'); heading.textContent=name;
       const desc=document.createElement('p'); desc.textContent=t(en,kr);
       const link=document.createElement('a'); link.href=url; link.target='_blank'; link.rel='noopener noreferrer';
-      link.textContent=t('Open tool ↗','도구 열기 ↗'); link.setAttribute('aria-label',t('Open '+name,name+' 열기'));
+      link.textContent=t('Open tool','도구 열기'); link.setAttribute('aria-label',t('Open '+name,name+' 열기'));
       card.append(heading,desc,link); grid.append(card);
     }
     $('ap-status').textContent='';

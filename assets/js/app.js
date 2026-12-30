@@ -2212,10 +2212,9 @@ function selectAiPreparedQuestion(){
   }
 }
 function openAiToolWithFallback(url){
-  const opened=window.open(url,'_blank','noopener,noreferrer');
-  if(!opened){
-    window.location.href=url;
-  }
+  if(window.LifeMomentExternal?.open(url))return;
+  // Preserve LifeMoment even if the shared viewer fails to load.
+  window.open(url,'_blank','noopener,noreferrer');
 }
 function openTopicPanelByLabel(label){
   const topicsRoot=document.getElementById('topics');

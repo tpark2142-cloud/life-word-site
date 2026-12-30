@@ -20,6 +20,7 @@
   .url{margin-top:18px;padding:14px;border-radius:10px;background:#fbf1df;border:1px solid rgba(184,147,90,.22);font-size:16px;word-break:break-all;color:#5c4a2f;user-select:all}
   .note{font-size:15px;color:#7a684d}
 </style>
+<link rel="stylesheet" href="/assets/css/external-resources.css?v=277">
 </head>
 <body>
 <main>
@@ -30,8 +31,8 @@
   <textarea id="prepared-question" readonly onclick="this.focus();this.select();" aria-label="Prepared question"></textarea>
   <div class="actions">
     <button class="copy" type="button" onclick="selectQuestion()">Select Question</button>
-    <a class="new-tab" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open New Tab</a>
-    <a class="primary" href="https://gemini.google.com/app" target="_self">Open Same Tab</a>
+    
+    <a class="primary" href="https://gemini.google.com/app" target="_self">Open Gemini / Gemini 열기</a>
     <a class="secondary" href="ai-playground.html">Back to AI Playground</a>
   </div>
   <div class="url">https://gemini.google.com/app</div>
@@ -45,5 +46,6 @@
   field.value = question;
   function selectQuestion(){ field.focus(); field.select(); }
 </script>
+<script defer src="/assets/js/external-resources.js?v=277"></script>
 </body>
 </html>
