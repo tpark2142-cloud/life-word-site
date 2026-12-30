@@ -185,6 +185,7 @@
   const fullRef = new RegExp(prefix+'('+bookPattern+')\\s*'+verses,'gi');
   const chapterRef = new RegExp(prefix+'('+bookPattern+')\\s*(\\d{1,3})'+suffix+'(?:\\s*(?:장|편))?(?:\\s*'+dash+'\\s*(\\d{1,3})'+suffix+'(?:\\s*(?:장|편))?(?:\\s*까지)?)?(?=$|[\\s.,;·)\\]!?])','gi');
   // A reference-only line sometimes omits the book name; never turn prose times into citations.
+  const clockRef = new RegExp(prefix+'('+bookPattern+')\\s*(\\d{1,3})'+suffix+'\\s*시\\s*(\\d{1,3})'+suffix+'\\s*분','gi');
   const bareRef = new RegExp('^\\s*'+verses+'\\s*$');
   function sinoNumber(value) {
     const n=Number(value);
@@ -206,11 +207,24 @@
     return text.split('\n').map(line=>{
       const bare=line.match(bareRef);
       if(bare)return sayVerses('',bare[1],bare[2],bare[3],bare[4]);
-      return line.replace(fullRef,(_match,before,name,ch,first,endCh,last)=>before+sayVerses(bookKo(name),ch,first,endCh,last))
+      return line.replace(clockRef,(_match,before,name,ch,first)=>before+sayVerses(bookKo(name),ch,first))
+        .replace(fullRef,(_match,before,name,ch,first,endCh,last)=>before+sayVerses(bookKo(name),ch,first,endCh,last))
         .replace(chapterRef,(_match,before,name,ch,last)=>{
           const book=bookKo(name),u=unit(book);
           return before+book+' '+sinoNumber(ch)+' '+u+(last?'부터 '+sinoNumber(last)+' '+u+'까지':'');
         });
+    }).join('\n');
+  }
+
+
+  // Do not rely solely on the page language: bilingual views can expose a Korean
+  // citation during a language change. Apply the same guard again immediately before TTS.
+  function prepareSpeechText(text, lang) {
+    return String(text).split('\n').map(line => {
+      if (lang !== 'ko' && !/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(line)) return line;
+      const safeLine = line.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'')
+        .replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10));
+      return koreanSpeechText(safeLine);
     }).join('\n');
   }
 
@@ -253,7 +267,7 @@
     if (!a || a.paused) return;
     if (a.index >= a.chunks.length) { stop('ended'); return; }
     const token = ++generation;
-    const value = a.chunks[a.index];
+    const value = prepareSpeechText(a.chunks[a.index], a.lang);
     const utterance = new SpeechSynthesisUtterance(value);
     // Some Korean passages intentionally contain untranslated English.
     const hasKorean = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(value);
@@ -279,7 +293,7 @@
     stop();
     updateAction(g);
     const text = textFor(g);
-    const chunks = pieces(language()==='ko' ? koreanSpeechText(text) : text);
+    const chunks = pieces(prepareSpeechText(text, language()));
     if (!chunks.length) { paint(g,'empty'); return; }
     active = {group:g,text,chunks,index:0,paused:false,lang:language()};
     paint(g,'ready'); speak();
