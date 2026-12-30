@@ -28,3 +28,11 @@
 .lang-switcher button,.lang-switcher a { touch-action:none; }
 @media (max-width:600px){.scripture-audio-compact button,.scripture-audio-compact select {min-height:44px}}
 .votd-band .scripture-audio-status,.promise-band .scripture-audio-status,.sb-footer .scripture-audio-status,#daily-reflection-popup .scripture-audio-status {color:#e5f0e9}
+
+/* Collapsed voice chooser fits existing audio cards, even on narrow phone screens. */
+.scripture-voice-settings{flex-basis:100%;min-width:0;width:100%;font-size:12px;line-height:1.5;color:inherit}
+.scripture-voice-settings[hidden]{display:none!important}
+.scripture-voice-settings summary{cursor:pointer;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+.scripture-voice-settings .scripture-voice-select{display:block;width:100%;max-width:100%;margin:6px 0}
+.scripture-voice-settings .scripture-voice-info{font:inherit;font-size:12px!important;line-height:1.5!important;margin:5px 0 0;overflow-wrap:anywhere}
+.votd-band .scripture-voice-settings,.promise-band .scripture-voice-settings,.sb-footer .scripture-voice-settings,#daily-reflection-popup .scripture-voice-settings{color:#e5f0e9}

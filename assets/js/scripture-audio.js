@@ -7,8 +7,8 @@
   let active = null, generation = 0, pending = false;
   const language = () => /^ko/i.test(document.documentElement.lang || '') ? 'ko' : 'en';
   const labels = {
-    en: {listen:'Listen', pause:'Pause', resume:'Resume', stop:'Stop', speed:'Speed', playing:'Reading…', paused:'Paused', ready:'Starting…', ended:'Finished', error:'Audio unavailable. Check your device’s text-to-speech voices and try again.', unsupported:'Audio reading is not supported by this browser.', empty:'No visible Scripture to read.', group:'Scripture audio'},
-    ko: {listen:'말씀 듣기', pause:'일시 정지', resume:'계속 듣기', stop:'정지', speed:'읽기 속도', playing:'낭독 중…', paused:'일시 정지됨', ready:'음성 준비 중…', ended:'낭독 완료', error:'음성을 재생할 수 없습니다. 기기의 텍스트 음성 변환 설정을 확인해 주세요.', unsupported:'이 브라우저는 음성 읽기를 지원하지 않습니다.', empty:'읽을 수 있는 말씀이 없습니다.', group:'말씀 오디오'}
+    en: {listen:'Listen', pause:'Pause', resume:'Resume', stop:'Stop', speed:'Speed', playing:'Reading…', paused:'Paused', ready:'Starting…', ended:'Finished', error:'Audio unavailable. Check your device’s text-to-speech voices and try again.', unsupported:'Audio reading is not supported by this browser.', empty:'No visible Scripture to read.', group:'Scripture audio', noKoreanVoice:'A Korean voice is unavailable. Install a Korean text-to-speech voice on this device.'},
+    ko: {listen:'말씀 듣기', pause:'일시 정지', resume:'계속 듣기', stop:'정지', speed:'읽기 속도', playing:'낭독 중…', paused:'일시 정지됨', ready:'음성 준비 중…', ended:'낭독 완료', error:'음성을 재생할 수 없습니다. 기기의 텍스트 음성 변환 설정을 확인해 주세요.', unsupported:'이 브라우저는 음성 읽기를 지원하지 않습니다.', empty:'읽을 수 있는 말씀이 없습니다.', group:'말씀 오디오', noKoreanVoice:'한국어 음성을 찾지 못했습니다. 기기의 한국어 텍스트 음성 변환 음성을 설치하거나 설정에서 선택해 주세요.'}
   };
   const visible = el => !!(el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden], [aria-hidden="true"]') && !el.closest('details:not([open])'));
   function isCurrent(el){
@@ -200,10 +200,10 @@
   const bookKo = name=>spokenAliases.get(name.toLowerCase().replace(/\s+/g,' '))||name;
   const unit = ()=>'장';
   function sayVerses(book,ch,first,endCh,last) {
-    const head=(book?book+' ':'')+sinoNumber(ch)+' '+unit(book)+' '+sinoNumber(first)+' 절';
+    const head=(book?book+' ':'')+sinoNumber(ch)+unit(book)+' '+sinoNumber(first)+'절';
     if(!last)return head;
     const cross=endCh&&Number(endCh)!==Number(ch);
-    return head+'부터 '+(cross?sinoNumber(endCh)+' '+unit(book)+' ':'')+sinoNumber(last)+' 절까지';
+    return head+'부터 '+(cross?sinoNumber(endCh)+unit(book)+' ':'')+sinoNumber(last)+'절까지';
   }
 
   // Only update dedicated Scripture reference labels, not body text or personal journals.
@@ -241,12 +241,14 @@
     return text.split('\n').map(line=>{
       const bare=line.match(bareRef);
       if(bare)return sayVerses('',bare[1],bare[2],bare[3],bare[4]);
-      return line.replace(clockRef,(_match,before,name,ch,first)=>before+sayVerses(bookKo(name),ch,first))
+      const normalized=line.replace(clockRef,(_match,before,name,ch,first)=>before+sayVerses(bookKo(name),ch,first))
         .replace(fullRef,(_match,before,name,ch,first,endCh,last)=>before+sayVerses(bookKo(name),ch,first,endCh,last))
         .replace(chapterRef,(_match,before,name,ch,last)=>{
           const book=bookKo(name),u=unit(book);
-          return before+book+' '+sinoNumber(ch)+' '+u+(last?'부터 '+sinoNumber(last)+' '+u+'까지':'');
+          return before+book+' '+sinoNumber(ch)+u+(last?'부터 '+sinoNumber(last)+u+'까지':'');
         });
+      // Natural pauses between multiple Scripture references; do not change ordinary prose.
+      return normalized!==line ? normalized.replace(/\s*·\s*/g,', ').replace(/\(ESV\)/gi,'이에스브이').replace(/\(KJV\)/gi,'킹 제임스 성경') : normalized;
     }).join('\n');
   }
 
@@ -278,7 +280,71 @@
       });
     }).filter(Boolean);
   }
+
+  // Korean voice selection is local to the visitor's browser; no paid API or new backend.
+  const voiceKey='lifemoment.koreanSpeechVoice.v1';
+  let preferredVoice='';
+  try{preferredVoice=localStorage.getItem(voiceKey)||'';}catch(_){}
+  const voiceId=v=>String(v.voiceURI||[v.name||'',v.lang||''].join('|'));
+  const langTag=v=>String(v.lang||'').toLowerCase().replace(/_/g,'-');
+  const isKoreanVoice=v=>/^ko(?:-|$)/.test(langTag(v));
+  function voiceList(){try{return synth?.getVoices()||[];}catch(_){return [];}}
+  function voiceScore(v){
+    const name=String(v.name||'');
+    return (langTag(v)==='ko-kr'?100:0)+
+      (/natural|neural|premium|enhanced|고급|자연|신경망/i.test(name)?50:0)+
+      (v.localService?20:0)+(v.default?5:0);
+  }
+  function koreanVoices(){return voiceList().filter(isKoreanVoice).sort((a,b)=>voiceScore(b)-voiceScore(a));}
+  function chooseVoice(lang){
+    if(lang==='ko-KR'){
+      const voices=koreanVoices();
+      return voices.find(v=>preferredVoice&&voiceId(v)===preferredVoice)||voices[0]||null;
+    }
+    // Preserve the established English selection behavior.
+    const voices=voiceList().filter(v=>langTag(v).startsWith('en'));
+    return voices.find(v=>v.localService&&langTag(v)===lang.toLowerCase())||voices.find(v=>v.localService)||voices[0]||null;
+  }
+  function voiceLabel(v){return (v.name||'한국어 음성')+' · '+(v.localService?'기기 음성':'온라인 음성');}
+  function syncVoiceControls(g){
+    if(!g.voiceSettings)return;
+    g.voiceSettings.hidden=language()!=='ko'||!supported;
+    if(g.voiceSettings.hidden)return;
+    const list=koreanVoices(), selected=chooseVoice('ko-KR');
+    const signature=JSON.stringify(list.map(v=>[voiceId(v),v.name,v.localService]));
+    if(signature!==g.voiceSignature){
+      g.voiceSignature=signature;
+      g.voiceSelect.replaceChildren();
+      const automatic=document.createElement('option');automatic.value='';automatic.textContent='자동 (추천 한국어 음성)';g.voiceSelect.append(automatic);
+      for(const v of list){
+        const option=document.createElement('option');option.value=voiceId(v);option.textContent=voiceLabel(v);g.voiceSelect.append(option);
+      }
+    }
+    const current=list.some(v=>voiceId(v)===preferredVoice)?preferredVoice:'';
+    if(g.voiceSelect.value!==current)g.voiceSelect.value=current;
+    g.voiceSelect.disabled=!list.length;
+    g.voicePreview.disabled=!selected;
+    const info=selected?'현재 음성: '+voiceLabel(selected)+(selected.localService?'':' · 인터넷 연결이 필요할 수 있습니다.'):
+      '한국어 음성이 없습니다. 기기의 한국어 음성을 설치한 뒤 다시 시도하세요.';
+    if(g.voiceInfo.textContent!==info)g.voiceInfo.textContent=info;
+  }
+  function syncAllVoices(){for(const g of groups.values())syncVoiceControls(g);}
+  function storeVoice(value){
+    preferredVoice=String(value||'');
+    try{localStorage.setItem(voiceKey,preferredVoice);}catch(_){}
+    if(active)stop();
+    syncAllVoices();
+  }
+  function previewVoice(g){
+    if(!supported||!chooseVoice('ko-KR')){paint(g,'noKoreanVoice');return;}
+    stop();
+    const text='안녕하세요. 오늘도 하나님의 말씀으로 평안한 하루를 보내세요. 로마서 8:38.';
+    active={group:g,text,chunks:pieces(prepareSpeechText(text,'ko')),index:0,paused:false,lang:'ko',preview:true};
+    paint(g,'ready');speak();
+  }
+
   function paint(g, status = '') {
+    syncVoiceControls(g);
     const t = labels[language()], playing = active && active.group === g, paused = playing && active.paused;
     g.bar.setAttribute('aria-label',t.group);
     g.listen.textContent = '🔊 ' + (paused ? t.resume : t.listen);
@@ -308,8 +374,8 @@
     const hasEnglish = /[A-Za-z]{2,}/.test(value);
     utterance.lang = hasKorean ? 'ko-KR' : hasEnglish ? 'en-US' : (a.lang === 'ko' ? 'ko-KR' : 'en-US');
     utterance.rate = Number(a.group.speed.value) || 1;
-    const voices = synth.getVoices().filter(v => v.lang.toLowerCase().startsWith(utterance.lang.slice(0,2)));
-    const voice = voices.find(v => v.localService && v.lang.toLowerCase() === utterance.lang.toLowerCase()) || voices.find(v => v.localService) || voices[0];
+    const voice = chooseVoice(utterance.lang);
+    if(utterance.lang==='ko-KR'&&!voice){stop('noKoreanVoice');return;}
     if (voice) utterance.voice = voice;
     a.utterance = utterance;
     clearTimeout(a.timer);
@@ -347,19 +413,28 @@
     const listenButton=button(), pauseButton=button(), stopButton=button();
     listenButton.className='scripture-listen';
     const speed=document.createElement('select');
-    for (const rate of [0.8,1,1.2]) { const option=document.createElement('option');option.value=rate;option.textContent=rate+'×';speed.append(option); }
-    speed.value='1';
+    for (const rate of [0.8,0.9,1,1.2]) { const option=document.createElement('option');option.value=rate;option.textContent=rate+'×';speed.append(option); }
+    speed.value=language()==='ko'?'0.9':'1';
     const status=document.createElement('span');status.className='scripture-audio-status';status.setAttribute('role','status');
     const action=document.createElement('div');action.className='scripture-action';action.hidden=true;
     const actionTitle=document.createElement('strong'),actionText=document.createElement('span');
     action.append(actionTitle,actionText);
     const favorite=button();favorite.className="phase1-save";favorite.hidden=true;
-    bar.append(action,listenButton,pauseButton,stopButton,speed,favorite,status);
+
+    const voiceSettings=document.createElement('details');voiceSettings.className='scripture-voice-settings';
+    const voiceSummary=document.createElement('summary');voiceSummary.textContent='한국어 음성 선택';
+    const voiceSelect=document.createElement('select');voiceSelect.setAttribute('aria-label','한국어 음성 선택');voiceSelect.className='scripture-voice-select';
+    const voicePreview=button();voicePreview.textContent='음성 미리 듣기';
+    const voiceInfo=document.createElement('p');voiceInfo.className='scripture-voice-info';
+    voiceSettings.append(voiceSummary,voiceSelect,voicePreview,voiceInfo);
+    bar.append(action,listenButton,pauseButton,stopButton,speed,favorite,status,voiceSettings);
     if(root.matches('.ec,.sb-footer,.sidebar-verse'))bar.classList.add('scripture-audio-compact');
     // Cards open a modal when clicked; audio controls should not trigger that handler.
     bar.addEventListener('click',event=>event.stopPropagation());
-    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText,favorite};
+    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText,favorite,voiceSettings,voiceSelect,voicePreview,voiceInfo};
     groups.set(root,g);
+    voiceSelect.addEventListener('change',()=>storeVoice(voiceSelect.value));
+    voicePreview.addEventListener('click',()=>previewVoice(g));
     listenButton.addEventListener('click',()=>listen(g));pauseButton.addEventListener('click',()=>pause(g));stopButton.addEventListener('click',()=>stop());
     // Place the controls below verses, not inside a quote or a search form.
     if (selector==='__day') (document.querySelector('#day-note') || root).after(bar);
@@ -379,7 +454,7 @@
       if (!root.isConnected || !g.bar.isConnected) { if(active && active.group===g) stop(); groups.delete(root); }
       else {updateAction(g);updateFavorite(g);if(lang!==lastLanguage)paint(g);}
     }
-    if(active && active.text!==textFor(active.group))stop();
+    if(active && !active.preview && active.text!==textFor(active.group))stop();
     lastLanguage=lang;
     for (const [selector,content] of definitions) {
       document.querySelectorAll(selector).forEach(root => {
@@ -404,7 +479,9 @@
     observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang','class','style','hidden','open','aria-hidden']});
     window.addEventListener('lifeword:languagechange',()=>{ stop(); schedule(); });
     window.addEventListener('lifemoment:favoriteschange',schedule);
-    window.addEventListener('storage',schedule);
+    window.addEventListener('storage',event=>{if(event.key===voiceKey){preferredVoice=event.newValue||'';syncAllVoices();}schedule();});
+    if(supported&&typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',syncAllVoices);
+    else if(supported&&'onvoiceschanged' in synth)synth.onvoiceschanged=syncAllVoices;
     document.addEventListener('close',schedule,true);
     document.addEventListener('click',schedule,true);
     window.addEventListener('pagehide',()=>stop());
