@@ -17,7 +17,7 @@
     'search.brave.com','clova.ai','suno.com','www.canva.com','canva.com','elevenlabs.io','runwayml.com',
     'www.deepl.com','translate.google.com','wrtn.ai','manus.im','www.udio.com','www.mureka.ai','soundraw.io',
     'www.capcut.com','gamma.app','music.youtube.com','open.spotify.com','music.apple.com','www.google.com','maps.google.com',
-    '1drv.ms','onedrive.live.com'
+    '1drv.ms','onedrive.live.com','hymnary.org','www.hymnary.org'
   ]);
   const labels = {
     en:{title:'External resource',inside:'Viewing inside LifeMoment',blocked:'This website does not reliably allow an embedded window.',unknown:'This website’s embedded access has not been confirmed.',privacy:'For account sign-in, use the official website directly.',external:'Open official website in a new tab',return:'Back to this page',home:'LifeMoment home',copy:'Copy address',copied:'Address copied.',copyFail:'Select and copy the address.',try:'Try inside LifeMoment',loading:'If the page is blank, refuses to connect, or requires sign-in, use the official website button. This page stays open.',returnHelp:'Your LifeMoment page stays open in this tab. When finished, close the external tab or switch back here and select Back to this page or LifeMoment home.',address:'Original website address',frame:'External website preview',opened:'The external link opens separately. Return to this LifeMoment tab when finished.',newTab:'Opens in a separate tab',close:'Close resource'},

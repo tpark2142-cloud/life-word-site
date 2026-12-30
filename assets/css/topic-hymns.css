@@ -1,0 +1,14 @@
+/* Scoped bilingual recommendation card. Keep existing Scripture, tabs and audio styles. */
+#topics .lm-topic-hymn{margin:16px 0 4px;padding:14px 15px;border:1px solid #cedbd1;border-left:3px solid #2a7566;border-radius:9px;background:#f0f6f1;color:#24483c;min-width:0;overflow-wrap:anywhere}
+#topics .lm-topic-hymn [data-hymn-lang]{min-width:0}
+html[lang^="ko"] #topics .lm-topic-hymn [data-hymn-lang="en"],html:not([lang^="ko"]) #topics .lm-topic-hymn [data-hymn-lang="ko"]{display:none!important}
+#topics .lm-topic-hymn .lmh-label{margin:0 0 4px;color:#2b6d5c;font:650 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em}
+#topics .lm-topic-hymn .lmh-title{margin:0 0 4px;color:#173e34;font:650 clamp(16px,2.2vw,21px)/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:normal;word-break:normal}
+#topics .lm-topic-hymn .lmh-alt{margin:0 0 6px;color:#596e63;font:400 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+#topics .lm-topic-hymn .lmh-match{margin:5px 0 5px;color:#315c4d;font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#topics .lm-topic-hymn .lmh-reason{margin:0 0 10px;color:#395b50;font:400 14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+#topics .lm-topic-hymn .lmh-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:9px 13px;border:1px solid #2a7566;border-radius:7px;background:#2a7566;color:#fff;text-decoration:none;text-align:center;white-space:normal;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+#topics .lm-topic-hymn .lmh-link:hover{background:#1e5d50;color:white}
+#topics .lm-topic-hymn .lmh-link:focus-visible{outline:3px solid #aa8847;outline-offset:3px}
+#topics .lm-topic-hymn .lmh-source{margin:7px 0 0;color:#596e63;font:400 11px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(max-width:480px){#topics .lm-topic-hymn{padding:12px 10px}#topics .lm-topic-hymn .lmh-link{width:100%;box-sizing:border-box}#topics .lm-topic-hymn .lmh-title{font-size:17px}}
