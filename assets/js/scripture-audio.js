@@ -95,6 +95,125 @@
     const verse=verseText(g);
     return verse && g.action && !g.action.hidden ? verse+'\n'+g.actionTitle.textContent+'. '+g.actionText.textContent : verse;
   }
+
+  // Spoken Korean references use Hangul numerals, not punctuation or Arabic digits.
+  // Keep the visible reference, underlying verse, favorite key and English audio unchanged.
+  const koreanBookNames = {
+  Genesis: '창세기',
+  Exodus: '출애굽기',
+  Leviticus: '레위기',
+  Numbers: '민수기',
+  Deuteronomy: '신명기',
+  Joshua: '여호수아',
+  Judges: '사사기',
+  Ruth: '룻기',
+  '1 Samuel': '사무엘상',
+  '2 Samuel': '사무엘하',
+  '1 Kings': '열왕기상',
+  '2 Kings': '열왕기하',
+  '1 Chronicles': '역대상',
+  '2 Chronicles': '역대하',
+  Ezra: '에스라',
+  Nehemiah: '느헤미야',
+  Esther: '에스더',
+  Job: '욥기',
+  Psalm: '시편',
+  Psalms: '시편',
+  Proverbs: '잠언',
+  Ecclesiastes: '전도서',
+  'Song of Solomon': '아가',
+  Isaiah: '이사야',
+  Jeremiah: '예레미야',
+  Lamentations: '예레미야애가',
+  Ezekiel: '에스겔',
+  Daniel: '다니엘',
+  Hosea: '호세아',
+  Joel: '요엘',
+  Amos: '아모스',
+  Obadiah: '오바댜',
+  Jonah: '요나',
+  Micah: '미가',
+  Nahum: '나훔',
+  Habakkuk: '하박국',
+  Zephaniah: '스바냐',
+  Haggai: '학개',
+  Zechariah: '스가랴',
+  Malachi: '말라기',
+  Matthew: '마태복음',
+  Mark: '마가복음',
+  Luke: '누가복음',
+  John: '요한복음',
+  Acts: '사도행전',
+  Romans: '로마서',
+  '1 Corinthians': '고린도전서',
+  '2 Corinthians': '고린도후서',
+  Galatians: '갈라디아서',
+  Ephesians: '에베소서',
+  Philippians: '빌립보서',
+  Colossians: '골로새서',
+  '1 Thessalonians': '데살로니가전서',
+  '2 Thessalonians': '데살로니가후서',
+  '1 Timothy': '디모데전서',
+  '2 Timothy': '디모데후서',
+  Titus: '디도서',
+  Philemon: '빌레몬서',
+  Hebrews: '히브리서',
+  James: '야고보서',
+  '1 Peter': '베드로전서',
+  '2 Peter': '베드로후서',
+  '1 John': '요한일서',
+  '2 John': '요한이서',
+  '3 John': '요한삼서',
+  Jude: '유다서',
+  Revelation: '요한계시록'
+};
+  const spokenAliases = new Map();
+  for (const [en,ko] of Object.entries(koreanBookNames)) {
+    spokenAliases.set(en.toLowerCase(),ko);
+    spokenAliases.set(ko,ko);
+  }
+  for (const [name,ko] of Object.entries({'Song of Songs':'아가','아가서':'아가','예레미야 애가':'예레미야애가','요한 계시록':'요한계시록'})) {
+    spokenAliases.set(name.toLowerCase(),ko);
+  }
+  const bookPattern = [...spokenAliases.keys()].sort((a,b)=>b.length-a.length)
+    .map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')).join('|');
+  const prefix = '(^|[^A-Za-z0-9가-힣])';
+  const suffix = '(?![0-9])';
+  const dash = '(?:[-–—−~～〜]|부터)';
+  const span = '(?:\\s*'+dash+'\\s*(?:(\\d{1,3})\\s*(?:[:：]|장|편)\\s*)?(\\d{1,3})'+suffix+'(?:\\s*절)?(?:\\s*까지)?)?';
+  const verses = '(\\d{1,3})'+suffix+'\\s*(?:[:：]|장|편)\\s*(\\d{1,3})'+suffix+'(?:\\s*절)?'+span;
+  const fullRef = new RegExp(prefix+'('+bookPattern+')\\s*'+verses,'gi');
+  const chapterRef = new RegExp(prefix+'('+bookPattern+')\\s*(\\d{1,3})'+suffix+'(?:\\s*(?:장|편))?(?:\\s*'+dash+'\\s*(\\d{1,3})'+suffix+'(?:\\s*(?:장|편))?(?:\\s*까지)?)?(?=$|[\\s.,;·)\\]!?])','gi');
+  // A reference-only line sometimes omits the book name; never turn prose times into citations.
+  const bareRef = new RegExp('^\\s*'+verses+'\\s*$');
+  function sinoNumber(value) {
+    const n=Number(value);
+    if(!Number.isInteger(n)||n<0||n>999)return String(value);
+    if(n===0)return '영';
+    const digits=['','일','이','삼','사','오','육','칠','팔','구'];
+    const hundreds=Math.floor(n/100),tens=Math.floor(n%100/10),ones=n%10;
+    return (hundreds?(hundreds===1?'':digits[hundreds])+'백':'')+(tens?(tens===1?'':digits[tens])+'십':'')+digits[ones];
+  }
+  const bookKo = name=>spokenAliases.get(name.toLowerCase().replace(/\s+/g,' '))||name;
+  const unit = name=>name==='시편'?'편':'장';
+  function sayVerses(book,ch,first,endCh,last) {
+    const head=(book?book+' ':'')+sinoNumber(ch)+' '+unit(book)+' '+sinoNumber(first)+' 절';
+    if(!last)return head;
+    const cross=endCh&&Number(endCh)!==Number(ch);
+    return head+'부터 '+(cross?sinoNumber(endCh)+' '+unit(book)+' ':'')+sinoNumber(last)+' 절까지';
+  }
+  function koreanSpeechText(text) {
+    return text.split('\n').map(line=>{
+      const bare=line.match(bareRef);
+      if(bare)return sayVerses('',bare[1],bare[2],bare[3],bare[4]);
+      return line.replace(fullRef,(_match,before,name,ch,first,endCh,last)=>before+sayVerses(bookKo(name),ch,first,endCh,last))
+        .replace(chapterRef,(_match,before,name,ch,last)=>{
+          const book=bookKo(name),u=unit(book);
+          return before+book+' '+sinoNumber(ch)+' '+u+(last?'부터 '+sinoNumber(last)+' '+u+'까지':'');
+        });
+    }).join('\n');
+  }
+
   function pieces(text) {
     // Short utterances avoid the common browser cutoff on long text.
     return text.split(/\n+/).flatMap(line => {
@@ -160,7 +279,7 @@
     stop();
     updateAction(g);
     const text = textFor(g);
-    const chunks = pieces(text);
+    const chunks = pieces(language()==='ko' ? koreanSpeechText(text) : text);
     if (!chunks.length) { paint(g,'empty'); return; }
     active = {group:g,text,chunks,index:0,paused:false,lang:language()};
     paint(g,'ready'); speak();
