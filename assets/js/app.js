@@ -50,6 +50,7 @@ const EMOTION_CARD_EN = {
 function refreshEmotionCardsForLanguage(){
   const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():getCurrentSiteLanguage();
   const copy=lang==='ko'?EMOTION_CARD_KO:EMOTION_CARD_EN;
+  const previewRefs={"Joy":"Philippians 4:4","Sorrow":"Psalm 34:18","Peace":"Philippians 4:7","Hope":"Romans 15:13","Fear":"Isaiah 41:10","Anxiety":"1 Peter 5:7","Loneliness":"Hebrews 13:5","Anger":"Ephesians 4:26","Gratitude":"1 Thessalonians 5:18","Guilt":"1 John 1:9","Love":"John 3:16","Discouragement":"Isaiah 40:31"};
   document.querySelectorAll('.emotion-grid .ec[data-emotion], .emotion-grid .ec[onclick]').forEach(card=>{
     const onclick=card.getAttribute('onclick') || '';
     const name=card.getAttribute('data-emotion') || onclick.match(/openEmotion\('([^']+)'\)/)?.[1];
@@ -59,7 +60,11 @@ function refreshEmotionCardsForLanguage(){
     const hint=card.querySelector('.ec-hint');
     const tap=card.querySelector('.ec-tap');
     if(title)title.textContent=item.title;
-    if(hint)hint.textContent=item.hint;
+    if(hint){
+      const verse=EMOTIONS[name]?.verses?.find(v=>v.r===previewRefs[name]);
+      const text=verse?(lang==='ko'?getKoreanEsvText(verse.r,verse.esv):verse.esv):'';
+      hint.textContent=text?'“'+text+'”':item.hint;
+    }
     if(tap)tap.textContent=item.tap;
   });
   const label=document.querySelector('#emotions .s-lbl');

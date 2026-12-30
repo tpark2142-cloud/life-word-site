@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v274';
+const CACHE = 'lifemoment-static-v275';
 const PRECACHE = [
       './',
       './index.html',
@@ -12,7 +12,7 @@ const PRECACHE = [
       './ko/sanctuary.html',
       './assets/css/sanctuary.css?v=20261227e',
       './assets/js/sanctuary.js?v=20261228a',
-      './assets/js/sanctuary-daily.js?v=20261227d',
+      './assets/js/sanctuary-daily.js?v=275',
       './robots.txt',
       './sitemap.xml',
       './open-gemini.html',
@@ -80,10 +80,10 @@ const PRECACHE = [
       './assets/css/app.css?v=20260813g',
       './assets/css/app.css?v=20261001b',
       './assets/css/seo-pages.css?v=20260924a',
-      './assets/js/app.js?v=274',
+      './assets/js/app.js?v=275',
       './assets/js/lang.js?v=264',
       './assets/js/pwa.js?v=20261114c',
-      './assets/js/data.js?v=20260602a',
+      './assets/js/data.js?v=275',
       './assets/img/app-icon.png',
       './assets/img/social-preview-v11.png'
     ];
@@ -98,13 +98,13 @@ const CORE = [
   './assets/js/scripture-action.js?v=264',
   './assets/js/lang.js?v=264',
   './assets/css/scripture-audio.css?v=273',
-  './assets/js/scripture-audio.js?v=273',
+  './assets/js/scripture-audio.js?v=275',
   './sanctuary.html',
   './ko/sanctuary.html',
   './assets/css/sanctuary.css?v=20261227e',
   './assets/css/app.css?v=20261114d',
   './assets/js/sanctuary.js?v=20261228a',
-  './assets/js/sanctuary-daily.js?v=20261227d'
+  './assets/js/sanctuary-daily.js?v=275'
 ];
 
 self.addEventListener('install', event => {

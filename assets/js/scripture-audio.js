@@ -255,9 +255,39 @@
 
   // Do not rely solely on the page language: bilingual views can expose a Korean
   // citation during a language change. Apply the same guard again immediately before TTS.
+
+  // Expand English Scripture citations into spoken chapter/verse words, not clock times.
+  const englishByKorean=new Map();
+  for(const [en,ko] of Object.entries(koreanBookNames))if(!englishByKorean.has(ko))englishByKorean.set(ko,en);
+  function englishBookName(name){
+    const canonical=englishByKorean.get(bookKo(name))||name;
+    return canonical.replace(/^1 /,'First ').replace(/^2 /,'Second ').replace(/^3 /,'Third ');
+  }
+  function englishNumber(value){
+    const n=Number(value);
+    if(!Number.isInteger(n)||n<0||n>999)return String(value);
+    const small=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+    const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+    if(n<20)return small[n];
+    if(n<100)return tens[Math.floor(n/10)]+(n%10?'-'+small[n%10]:'');
+    return small[Math.floor(n/100)]+' hundred'+(n%100?' '+englishNumber(n%100):'');
+  }
+  function sayEnglishVerses(book,ch,first,endCh,last){
+    const head=(book?book+' ':'')+'chapter '+englishNumber(ch)+', verse '+englishNumber(first);
+    if(!last)return head;
+    return head+' to '+(endCh&&Number(endCh)!==Number(ch)?'chapter '+englishNumber(endCh)+', verse ':'')+englishNumber(last);
+  }
+  function englishSpeechText(line){
+    const bare=line.match(bareRef);
+    if(bare)return sayEnglishVerses('',bare[1],bare[2],bare[3],bare[4]);
+    const spoken=line.replace(fullRef,(_match,before,name,ch,first,endCh,last)=>before+sayEnglishVerses(englishBookName(name),ch,first,endCh,last))
+      .replace(chapterRef,(_match,before,name,ch,last)=>before+englishBookName(name)+' chapter '+englishNumber(ch)+(last?' to chapter '+englishNumber(last):''));
+    return spoken!==line?spoken.replace(/\s*·\s*/g,', '):spoken;
+  }
+
   function prepareSpeechText(text, lang) {
     return String(text).split('\n').map(line => {
-      if (lang !== 'ko' && !/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(line)) return line;
+      if (lang !== 'ko' && !/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(line)) return englishSpeechText(line);
       const safeLine = line.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'')
         .replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10));
       return koreanSpeechText(safeLine);
