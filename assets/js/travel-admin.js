@@ -111,7 +111,71 @@ passwordInput.addEventListener('keydown', event => {
 });
 document.getElementById('logout-button').addEventListener('click', logout);
 document.getElementById('refresh-public-button').addEventListener('click', refreshData);
+/* Aggregate menu reporting; this uses the existing authenticated Supabase client. */
+const MENU_VISIT_LABELS = [
+ ['home','Home · 홈페이지'],['bible_search','Bible Search · 성경 말씀 찾기'],['daily_scripture','Daily Scripture · 매일 묵상 말씀'],
+ ['sanctuary_entry','Spiritual Sanctuary · 영혼의 안식처 진입'],['emotions','Emotions · 감정'],['situations','Situations · 상황'],
+ ['topics','Topics · 주제'],['topics_overview','Topics Overview · 성경 주제 전체'],['twilight_season','Twilight Season · 황혼 시절'],
+ ['gallery','Gallery · 갤러리'],['ai_playground','AI Playground · AI 놀이터'],['english_and_word','English & the Word · 영어와 말씀'],
+ ['missions','Missions · 선교'],['living_word','Living the Word · 말씀의 삶'],['devotion','Devotion · 묵상'],['prayer','Prayer · 기도'],['comfort','Comfort · 위로']
+];
+let menuVisitRenderSequence = 0;
+function menuVisitRange(period, now = new Date()){
+ const start = new Date(now);
+ start.setHours(0,0,0,0);
+ if(period==='7'||period==='30')start.setDate(start.getDate()-Number(period)+1);
+ else if(period==='month')start.setDate(1);
+ else if(period==='year'){start.setMonth(0,1);}
+ else if(period==='all')start.setTime(0);
+ return {start_at:start.toISOString(),end_at:new Date(now.getTime()+1).toISOString()};
+}
+function clearMenuVisitStats(){
+ ++menuVisitRenderSequence;
+ document.getElementById('menu-visits-kpis')?.replaceChildren();
+ document.getElementById('menu-visits-summary')?.replaceChildren();
+ const status=document.getElementById('menu-visit-source');
+ if(status)status.textContent='Sign in to load menu records. · 로그인 후 통계를 표시합니다.';
+}
+function menuVisitCount(value){
+ const n=Number(value);return Number.isSafeInteger(n)&&n>=0?n:0;
+}
+function renderMenuVisitRows(data){
+ const mapped=new Map(data.map(item=>[item.menu_key,item]));
+ return MENU_VISIT_LABELS.map(([key,label])=>{
+  const d=mapped.get(key)||{};
+  return {key,label,en:menuVisitCount(d.en_visits),ko:menuVisitCount(d.ko_visits),
+    total:menuVisitCount(d.total_visits),sessions:menuVisitCount(d.browser_sessions)};
+ }).sort((a,b)=>b.total-a.total);
+}
+async function renderMenuVisitStats(){
+ const status=document.getElementById('menu-visit-source'),kpi=document.getElementById('menu-visits-kpis'),
+  summary=document.getElementById('menu-visits-summary'),select=document.getElementById('menu-visit-period');
+ if(!status||!kpi||!summary||!select||!supabaseClient)return;
+ const seq=++menuVisitRenderSequence;
+ status.textContent='Loading menu records… · 메뉴 기록 불러오는 중…';
+ kpi.replaceChildren();summary.replaceChildren();
+ try{
+  const {data:sessionData,error:authError}=await supabaseClient.auth.getSession();
+  if(authError||!sessionData?.session)throw new Error('Authentication required');
+  const {data,error}=await supabaseClient.rpc('lifemoment_menu_visit_summary',menuVisitRange(select.value));
+  if(error||!Array.isArray(data))throw error||new Error('Unavailable menu statistics');
+  if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
+  const rows=renderMenuVisitRows(data),max=Math.max(1,...rows.map(x=>x.total)),total=rows.reduce((a,x)=>a+x.total,0);
+  const number=n=>n.toLocaleString();
+  const cards=[[number(total),'Menu interactions · 메뉴 이용 횟수'],[number(rows.filter(x=>x.total>0).length),'Menus used · 이용된 메뉴'],[total?rows[0].label:'—','Most used · 인기 메뉴']];
+  kpi.innerHTML='<div class="menu-kpis">'+cards.map(([v,l])=>'<div class="menu-kpi"><strong>'+escapeHtml(v)+'</strong><small>'+escapeHtml(l)+'</small></div>').join('')+'</div>';
+  status.textContent='Source: Supabase server records · 서버 메뉴 기록 | Updated: '+new Date().toLocaleString()+(total?'':' | No recorded visits in this period · 이 기간 기록 없음');
+  summary.innerHTML='<div class="menu-legend"><i class="en"></i> EN · English <i class="ko"></i> KR · 한국어</div><div class="menu-table-wrap"><table class="menu-table"><thead><tr><th>Menu · 메뉴</th><th>EN</th><th>KR</th><th>Total · 합계</th><th>Sessions · 세션</th><th>Graph · 그래프</th></tr></thead><tbody>'+
+   rows.map(row=>'<tr><td>'+escapeHtml(row.label)+'</td><td>'+number(row.en)+'</td><td>'+number(row.ko)+'</td><td><strong>'+number(row.total)+'</strong></td><td>'+number(row.sessions)+'</td><td><div class="menu-meter" role="img" aria-label="EN '+number(row.en)+', KR '+number(row.ko)+'"><span class="en" style="width:'+Math.min(100,row.en/max*100)+'%"></span><span class="ko" style="width:'+Math.min(100,row.ko/max*100)+'%"></span></div></td></tr>').join('')+'</tbody></table></div>';
+ }catch(error){
+  if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
+  status.textContent='Menu records unavailable. Run supabase-menu-visits.sql in Supabase SQL Editor, confirm admin login, and refresh. · 메뉴 통계를 불러올 수 없습니다. SQL 설정과 로그인을 확인해 주세요.';
+ }
+}
+
 document.getElementById('refresh-homepage-visits')?.addEventListener('click', renderHomepageVisitStats);
+document.getElementById('refresh-menu-visits')?.addEventListener('click', renderMenuVisitStats);
+document.getElementById('menu-visit-period')?.addEventListener('change', renderMenuVisitStats);
 document.getElementById('refresh-gallery-feedback').addEventListener('click', loadGalleryFeedbackAdminEntries);
 document.getElementById('gallery-photo-stem').addEventListener('change', event => {
   const stem = event.target.value.trim();
@@ -247,6 +311,7 @@ async function logout(){
 
 function showLogin(){
   ++visitRenderSequence;
+  clearMenuVisitStats();
   ['homepage-visits-list','homepage-visits-summary','daily-visits-chart','monthly-visits-chart','yearly-visits-chart'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
   loginCard.style.display = 'block';
   dashboard.style.display = 'none';
@@ -262,7 +327,7 @@ function showDashboard(){
 async function refreshData(){
   await loadGalleryPhotoStems();
   await loadGalleryReactionIcons();
-  await renderHomepageVisitStats();
+  await Promise.all([renderHomepageVisitStats(),renderMenuVisitStats()]);
   await Promise.all([
     loadGalleryAdminItems(),
     loadLivingAdminItems(),

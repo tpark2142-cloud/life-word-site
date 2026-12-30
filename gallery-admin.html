@@ -104,6 +104,26 @@
   #visit-dashboard .visit-kpi{border:1px solid #d8ded5;border-radius:10px;background:#f7faf5;padding:14px}
   #visit-dashboard .visit-kpi strong{font-size:24px;color:#234a40;display:block}
   #visit-dashboard .visit-kpi small{font:14px system-ui,sans-serif;color:#52665b}
+
+  #menu-visit-dashboard .menu-stats-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  #menu-visit-dashboard select{font:15px system-ui,sans-serif;color:#263d36;padding:10px;border:1px solid #d8ded5;border-radius:8px;background:#fff}
+  #menu-visit-dashboard .menu-table-wrap{overflow-x:auto;margin-top:12px}
+  #menu-visit-dashboard .menu-table{width:100%;border-collapse:collapse;font:14px/1.4 system-ui,sans-serif;color:#263d36;min-width:700px}
+  #menu-visit-dashboard .menu-table th,#menu-visit-dashboard .menu-table td{padding:10px 8px;border-bottom:1px solid #d9ddd5;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #menu-visit-dashboard .menu-table th:first-child,#menu-visit-dashboard .menu-table td:first-child{text-align:left;white-space:normal;min-width:170px}
+  #menu-visit-dashboard .menu-table th:last-child,#menu-visit-dashboard .menu-table td:last-child{text-align:left;min-width:130px;width:25%}
+  #menu-visit-dashboard .menu-table thead th{background:#e8efe9;color:#243f37;font-weight:700}
+  #menu-visit-dashboard .menu-meter{display:flex;height:12px;background:#e5e6e1;border-radius:4px;overflow:hidden;width:100%}
+  #menu-visit-dashboard .menu-meter .en{background:#b38237}
+  #menu-visit-dashboard .menu-meter .ko{background:#287c70}
+  #menu-visit-dashboard .menu-legend{font:14px system-ui,sans-serif;margin:8px 0;color:#334c43}
+  #menu-visit-dashboard .menu-legend i{width:11px;height:11px;display:inline-block;margin-right:5px;border-radius:2px}
+  #menu-visit-dashboard .menu-legend .en{background:#b38237}
+  #menu-visit-dashboard .menu-legend .ko{background:#287c70;margin-left:14px}
+  #menu-visit-dashboard .menu-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  #menu-visit-dashboard .menu-kpi{border:1px solid #d8ded5;border-radius:10px;background:#f7faf5;padding:14px;overflow-wrap:anywhere}
+  #menu-visit-dashboard .menu-kpi strong{font-size:22px;color:#234a40;display:block}
+  #menu-visit-dashboard .menu-kpi small{font:14px system-ui,sans-serif;color:#52665b}
 </style>
 </head>
 <body class="admin-body">
@@ -155,6 +175,24 @@
         <p class="admin-session">Counts are recorded homepage visits by browser session and language, not unique people or all page views. Dates use your device time zone. AI tool usage and private journals are not included.</p>
       </div>
       
+      <div class="admin-card admin-panel" id="menu-visit-dashboard" style="margin-bottom:24px;">
+        <div class="admin-panel-head">
+          <div><h2>Menu Visits · 메뉴별 방문 통계</h2><p class="admin-subtext">English / Korean / Total / Browser sessions · 영어 / 한국어 / 합계 / 세션</p></div>
+          <button class="admin-btn secondary" id="refresh-menu-visits" type="button">Refresh · 새로고침</button>
+        </div>
+        <div class="menu-stats-controls"><label for="menu-visit-period">Period · 기간</label>
+          <select id="menu-visit-period">
+            <option value="today">Today · 오늘</option><option value="7">Last 7 days · 최근 7일</option>
+            <option value="30" selected>Last 30 days · 최근 30일</option><option value="month">This month · 이번 달</option>
+            <option value="year">This year · 올해</option><option value="all">All recorded · 전체 기록</option>
+          </select>
+        </div>
+        <p class="admin-session" id="menu-visit-source" role="status">Sign in to load menu visit records. · 로그인 후 통계를 표시합니다.</p>
+        <div id="menu-visits-kpis"></div>
+        <div id="menu-visits-summary"></div>
+        <p class="admin-session">Counts start after the new logging feature is activated. A browser session is not a unique person. Spiritual Sanctuary counts entry-link clicks only; daily Scripture counts manually opened popups. · 새 기능 활성화 이후부터 집계합니다. 세션은 실제 사람 수와 다릅니다. 영혼의 안식처는 진입 링크 클릭, 매일 묵상은 직접 열기만 집계합니다. 개인 일기는 포함하지 않습니다.</p>
+      </div>
+
       <div class="admin-card admin-panel">
         <div class="admin-panel-head">
           <div>
@@ -294,6 +332,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/travel-admin.js?v=20261228a"></script>
+  <script src="assets/js/travel-admin.js?v=20261229b"></script>
 </body>
 </html>
