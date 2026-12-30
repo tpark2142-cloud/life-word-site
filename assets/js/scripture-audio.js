@@ -196,7 +196,7 @@
     return (hundreds?(hundreds===1?'':digits[hundreds])+'백':'')+(tens?(tens===1?'':digits[tens])+'십':'')+digits[ones];
   }
   const bookKo = name=>spokenAliases.get(name.toLowerCase().replace(/\s+/g,' '))||name;
-  const unit = name=>name==='시편'?'편':'장';
+  const unit = ()=>'장';
   function sayVerses(book,ch,first,endCh,last) {
     const head=(book?book+' ':'')+sinoNumber(ch)+' '+unit(book)+' '+sinoNumber(first)+' 절';
     if(!last)return head;
