@@ -1,0 +1,169 @@
+const CACHE = 'lifemoment-static-v261';
+const PRECACHE = [
+      './',
+      './index.html',
+      './assets/js/menu-analytics.js?v=2',
+      './gallery-admin.html',
+      './assets/js/travel-admin.js?v=20261229b',
+      './ko/index.html',
+      './sanctuary.html',
+      './ko/sanctuary.html',
+      './assets/css/sanctuary.css?v=20261227e',
+      './assets/js/sanctuary.js?v=20261228a',
+      './assets/js/sanctuary-daily.js?v=20261227d',
+      './robots.txt',
+      './sitemap.xml',
+      './open-gemini.html',
+      './open-grok.html',
+      './devotion.html',
+      './prayer.html',
+      './comfort.html',
+      './topics.html',
+      './gallery.html',
+      './ai-playground.html',
+      './assets/css/ai-playground-v2.css?v=20261228f',
+      './assets/js/ai-playground-v2.js?v=20261228e',
+      './missions.html',
+      './assets/css/missions-frame.css?v=1',
+      './assets/js/missions-frame.js?v=1',
+      './assets/js/missions-pdf-viewer.mjs?v=1',
+      './assets/vendor/pdfjs/pdf.min.mjs',
+      './assets/vendor/pdfjs/pdf.worker.min.mjs',
+      './missions-outreach-map.html',
+      './paul-missionary-journeys-en.html',
+      './paul-missionary-journeys-ko.html',
+      './assets/documents/paul-missionary-travels-english.pdf',
+      './assets/documents/Paul-missionary-travel-korean.pdf',
+      './living-word.html',
+      './bible-verses-for-anxiety.html',
+      './bible-verses-for-grief.html',
+      './bible-verses-for-healing.html',
+      './prayers-for-healing.html',
+      './bible-verses-for-loneliness.html',
+      './bible-verses-for-fear.html',
+      './bible-verses-for-sleep.html',
+      './prayer-before-surgery.html',
+      './prayer-for-sick-family.html',
+      './en/bible-verses-for-anxiety.html',
+      './en/bible-verses-for-grief.html',
+      './en/bible-verses-for-healing.html',
+      './en/prayers-for-healing.html',
+      './en/bible-verses-for-loneliness.html',
+      './en/bible-verses-for-fear.html',
+      './en/bible-verses-for-sleep.html',
+      './en/prayer-before-surgery.html',
+      './en/prayer-for-sick-family.html',
+      './en/bible-verses-for-forgiveness.html',
+      './en/bible-verses-for-depression.html',
+      './en/prayer-for-anxiety.html',
+      './en/prayer-for-family.html',
+      './en/bible-verses-before-surgery.html',
+      './ko/bible-verses-for-anxiety.html',
+      './ko/bible-verses-for-grief.html',
+      './ko/bible-verses-for-healing.html',
+      './ko/prayers-for-healing.html',
+      './ko/bible-verses-for-loneliness.html',
+      './ko/bible-verses-for-fear.html',
+      './ko/bible-verses-for-sleep.html',
+      './ko/prayer-before-surgery.html',
+      './ko/prayer-for-sick-family.html',
+      './ko/bible-verses-for-forgiveness.html',
+      './ko/bible-verses-for-depression.html',
+      './ko/prayer-for-anxiety.html',
+      './ko/prayer-for-family.html',
+      './ko/bible-verses-before-surgery.html',
+      './manifest.json',
+      './ko/manifest.json',
+      './assets/css/app.css?v=20261114d',
+      './assets/css/app.css?v=20260813g',
+      './assets/css/app.css?v=20261001b',
+      './assets/css/seo-pages.css?v=20260924a',
+      './assets/js/app.js?v=20261227a',
+      './assets/js/lang.js?v=20260815c',
+      './assets/js/pwa.js?v=20261114c',
+      './assets/js/data.js?v=20260602a',
+      './assets/img/app-icon.png',
+      './assets/img/social-preview-v11.png'
+    ];
+const CORE = [
+  './sanctuary.html',
+  './ko/sanctuary.html',
+  './assets/css/sanctuary.css?v=20261227e',
+  './assets/css/app.css?v=20261114d',
+  './assets/js/sanctuary.js?v=20261228a',
+  './assets/js/sanctuary-daily.js?v=20261227d'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // One missing optional resource must not prevent the new worker activating.
+    await cache.addAll(CORE.map(path => new Request(new URL(path, self.location.href), {cache:'reload'})));
+    await Promise.allSettled(PRECACHE.filter(path => !CORE.includes(path)).map(path =>
+      cache.add(new Request(new URL(path, self.location.href), {cache:'reload'}))
+    ));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('lifemoment-static-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+function isFreshResource(url) {
+  return url.origin === self.location.origin && [
+    '/', '/index.html', '/ko/', '/ko/index.html', '/assets/js/menu-analytics.js',
+    '/missions.html', '/missions-outreach-map.html', '/paul-missionary-journeys-en.html', '/paul-missionary-journeys-ko.html', '/assets/css/missions-frame.css', '/assets/js/missions-frame.js', '/assets/js/missions-pdf-viewer.mjs', '/ai-playground.html', '/assets/css/ai-playground-v2.css', '/assets/js/ai-playground-v2.js', '/gallery-admin.html', '/assets/js/travel-admin.js',
+    '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
+    '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js',
+    '/assets/css/app.css', '/assets/js/app.js', '/devotion.html', '/prayer.html', '/comfort.html', '/topics.html', '/living-word.html'
+  ].includes(url.pathname);
+}
+
+async function fromNetwork(request, cache, url) {
+  try {
+    const response = await fetch(request, {cache:'no-cache'});
+    if (response.ok) {
+      try { await cache.put(request, response.clone()); } catch (_) {}
+      return response;
+    }
+    if (response.status < 500) return response;
+    const saved = await cache.match(request);
+    return saved || response;
+  } catch (error) {
+    const saved = await cache.match(request);
+    if (saved) return saved;
+    throw error;
+  }
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    // Fresh online Sanctuary pages, shared styles and standalone spiritual pages; cached copy when unavailable.
+    if (isFreshResource(url)) return fromNetwork(request, cache, url);
+    const saved = await cache.match(request);
+    if (saved) return saved;
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        try { await cache.put(request, response.clone()); } catch (_) {}
+      }
+      return response;
+    } catch (error) {
+      if (request.mode === 'navigate') {
+        const home = await cache.match('./index.html');
+        if (home) return home;
+      }
+      throw error;
+    }
+  })());
+});
