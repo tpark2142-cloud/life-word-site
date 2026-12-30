@@ -105,6 +105,7 @@ html[lang^="ko"] #mission-resource-menu .mr-ko{display:block}
 <link rel="stylesheet" href="/assets/css/scripture-audio.css?v=273">
 <link rel="stylesheet" href="/assets/css/topic-reading.css?v=266">
 <link rel="stylesheet" href="/assets/css/bible-study.css?v=267">
+<link rel="stylesheet" href="/assets/css/emotion-situation-fold.css?v=274">
 </head>
 <body class="section-page page-missions" data-title-en="Missions | Life's Moments, God's Word" data-title-ko="전도 | 삶의 순간들, 하나님의 말씀">
 
@@ -407,90 +408,138 @@ html[lang^="ko"] #mission-resource-menu .mr-ko{display:block}
   <p class="s-intro">Click any emotion below &mdash; and see the actual Bible verses that speak directly to that feeling.</p>
 
   <div class="emotion-grid">
-    <div class="ec" onclick="openEmotion('Joy')">
+    <details class="ec" data-emotion="Joy">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#9728;&#65039;</div>
       <h3>Joy</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;Rejoice in the Lord always; again I will say, rejoice.&rdquo;</p>
       <p class="ec-refs">Phil 4:4 &middot; Ps 16:11 &middot; Jn 15:11</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Sorrow')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Joy')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Sorrow">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#127783;&#65039;</div>
       <h3>Sorrow</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;The Lord is near to the brokenhearted.&rdquo;</p>
       <p class="ec-refs">Ps 34:18 &middot; Matt 5:4 &middot; Jn 11:35</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Peace')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Sorrow')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Peace">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#128538;&#65039;</div>
       <h3>Peace</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;The peace of God will guard your hearts.&rdquo;</p>
       <p class="ec-refs">Phil 4:7 &middot; Jn 14:27 &middot; Isa 26:3</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Hope')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Peace')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Hope">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#127807;</div>
       <h3>Hope</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;The God of hope fill you with joy and peace.&rdquo;</p>
       <p class="ec-refs">Rom 15:13 &middot; Jer 29:11 &middot; 1 Pet 1:3</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Fear')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Hope')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Fear">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#127761;</div>
       <h3>Fear</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;Fear not, for I am with you; I am your God.&rdquo;</p>
       <p class="ec-refs">Isa 41:10 &middot; Ps 23:4 &middot; 2 Tim 1:7</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Anxiety')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Fear')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Anxiety">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#128544;</div>
       <h3>Anxiety</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;Cast all your anxieties on him, because he cares.&rdquo;</p>
       <p class="ec-refs">1 Pet 5:7 &middot; Phil 4:6 &middot; Matt 6:34</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Loneliness')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Anxiety')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Loneliness">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#129293;</div>
       <h3>Loneliness</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;I will never leave you nor forsake you.&rdquo;</p>
       <p class="ec-refs">Heb 13:5 &middot; Ps 139:7 &middot; Matt 28:20</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Anger')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Loneliness')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Anger">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#9889;</div>
       <h3>Anger</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;Be angry and do not sin; do not let the sun go down.&rdquo;</p>
       <p class="ec-refs">Eph 4:26 &middot; Jas 1:19 &middot; Prov 15:1</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Gratitude')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Anger')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Gratitude">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#127807;</div>
       <h3>Gratitude</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;Give thanks in all circumstances.&rdquo;</p>
       <p class="ec-refs">1 Thess 5:18 &middot; Ps 100:4 &middot; Col 3:15</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Guilt')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Gratitude')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Guilt">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#128148;</div>
       <h3>Guilt &amp; Regret</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;If we confess our sins, he is faithful to forgive.&rdquo;</p>
       <p class="ec-refs">1 Jn 1:9 &middot; Ps 103:12 &middot; Lam 3:22</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Love')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Guilt')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Love">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#10084;&#65039;</div>
       <h3>Love</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;God so loved the world that he gave his only Son.&rdquo;</p>
       <p class="ec-refs">Jn 3:16 &middot; 1 Cor 13:4 &middot; 1 Jn 4:19</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
-    <div class="ec" onclick="openEmotion('Discouragement')">
+      <button type="button" class="ec-tap" onclick="openEmotion('Love')">Tap for full verses</button>
+      </div>
+    </details>
+    <details class="ec" data-emotion="Discouragement">
+      <summary class="lm-fold-title">
       <div class="ec-icon">&#128532;</div>
       <h3>Discouragement</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="ec-hint">&ldquo;They who wait for the Lord shall renew their strength.&rdquo;</p>
       <p class="ec-refs">Isa 40:31 &middot; Ps 42:11 &middot; Josh 1:9</p>
-      <p class="ec-tap">Tap for full verses</p>
-    </div>
+      <button type="button" class="ec-tap" onclick="openEmotion('Discouragement')">Tap for full verses</button>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -512,78 +561,114 @@ html[lang^="ko"] #mission-resource-menu .mr-ko{display:block}
   <p class="s-intro">You don&rsquo;t need to know the verse &mdash; just find what you&rsquo;re going through. Each card shows actual Bible verses.</p>
   <div class="sit-grid">
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Illness &amp; Health</p>
       <h3>When You Need Healing</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">For sickness, chronic pain, and finding God&rsquo;s peace through the body&rsquo;s weakness.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5000k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5000e')">ESV</button></div><div class="dv-content active" id="sv5000k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;He healeth the broken in heart, and bindeth up their wounds.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 147:3</span></div><div class="dv-content" id="sv5000e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;He heals the brokenhearted and binds up their wounds.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 147:3 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5001k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5001e')">ESV</button></div><div class="dv-content active" id="sv5001k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 41:3</span></div><div class="dv-content" id="sv5001e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;The Lord sustains him on his sickbed; in his illness you restore him to full health.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 41:3 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5002k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5002e')">ESV</button></div><div class="dv-content active" id="sv5002k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;My grace is sufficient for thee: for my strength is made perfect in weakness.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">2 Corinthians 12:9</span></div><div class="dv-content" id="sv5002e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;My grace is sufficient for you, for my power is made perfect in weakness.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">2 Corinthians 12:9 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Loss &amp; Grief</p>
       <h3>When You Are Grieving</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">For mourning, funerals, and the living hope of resurrection.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5003k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5003e')">ESV</button></div><div class="dv-content active" id="sv5003k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Blessed are they that mourn: for they shall be comforted.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 5:4</span></div><div class="dv-content" id="sv5003e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Blessed are those who mourn, for they shall be comforted.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 5:4 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5004k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5004e')">ESV</button></div><div class="dv-content active" id="sv5004k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 34:18</span></div><div class="dv-content" id="sv5004e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;The Lord is near to the brokenhearted and saves the crushed in spirit.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 34:18 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5005k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5005e')">ESV</button></div><div class="dv-content active" id="sv5005k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">John 11:25</span></div><div class="dv-content" id="sv5005e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">John 11:25 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Relationships</p>
       <h3>When You Need to Forgive</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">For releasing bitterness and finding freedom through forgiveness.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5006k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5006e')">ESV</button></div><div class="dv-content active" id="sv5006k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Ephesians 4:32</span></div><div class="dv-content" id="sv5006e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Ephesians 4:32 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5007k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5007e')">ESV</button></div><div class="dv-content active" id="sv5007k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;For if ye forgive men their trespasses, your heavenly Father will also forgive you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 6:14</span></div><div class="dv-content" id="sv5007e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;If you forgive others their trespasses, your heavenly Father will also forgive you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 6:14 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Isolation</p>
       <h3>When You Feel Alone</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">God&rsquo;s presence is closer than you feel right now.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5008k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5008e')">ESV</button></div><div class="dv-content active" id="sv5008k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;I will never leave thee, nor forsake thee.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Hebrews 13:5</span></div><div class="dv-content" id="sv5008e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;I will never leave you nor forsake you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Hebrews 13:5 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5009k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5009e')">ESV</button></div><div class="dv-content active" id="sv5009k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Lo, I am with you alway, even unto the end of the world.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 28:20</span></div><div class="dv-content" id="sv5009e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;And behold, I am with you always, to the end of the age.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 28:20 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Strength</p>
       <h3>When You Feel Overwhelmed</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">For emotional exhaustion, burnout, and finding rest in God&rsquo;s care.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5010k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5010e')">ESV</button></div><div class="dv-content active" id="sv5010k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 55:22</span></div><div class="dv-content" id="sv5010e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Cast your burden on the Lord, and he will sustain you; he will never permit the righteous to be moved.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 55:22 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5011k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5011e')">ESV</button></div><div class="dv-content active" id="sv5011k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Come unto me, all ye that labour and are heavy laden, and I will give you rest.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 11:28</span></div><div class="dv-content" id="sv5011e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Come to me, all who labor and are heavy laden, and I will give you rest.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 11:28 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Wisdom</p>
       <h3>When You Need Guidance</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">For decisions, crossroads, and trusting God&rsquo;s direction.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5012k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5012e')">ESV</button></div><div class="dv-content active" id="sv5012k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Proverbs 3:5-6</span></div><div class="dv-content" id="sv5012e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Trust in the Lord with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Proverbs 3:5-6 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5013k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5013e')">ESV</button></div><div class="dv-content active" id="sv5013k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">James 1:5</span></div><div class="dv-content" id="sv5013e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;If any of you lacks wisdom, let him ask God, who gives generously to all without reproach.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">James 1:5 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Faith</p>
       <h3>When Your Faith Is Weak</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">For seasons of doubt and learning to depend on God&rsquo;s sufficient grace.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5014k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5014e')">ESV</button></div><div class="dv-content active" id="sv5014k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Lord, I believe; help thou mine unbelief.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Mark 9:24</span></div><div class="dv-content" id="sv5014e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;I believe; help my unbelief!&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Mark 9:24 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Financial Worry</p>
       <h3>When Money Is a Burden</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">God knows your every need. He calls you to seek His kingdom first.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5015k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5015e')">ESV</button></div><div class="dv-content active" id="sv5015k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 6:33</span></div><div class="dv-content" id="sv5015e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;But seek first the kingdom of God and his righteousness, and all these things will be added to you.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Matthew 6:33 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5016k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5016e')">ESV</button></div><div class="dv-content active" id="sv5016k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;But my God shall supply all your need according to his riches in glory by Christ Jesus.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Philippians 4:19</span></div><div class="dv-content" id="sv5016e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;My God will supply every need of yours according to his riches in glory in Christ Jesus.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Philippians 4:19 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="sit-card">
+    <details class="sit-card">
+      <summary class="lm-fold-title">
       <p class="sit-tag">Comfort at a Funeral</p>
       <h3>Words for Grief &amp; Burial</h3>
+      </summary>
+      <div class="lm-fold-body">
       <p class="sit-desc">Eternal hope for those gathered to grieve and remember.</p>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5017k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5017e')">ESV</button></div><div class="dv-content active" id="sv5017k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 23:4</span></div><div class="dv-content" id="sv5017e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 23:4 (ESV)</span></div></div>
       <div style="margin-bottom:10px;border-radius:5px;overflow:hidden;border:1px solid var(--border);"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'sv5018k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'sv5018e')">ESV</button></div><div class="dv-content active" id="sv5018k" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Weeping may endure for a night, but joy cometh in the morning.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 30:5</span></div><div class="dv-content" id="sv5018e" style="padding:12px 14px;background:var(--gold-pale);"><p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--deep);line-height:1.5;margin-bottom:4px;">&ldquo;Weeping may tarry for the night, but joy comes with the morning.&rdquo;</p><span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;color:var(--gold);">Psalm 30:5 (ESV)</span></div></div>
-    </div>
+      </div>
+    </details>
 
   </div>
 </section>
@@ -1839,7 +1924,7 @@ window.closePopularBiblePage = function(){
   }
 };
 </script>
-<script src="assets/js/app.js?v=272"></script>
+<script src="assets/js/app.js?v=274"></script>
 <script src="assets/js/lang.js?v=264"></script>
 <script src="assets/js/pwa.js?v=20260606b"></script>
 

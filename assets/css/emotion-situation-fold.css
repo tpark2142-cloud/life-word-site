@@ -1,0 +1,18 @@
+/* Native, accessible disclosure cards. Existing palette, fonts, and verse markup remain. */
+#emotions .emotion-grid,#situations .sit-grid{align-items:start}
+#emotions details.ec,#situations details.sit-card{padding:0;cursor:default;min-width:0}
+#emotions details.ec>summary,#situations details.sit-card>summary{display:block;list-style:none;cursor:pointer;position:relative;outline-offset:-4px;min-height:58px}
+#emotions details.ec>summary::-webkit-details-marker,#situations details.sit-card>summary::-webkit-details-marker{display:none}
+#emotions details.ec>summary{padding:22px 25px 17px}
+#situations details.sit-card>summary{padding:26px 42px 19px 25px}
+#emotions details.ec>summary::after,#situations details.sit-card>summary::after{content:'▾';position:absolute;right:13px;top:20px;color:#247568;font-size:18px;line-height:1;transition:transform .15s}
+#emotions details.ec[open]>summary::after,#situations details.sit-card[open]>summary::after{transform:rotate(180deg)}
+#emotions details.ec>summary:focus-visible,#situations details.sit-card>summary:focus-visible{outline:2px solid #247568}
+#emotions details.ec:not([open])>:not(summary),#situations details.sit-card:not([open])>:not(summary){display:none!important}
+#emotions details.ec>.lm-fold-body{padding:0 18px 8px;user-select:text}
+#situations details.sit-card>.lm-fold-body{padding:0 25px 20px;user-select:text}
+#emotions details.ec>.scripture-audio{margin:0 18px 16px}
+#emotions .ec-tap{cursor:pointer;background:transparent;border:1px solid var(--border);padding:7px 9px;border-radius:5px;color:#247568;opacity:1;line-height:1.4;min-height:36px;max-width:100%;white-space:normal}
+#emotions details.ec[open],#situations details.sit-card[open]{border-color:#6c9e94}
+#emotions .ec:hover,#situations .sit-card:hover{transform:none}
+@media(max-width:600px){#emotions details.ec>summary{padding:19px 22px 15px}#situations details.sit-card>summary{padding:19px 37px 14px 18px}#situations details.sit-card>.lm-fold-body{padding:0 17px 15px}#emotions .ec-tap{min-height:44px}}

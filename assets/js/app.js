@@ -50,11 +50,11 @@ const EMOTION_CARD_EN = {
 function refreshEmotionCardsForLanguage(){
   const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():getCurrentSiteLanguage();
   const copy=lang==='ko'?EMOTION_CARD_KO:EMOTION_CARD_EN;
-  document.querySelectorAll('.emotion-grid .ec[onclick]').forEach(card=>{
+  document.querySelectorAll('.emotion-grid .ec[data-emotion], .emotion-grid .ec[onclick]').forEach(card=>{
     const onclick=card.getAttribute('onclick') || '';
-    const match=onclick.match(/openEmotion\('([^']+)'\)/);
-    if(!match || !copy[match[1]])return;
-    const item=copy[match[1]];
+    const name=card.getAttribute('data-emotion') || onclick.match(/openEmotion\('([^']+)'\)/)?.[1];
+    if(!name || !copy[name])return;
+    const item=copy[name];
     const title=card.querySelector('h3');
     const hint=card.querySelector('.ec-hint');
     const tap=card.querySelector('.ec-tap');
