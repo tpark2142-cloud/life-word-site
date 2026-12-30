@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Gallery Administration | Life's Moments, God's Word</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
@@ -143,7 +144,7 @@
       <p class="admin-note"><strong>Important:</strong> only your authenticated admin account can edit or hide the public Supabase content.</p>
       <div class="admin-field">
         <label for="admin-email">Email</label>
-        <input type="email" id="admin-email" value="tpark2142@gmail.com" autocomplete="username" placeholder="Enter administrator email">
+        <input type="email" id="admin-email" autocomplete="username" placeholder="Enter administrator email">
       </div>
       <div class="admin-field">
         <label for="admin-password">Password</label>
@@ -178,7 +179,7 @@
       <div class="admin-card admin-panel" id="menu-visit-dashboard" style="margin-bottom:24px;">
         <div class="admin-panel-head">
           <div><h2>Menu Visits · 메뉴별 방문 통계</h2><p class="admin-subtext">English / Korean / Total / Browser sessions · 영어 / 한국어 / 합계 / 세션</p></div>
-          <button class="admin-btn secondary" id="refresh-menu-visits" type="button">Refresh · 새로고침</button>
+          <div class="admin-actions" style="margin-top:0;"><button class="admin-btn secondary" id="refresh-menu-visits" type="button">Refresh · 새로고침</button><button class="admin-btn secondary" id="download-menu-visits" type="button" disabled>Save CSV · CSV 저장</button></div>
         </div>
         <div class="menu-stats-controls"><label for="menu-visit-period">Period · 기간</label>
           <select id="menu-visit-period">
@@ -187,6 +188,7 @@
             <option value="year">This year · 올해</option><option value="all">All recorded · 전체 기록</option>
           </select>
         </div>
+        <p class="admin-session">For additional traffic trends, <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">open Google Analytics</a> · 추가 방문 분석은 Google Analytics에서 확인하세요.</p>
         <p class="admin-session" id="menu-visit-source" role="status">Sign in to load menu visit records. · 로그인 후 통계를 표시합니다.</p>
         <div id="menu-visits-kpis"></div>
         <div id="menu-visits-summary"></div>
@@ -332,6 +334,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/travel-admin.js?v=20261229b"></script>
+  <script src="assets/js/travel-admin.js?v=20261229c"></script>
 </body>
 </html>

@@ -1,10 +1,12 @@
-const CACHE = 'lifemoment-static-v261';
+const CACHE = 'lifemoment-static-v262';
 const PRECACHE = [
       './',
       './index.html',
       './assets/js/menu-analytics.js?v=2',
+      './privacy.html',
+      './ko/privacy.html',
       './gallery-admin.html',
-      './assets/js/travel-admin.js?v=20261229b',
+      './assets/js/travel-admin.js?v=20261229c',
       './ko/index.html',
       './sanctuary.html',
       './ko/sanctuary.html',
@@ -116,7 +118,7 @@ self.addEventListener('activate', event => {
 
 function isFreshResource(url) {
   return url.origin === self.location.origin && [
-    '/', '/index.html', '/ko/', '/ko/index.html', '/assets/js/menu-analytics.js',
+    '/', '/index.html', '/ko/', '/ko/index.html', '/privacy.html', '/ko/privacy.html', '/assets/js/menu-analytics.js',
     '/missions.html', '/missions-outreach-map.html', '/paul-missionary-journeys-en.html', '/paul-missionary-journeys-ko.html', '/assets/css/missions-frame.css', '/assets/js/missions-frame.js', '/assets/js/missions-pdf-viewer.mjs', '/ai-playground.html', '/assets/css/ai-playground-v2.css', '/assets/js/ai-playground-v2.js', '/gallery-admin.html', '/assets/js/travel-admin.js',
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
     '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js',

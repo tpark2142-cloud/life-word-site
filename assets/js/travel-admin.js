@@ -120,6 +120,7 @@ const MENU_VISIT_LABELS = [
  ['missions','Missions · 선교'],['living_word','Living the Word · 말씀의 삶'],['devotion','Devotion · 묵상'],['prayer','Prayer · 기도'],['comfort','Comfort · 위로']
 ];
 let menuVisitRenderSequence = 0;
+let menuVisitExport = null;
 function menuVisitRange(period, now = new Date()){
  const start = new Date(now);
  start.setHours(0,0,0,0);
@@ -131,6 +132,8 @@ function menuVisitRange(period, now = new Date()){
 }
 function clearMenuVisitStats(){
  ++menuVisitRenderSequence;
+ menuVisitExport=null;
+ const download=document.getElementById('download-menu-visits');if(download)download.disabled=true;
  document.getElementById('menu-visits-kpis')?.replaceChildren();
  document.getElementById('menu-visits-summary')?.replaceChildren();
  const status=document.getElementById('menu-visit-source');
@@ -152,28 +155,46 @@ async function renderMenuVisitStats(){
   summary=document.getElementById('menu-visits-summary'),select=document.getElementById('menu-visit-period');
  if(!status||!kpi||!summary||!select||!supabaseClient)return;
  const seq=++menuVisitRenderSequence;
+ menuVisitExport=null;const download=document.getElementById('download-menu-visits');if(download)download.disabled=true;
  status.textContent='Loading menu records… · 메뉴 기록 불러오는 중…';
  kpi.replaceChildren();summary.replaceChildren();
  try{
   const {data:sessionData,error:authError}=await supabaseClient.auth.getSession();
   if(authError||!sessionData?.session)throw new Error('Authentication required');
-  const {data,error}=await supabaseClient.rpc('lifemoment_menu_visit_summary',menuVisitRange(select.value));
+  const range=menuVisitRange(select.value);
+  const {data,error}=await supabaseClient.rpc('lifemoment_menu_visit_summary',range);
   if(error||!Array.isArray(data))throw error||new Error('Unavailable menu statistics');
   if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
   const rows=renderMenuVisitRows(data),max=Math.max(1,...rows.map(x=>x.total)),total=rows.reduce((a,x)=>a+x.total,0);
   const number=n=>n.toLocaleString();
-  const cards=[[number(total),'Menu interactions · 메뉴 이용 횟수'],[number(rows.filter(x=>x.total>0).length),'Menus used · 이용된 메뉴'],[total?rows[0].label:'—','Most used · 인기 메뉴']];
+  const tied=total?rows.filter(x=>x.total===rows[0].total):[];
+  const top=tied.length>1?tied.length+' tied · 공동 '+tied.length+'개':tied[0]?.label||'—';
+  const cards=[[number(total),'Menu interactions · 메뉴 이용 횟수'],[number(rows.filter(x=>x.total>0).length),'Menus used · 이용된 메뉴'],[top,'Most used · 인기 메뉴']];
+  menuVisitExport={rows,period:select.value,range};
+  if(download)download.disabled=false;
   kpi.innerHTML='<div class="menu-kpis">'+cards.map(([v,l])=>'<div class="menu-kpi"><strong>'+escapeHtml(v)+'</strong><small>'+escapeHtml(l)+'</small></div>').join('')+'</div>';
   status.textContent='Source: Supabase server records · 서버 메뉴 기록 | Updated: '+new Date().toLocaleString()+(total?'':' | No recorded visits in this period · 이 기간 기록 없음');
   summary.innerHTML='<div class="menu-legend"><i class="en"></i> EN · English <i class="ko"></i> KR · 한국어</div><div class="menu-table-wrap"><table class="menu-table"><thead><tr><th>Menu · 메뉴</th><th>EN</th><th>KR</th><th>Total · 합계</th><th>Sessions · 세션</th><th>Graph · 그래프</th></tr></thead><tbody>'+
-   rows.map(row=>'<tr><td>'+escapeHtml(row.label)+'</td><td>'+number(row.en)+'</td><td>'+number(row.ko)+'</td><td><strong>'+number(row.total)+'</strong></td><td>'+number(row.sessions)+'</td><td><div class="menu-meter" role="img" aria-label="EN '+number(row.en)+', KR '+number(row.ko)+'"><span class="en" style="width:'+Math.min(100,row.en/max*100)+'%"></span><span class="ko" style="width:'+Math.min(100,row.ko/max*100)+'%"></span></div></td></tr>').join('')+'</tbody></table></div>';
+   rows.map(row=>'<tr><td>'+escapeHtml(row.label)+(tied.some(t=>t.key===row.key)?' <strong style="color:#287c70" aria-label="Most used">★</strong>':'')+'</td><td>'+number(row.en)+'</td><td>'+number(row.ko)+'</td><td><strong>'+number(row.total)+'</strong></td><td>'+number(row.sessions)+'</td><td><div class="menu-meter" role="img" aria-label="EN '+number(row.en)+', KR '+number(row.ko)+'"><span class="en" style="width:'+Math.min(100,row.en/max*100)+'%"></span><span class="ko" style="width:'+Math.min(100,row.ko/max*100)+'%"></span></div></td></tr>').join('')+'</tbody></table></div>';
  }catch(error){
   if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
-  status.textContent='Menu records unavailable. Run supabase-menu-visits.sql in Supabase SQL Editor, confirm admin login, and refresh. · 메뉴 통계를 불러올 수 없습니다. SQL 설정과 로그인을 확인해 주세요.';
+  const code=typeof error?.code==='string'&&/^[A-Z0-9]+$/.test(error.code)?' ('+error.code+')':'';
+  status.textContent='Menu records unavailable'+code+'. Refresh or sign in again. · 메뉴 통계를 불러오지 못했습니다. 새로고침 또는 다시 로그인해 주세요.';
  }
 }
 
 document.getElementById('refresh-homepage-visits')?.addEventListener('click', renderHomepageVisitStats);
+function downloadMenuVisitCsv(){
+ if(!menuVisitExport)return;
+ const q=value=>'"'+String(value).replaceAll('"','""')+'"';
+ const rows=[['Period start (UTC)','Period end (UTC)','Menu','English','Korean','Total interactions','Browser sessions'],
+ ...menuVisitExport.rows.map(row=>[menuVisitExport.range.start_at,menuVisitExport.range.end_at,row.label,row.en,row.ko,row.total,row.sessions])];
+ const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='LifeMoment-Menu-Visits-'+menuVisitExport.period+'-'+new Date().toISOString().slice(0,10)+'.csv';
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById('download-menu-visits')?.addEventListener('click', downloadMenuVisitCsv);
 document.getElementById('refresh-menu-visits')?.addEventListener('click', renderMenuVisitStats);
 document.getElementById('menu-visit-period')?.addEventListener('change', renderMenuVisitStats);
 document.getElementById('refresh-gallery-feedback').addEventListener('click', loadGalleryFeedbackAdminEntries);
