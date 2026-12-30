@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Gemini | Life's Moments, God's Word</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{--gold:#b8935a;--deep:#1c2e24;--cream:#fdf8f0;--border:#e0d0b0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#fffdfa 0%,var(--cream) 100%);color:var(--deep);font-family:Georgia,'Noto Serif KR',serif;padding:24px}
+  main{width:min(680px,100%);background:#fff;border:1px solid var(--border);border-radius:14px;padding:30px 26px;box-shadow:0 18px 42px rgba(28,46,36,.08)}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:0 0 14px;font-weight:500}
+  p{font-size:18px;line-height:1.7;margin:0 0 16px;color:#4f594f}
+  textarea{width:100%;min-height:120px;border:1px solid var(--border);border-radius:12px;padding:14px;background:#fffdfa;color:var(--deep);font:17px/1.65 Georgia,'Noto Serif KR',serif;resize:vertical;outline:none}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  a,button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border-radius:999px;text-decoration:none;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:0}
+  .primary{background:var(--gold);color:#fff}.new-tab{background:var(--deep);color:#fff}.secondary{border:1px solid var(--border);color:var(--deep);background:#fff}.copy{border:1px solid var(--gold);background:#fbf1df;color:#5c4a2f}
+  .url{margin-top:18px;padding:14px;border-radius:10px;background:#fbf1df;border:1px solid rgba(184,147,90,.22);font-size:16px;word-break:break-all;color:#5c4a2f;user-select:all}
+  .note{font-size:15px;color:#7a684d}
+</style>
+<link rel="stylesheet" href="/assets/css/external-resources.css?v=277">
+</head>
+<body>
+<main>
+  <p class="kicker">AI Playground</p>
+  <h1>Open Gemini</h1>
+  <p>Gemini may not accept a question automatically from another website. Select the prepared question below, copy it, open Gemini, and paste it into Gemini.</p>
+  <p lang="ko">Gemini&#45716; &#55092;&#45824;&#54256;&#51060;&#45208; &#53468;&#48660;&#47551;&#50640;&#49436; &#45796;&#47480; &#50937;&#49324;&#51060;&#53944;&#51032; &#51656;&#47928;&#51012; &#51088;&#46041;&#51004;&#47196; &#48155;&#51648; &#47803;&#54624; &#49688; &#51080;&#49845;&#45768;&#45796;. &#50500;&#47000; &#51656;&#47928;&#51012; &#49440;&#53469;&#54644; &#48373;&#49324;&#54620; &#46244; Gemini&#47484; &#50676;&#44256; &#48537;&#50668; &#45347;&#50612; &#51452;&#49464;&#50836;.</p>
+  <textarea id="prepared-question" readonly onclick="this.focus();this.select();" aria-label="Prepared question"></textarea>
+  <div class="actions">
+    <button class="copy" type="button" onclick="selectQuestion()">Select Question</button>
+    
+    <a class="primary" href="https://gemini.google.com/app" target="_self">Open Gemini / Gemini 열기</a>
+    <a class="secondary" href="ai-playground.html">Back to AI Playground</a>
+  </div>
+  <div class="url">https://gemini.google.com/app</div>
+  <p class="note">Tip: if Gemini opens blank, paste the selected question into Gemini.</p>
+  <p class="note" lang="ko">&#54017;: Gemini&#44032; &#48712; &#54868;&#47732;&#51004;&#47196; &#50676;&#47532;&#47732; &#49440;&#53469;&#54620; &#51656;&#47928;&#51012; Gemini &#44160;&#49353;&#52285;&#50640; &#48537;&#50668; &#45347;&#50612; &#51452;&#49464;&#50836;.</p>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  const question = params.get('q') || 'Please answer this question clearly.';
+  const field = document.getElementById('prepared-question');
+  field.value = question;
+  function selectQuestion(){ field.focus(); field.select(); }
+</script>
+<script defer src="/assets/js/external-resources.js?v=279"></script>
+</body>
+</html>

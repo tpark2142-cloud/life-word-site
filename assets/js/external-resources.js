@@ -20,8 +20,8 @@
     '1drv.ms','onedrive.live.com','hymnary.org','www.hymnary.org'
   ]);
   const labels = {
-    en:{title:'External resource',inside:'Viewing inside LifeMoment',blocked:'This website does not reliably allow an embedded window.',unknown:'This website’s embedded access has not been confirmed.',privacy:'For account sign-in, use the official website directly.',external:'Open official website in a new tab',return:'Back to this page',home:'LifeMoment home',copy:'Copy address',copied:'Address copied.',copyFail:'Select and copy the address.',try:'Try inside LifeMoment',loading:'If the page is blank, refuses to connect, or requires sign-in, use the official website button. This page stays open.',returnHelp:'Your LifeMoment page stays open in this tab. When finished, close the external tab or switch back here and select Back to this page or LifeMoment home.',address:'Original website address',frame:'External website preview',opened:'The external link opens separately. Return to this LifeMoment tab when finished.',newTab:'Opens in a separate tab',close:'Close resource'},
-    ko:{title:'외부 자료 보기',inside:'라이프모먼트 안에서 보기',blocked:'이 사이트는 외부 프레임 표시를 제한하거나 지원하지 않습니다.',unknown:'이 사이트가 프레임 안에서 열리는지는 아직 확인되지 않았습니다.',privacy:'로그인이 필요한 경우 공식 사이트를 직접 열어 주세요.',external:'공식 사이트 새 탭에서 열기',return:'이전 화면으로 돌아가기',home:'홈페이지로 돌아가기',copy:'주소 복사',copied:'주소를 복사했습니다.',copyFail:'주소를 선택하여 복사해 주세요.',try:'홈페이지 안에서 열어 보기',loading:'화면이 비어 있거나 연결을 거부하거나 로그인이 필요한 경우 공식 사이트 버튼을 이용하세요. 현재 홈페이지는 그대로 유지됩니다.',returnHelp:'라이프모먼트는 이 탭에 그대로 열려 있습니다. 이용을 마치면 외부 탭을 닫거나 이 탭으로 돌아와 이전 화면 또는 홈페이지 버튼을 누르세요.',address:'원본 사이트 주소',frame:'외부 사이트 미리보기',opened:'외부 사이트는 별도 탭에서 열립니다. 이용 후 이 라이프모먼트 탭으로 돌아오세요.',newTab:'별도 탭에서 열림',close:'자료 닫기'}
+    en:{recording:'Listen to the hymn on its original video page.',listenOriginal:'Open original hymn video',title:'External resource',inside:'Viewing inside LifeMoment',blocked:'This website does not reliably allow an embedded window.',unknown:'This website’s embedded access has not been confirmed.',privacy:'For account sign-in, use the official website directly.',external:'Open official website in a new tab',return:'Back to this page',home:'LifeMoment home',copy:'Copy address',copied:'Address copied.',copyFail:'Select and copy the address.',try:'Try inside LifeMoment',loading:'If the page is blank, refuses to connect, or requires sign-in, use the official website button. This page stays open.',returnHelp:'Your LifeMoment page stays open in this tab. When finished, close the external tab or switch back here and select Back to this page or LifeMoment home.',address:'Original website address',frame:'External website preview',opened:'The external link opens separately. Return to this LifeMoment tab when finished.',newTab:'Opens in a separate tab',close:'Close resource'},
+    ko:{recording:'찬송가는 원본 영상 페이지에서 들으실 수 있습니다.',listenOriginal:'원본 찬송가 영상 열기',title:'외부 자료 보기',inside:'라이프모먼트 안에서 보기',blocked:'이 사이트는 외부 프레임 표시를 제한하거나 지원하지 않습니다.',unknown:'이 사이트가 프레임 안에서 열리는지는 아직 확인되지 않았습니다.',privacy:'로그인이 필요한 경우 공식 사이트를 직접 열어 주세요.',external:'공식 사이트 새 탭에서 열기',return:'이전 화면으로 돌아가기',home:'홈페이지로 돌아가기',copy:'주소 복사',copied:'주소를 복사했습니다.',copyFail:'주소를 선택하여 복사해 주세요.',try:'홈페이지 안에서 열어 보기',loading:'화면이 비어 있거나 연결을 거부하거나 로그인이 필요한 경우 공식 사이트 버튼을 이용하세요. 현재 홈페이지는 그대로 유지됩니다.',returnHelp:'라이프모먼트는 이 탭에 그대로 열려 있습니다. 이용을 마치면 외부 탭을 닫거나 이 탭으로 돌아와 이전 화면 또는 홈페이지 버튼을 누르세요.',address:'원본 사이트 주소',frame:'외부 사이트 미리보기',opened:'외부 사이트는 별도 탭에서 열립니다. 이용 후 이 라이프모먼트 탭으로 돌아오세요.',newTab:'별도 탭에서 열림',close:'자료 닫기'}
   };
   const lang = () => /^ko/i.test(document.documentElement.lang || '') ? 'ko' : 'en';
   const text = () => labels[lang()];
@@ -30,9 +30,10 @@
     try { const u = new URL(raw,location.href); return u.protocol==='https:' && !u.username && !u.password && !isLocal(u) ? u : null; }
     catch (_) { return null; }
   }
-  function route(raw) {
+  function route(raw,recording=false) {
     const u=safe(raw);
     if (!u) return null;
+    if(recording)return {url:u.href,mode:'external',recording:true};
     const host=u.hostname;
     // Convert existing learning-video links to the provider's official privacy-enhanced player.
     if (host==='youtu.be'||host==='www.youtube.com'||host==='youtube.com'||host==='m.youtube.com'||host==='www.youtube-nocookie.com') {
@@ -86,18 +87,18 @@
     title.textContent=item.title||t.title;
     badge.textContent=inFrame?t.inside:t.title;
     previous.textContent=t.return;home.textContent=t.home;home.href=lang()==='ko'?'/ko/':'/';
-    external.textContent=t.external;external.href=item.url;external.setAttribute('aria-label',t.external+' — '+new URL(item.url).hostname);
+    external.textContent=item.recording?t.listenOriginal:t.external;external.href=item.url;external.setAttribute('aria-label',external.textContent+' — '+new URL(item.url).hostname);
     copy.textContent=t.copy;input.value=item.url;input.setAttribute('aria-label',t.address);
     status.textContent='';note.textContent=inFrame?t.loading:t.returnHelp;
     frame.title=item.title||t.frame;
     frame.hidden=!inFrame;panel.hidden=inFrame;
-    reason.textContent=item.mode==='external'?t.blocked:t.unknown;
+    reason.textContent=item.recording?t.recording:item.mode==='external'?t.blocked:t.unknown;
     dialog.querySelector('#lm-ex-help').textContent=t.returnHelp+' '+t.privacy;
     attempt.textContent=t.try;attempt.hidden=item.mode!=='unknown'||!item.src;
     frame.src=inFrame?item.src:'about:blank';
   }
-  function openHere(raw,label) {
-    const item=route(raw);
+  function openHere(raw,label,recording=false) {
+    const item=route(raw,recording);
     if(!item)return false;
     make();
     if(!dialog.open){
@@ -109,12 +110,12 @@
     if(stack.at(-1)?.url===item.url){render(stack.at(-1));return true;}
     stack.push(item);render(item);previous.focus();return true;
   }
-  function open(raw,label) {
-    if(!route(raw))return false;
+  function open(raw,label,recording=false) {
+    if(!route(raw,recording))return false;
     // Same-origin local PDF/map/help frames delegate to the full-page viewer.
     // Never access or message an unrelated cross-origin frame.
-    try{if(window.top!==window && window.top.location.origin===location.origin && window.top.LifeMomentExternal){return window.top.LifeMomentExternal.openHere(raw,label);}}catch(_){}
-    return openHere(raw,label);
+    try{if(window.top!==window && window.top.location.origin===location.origin && window.top.LifeMomentExternal){return window.top.LifeMomentExternal.openHere(raw,label,recording);}}catch(_){}
+    return openHere(raw,label,recording);
   }
   function handle(e) {
     if(e.defaultPrevented||e.type==='auxclick'&&e.button!==1||e.type==='click'&&e.button!==0)return;
@@ -124,6 +125,11 @@
     if(a.dataset.src && /loadMusicPlaylist/.test(a.getAttribute('onclick')||''))return;
     const u=safe(a.href);if(!u)return;
     const label=a.getAttribute('aria-label')||a.dataset.title||a.textContent.trim()||u.hostname;
+    if(a.hasAttribute('data-lm-hymn-recording')){
+      // User-initiated original video link; retain the LifeMoment page and its return controls.
+      // No embedded recording, network media request, or automatic playback is initiated here.
+      e.stopImmediatePropagation();open(u.href,label,true);return;
+    }
     e.preventDefault();e.stopImmediatePropagation();open(u.href,label);
   }
   document.addEventListener('click',handle,true);

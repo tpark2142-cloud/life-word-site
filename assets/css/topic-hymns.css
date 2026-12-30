@@ -12,3 +12,6 @@ html[lang^="ko"] #topics .lm-topic-hymn [data-hymn-lang="en"],html:not([lang^="k
 #topics .lm-topic-hymn .lmh-link:focus-visible{outline:3px solid #aa8847;outline-offset:3px}
 #topics .lm-topic-hymn .lmh-source{margin:7px 0 0;color:#596e63;font:400 11px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(max-width:480px){#topics .lm-topic-hymn{padding:12px 10px}#topics .lm-topic-hymn .lmh-link{width:100%;box-sizing:border-box}#topics .lm-topic-hymn .lmh-title{font-size:17px}}
+
+#topics .lm-topic-hymn .lmh-score{display:inline-block;margin-top:7px;min-height:36px;padding:8px 0;color:#245b4e;text-decoration:underline;font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#topics .lm-topic-hymn .lmh-score:focus-visible{outline:3px solid #aa8847;outline-offset:2px}
