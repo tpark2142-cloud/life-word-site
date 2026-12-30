@@ -250,14 +250,14 @@ footer a:hover{color:var(--gold-light)}
   <!-- BANNER VERSE -->
   <div class="prayer-banner">
     <p class="section-lbl">&#10022; Foundation Verse &#10022;</p>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.5vw,34px);font-style:italic;color:#fff;line-height:1.5;margin-bottom:18px">&ldquo;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.&rdquo;</p>
+    <p data-scripture-reference="Philippians 4:6" style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.5vw,34px);font-style:italic;color:#fff;line-height:1.5;margin-bottom:18px">&ldquo;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.&rdquo;</p>
     <div class="dv-wrap"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'v1k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'v1e')">ESV</button></div><div class="dv-content active" id="v1k"><p class="vt">&ldquo;Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.&rdquo;</p><cite>Philippians 4:6–7</cite></div><div class="dv-content" id="v1e" style="display:none"><p class="vt">&ldquo;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.&rdquo;</p><cite>Philippians 4:6–7 (ESV)</cite></div></div>
   </div>
 
   <!-- LORD'S PRAYER -->
   <div class="lords-prayer">
     <h3>&#10022; The Lord&rsquo;s Prayer &#10022;</h3>
-    <p>&ldquo;Our Father which art in heaven, Hallowed be thy name. Thy kingdom come, Thy will be done in earth, as it is in heaven. Give us this day our daily bread. And forgive us our debts, as we forgive our debtors. And lead us not into temptation, but deliver us from evil.&rdquo;</p>
+    <p data-scripture-reference="Matthew 6:9-13">&ldquo;Our Father which art in heaven, Hallowed be thy name. Thy kingdom come, Thy will be done in earth, as it is in heaven. Give us this day our daily bread. And forgive us our debts, as we forgive our debtors. And lead us not into temptation, but deliver us from evil.&rdquo;</p>
     <div class="dv-wrap"><div class="dv-tabs"><button class="dv-tab active" onclick="switchTab(this,'v2k')">KJV</button><button class="dv-tab" onclick="switchTab(this,'v2e')">ESV</button></div><div class="dv-content active" id="v2k"><p class="vt">&ldquo;Our Father which art in heaven, Hallowed be thy name. Thy kingdom come, Thy will be done in earth, as it is in heaven. Give us this day our daily bread. And forgive us our debts, as we forgive our debtors. And lead us not into temptation, but deliver us from evil.&rdquo;</p><cite>Matthew 6:9–13</cite></div><div class="dv-content" id="v2e" style="display:none"><p class="vt">&ldquo;Our Father in heaven, hallowed be your name. Your kingdom come, your will be done, on earth as it is in heaven. Give us this day our daily bread, and forgive us our debts, as we also have forgiven our debtors. And lead us not into temptation, but deliver us from evil.&rdquo;</p><cite>Matthew 6:9–13 (ESV)</cite></div></div>
   </div>
 
@@ -543,9 +543,9 @@ window.applyPageLanguage=function(lang){
     if(banner){
       const ps=banner.querySelectorAll('p');
       if(ps[0]) ps[0].textContent='✦ 기도의 기초 말씀 ✦';
-      if(ps[1]) ps[1].textContent='기도는 염려를 내려놓고 감사함으로 하나님께 마음을 올려 드리는 믿음의 길입니다.';
+      if(ps[1]) ps[1].textContent='“아무것도 염려하지 말고 오직 모든 일에 기도와 간구로, 감사함으로 너희의 구할 것을 하나님께 아뢰십시오.”';
     }
-    setText('#v1k .vt','“아무것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희의 구하는 것들을 감사함으로 하나님께 알려지게 하라.”');
+    setText('#v1k .vt','“아무것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희의 구하는 것들을 감사함으로 하나님께 알려지게 하라. 그리하면 모든 지각을 초월하시는 하나님의 평강이 그리스도 예수 안에서 너희의 마음과 생각을 지키시리라.”');
     setText('#v1k cite','빌립보서 4:6–7');
     setText('#v2k cite','마태복음 6:9–13');
     const lordsPrayer=q('#v2k .vt');
@@ -783,7 +783,7 @@ window.openPageLanguagePopup=function(){
 <script defer src="/assets/js/sanctuary-daily.js?v=275"></script>
 <script defer src="/assets/js/scripture-action.js?v=264"></script>
 <script defer src="/assets/js/bible-study.js?v=267"></script>
-<script defer src="/assets/js/scripture-audio.js?v=275"></script>
+<script defer src="/assets/js/scripture-audio.js?v=276"></script>
 </body>
 </html>
 

@@ -27,11 +27,12 @@
       return clean(el.innerText || el.textContent || '');
     }).filter(Boolean);
   }
+  const tabbedVerseSelector = '.dv-content p, .dv-content blockquote, .dv-content cite, .dv-content cite [data-faith-lang], .dv-content > span';
   const definitions = [
     ['#daily-reflection-popup .drp-body', '#drp-verse, #drp-reference, #drp-note, #drp-prayer'],
     ['.votd-inner', '.votd-q, .votd-ref, .votd-note'],
     ['.promise-inner','.promise-q,.promise-ref'],
-    ['#m-verses .dual-verse, #m-verses .modal-v, #results-section .dual-verse, #results-section .res-verse', '.dv-content p, .dv-content blockquote, .dv-content cite, :scope > p, :scope > blockquote, :scope > cite'],
+    ['#m-verses .dual-verse, #m-verses .modal-v, #results-section .dual-verse, #results-section .res-verse', tabbedVerseSelector+', :scope > p, :scope > blockquote, :scope > cite, :scope > cite [data-faith-lang]'],
     ['.faith-reading-body', '.faith-reading-verse p, .faith-reading-verse cite span'],
     ['.page-memory-verse', '#page-memory-verse, #page-memory-ref'],
     ['.senior-verse-box', ':scope > p, :scope > cite'],
@@ -51,9 +52,13 @@
   function verseText(group) {
     const {root, selector} = group;
     if (!visible(root)) return '';
-    if (selector === '__self') return clean(root.innerText || root.textContent || '');
+    if (selector === '__self') {
+      const body=(root.innerText || root.textContent || '').split(/\n+/).map(clean).filter(Boolean);
+      const ref=root.dataset.scriptureReference;
+      return [...body, ...(ref?[ref]:[])].join('\n');
+    }
     if (selector === '__day') return readNodes(document, '#day-verse, #day-ref, #day-note').join('\n');
-    if (selector === '__reading') return readNodes(document, '#reading-ref, #reading-body').join('\n');
+    if (selector === '__reading') return [...readNodes(document, '#reading-body'), ...readNodes(document, '#reading-ref')].join('\n');
     if (selector === '__sanctuary') return readNodes(document, '#verse, #reference, #reflection-note, #reflection, #daily-prayer').join('\n');
     return readNodes(root, selector).join('\n');
   }
@@ -62,8 +67,8 @@
     if(selector==='__day')return readNodes(document,'#day-ref');
     if(selector==='__reading')return readNodes(document,'#reading-ref');
     if(selector==='__sanctuary')return readNodes(document,'#reference');
-    if(selector==='__self')return (root.innerText||root.textContent||'').split(/\n|[—–]/).map(clean);
-    return readNodes(root,'cite [data-faith-lang], cite, .ref, .sc-ref, .s-memory-ref, .promise-ref, .votd-ref, .sb-footer-ref, .ec-refs, #drp-reference, #page-memory-ref').flatMap(s=>s.split('·').map(clean));
+    if(selector==='__self')return root.dataset.scriptureReference?[root.dataset.scriptureReference]:(root.innerText||root.textContent||'').split(/\n|\s+[—–]\s+/).map(clean);
+    return readNodes(root,'cite [data-faith-lang], cite, .dv-content > span, .ref, .sc-ref, .s-memory-ref, .promise-ref, .votd-ref, .sb-footer-ref, .ec-refs, #drp-reference, #page-memory-ref').flatMap(s=>s.split('·').map(clean));
   }
   function themeFor(g){
     if(g.selector==='__sanctuary')return document.getElementById('daily-theme')?.textContent||'';
@@ -220,7 +225,7 @@
     return state&&state.rendered===current?state.original:current;
   }
   function localizeReferenceLabels() {
-    const selectors='cite, cite span, .ref, .ec-refs, .sc-ref, .sb-footer-ref, .votd-ref, .promise-ref, .s-memory-ref, .faith-reading-ref, .faith-reading-ref span, #drp-reference, #page-memory-ref, #day-ref, #reading-ref, #reference';
+    const selectors='cite, cite span, .dv-content > span, .ref, .ec-refs, .sc-ref, .sb-footer-ref, .votd-ref, .promise-ref, .s-memory-ref, .faith-reading-ref, .faith-reading-ref span, #drp-reference, #page-memory-ref, #day-ref, #reading-ref, #reference';
     document.querySelectorAll(selectors).forEach(el=>{
       if(el.childElementCount||el.closest('textarea,input,[contenteditable],.journal-verse,#journal,.journal-entry,.journal-card'))return;
       // Explicit bilingual elements already have a declared display language.
@@ -495,7 +500,7 @@
     document.querySelectorAll('.dv-tabs').forEach(tabs => {
       const root = tabs.parentElement;
       if (root && root.querySelector(':scope > .dv-content')) {
-        add(root,'.dv-content p, .dv-content blockquote, .dv-content cite');
+        add(root,tabbedVerseSelector);
       }
     });
   }
