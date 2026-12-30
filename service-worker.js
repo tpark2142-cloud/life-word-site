@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v265';
+const CACHE = 'lifemoment-static-v266';
 const PRECACHE = [
       './',
       './index.html',
@@ -88,6 +88,8 @@ const PRECACHE = [
       './assets/img/social-preview-v11.png'
     ];
 const CORE = [
+  './assets/css/topic-reading.css?v=266',
+  './assets/js/topic-reading.js?v=266',
   './assets/css/floating-language.css?v=265',
   './assets/js/floating-language.js?v=265',
   './assets/js/scripture-action.js?v=264',
@@ -124,7 +126,7 @@ self.addEventListener('activate', event => {
 
 function isFreshResource(url) {
   return url.origin === self.location.origin && (/^\/(?:en|ko)\/(?:bible-verses-|prayers?-)[^/]+\.html$/.test(url.pathname) || [
-    '/', '/index.html', '/ko/', '/ko/index.html', '/privacy.html', '/ko/privacy.html', '/assets/js/menu-analytics.js', '/assets/css/scripture-audio.css', '/assets/js/scripture-audio.js', '/assets/js/scripture-action.js', '/assets/js/lang.js', '/assets/css/floating-language.css', '/assets/js/floating-language.js',
+    '/', '/index.html', '/ko/', '/ko/index.html', '/privacy.html', '/ko/privacy.html', '/assets/js/menu-analytics.js', '/assets/css/scripture-audio.css', '/assets/js/scripture-audio.js', '/assets/js/scripture-action.js', '/assets/js/lang.js', '/assets/css/topic-reading.css', '/assets/js/topic-reading.js', '/assets/css/floating-language.css', '/assets/js/floating-language.js',
     '/missions.html', '/missions-outreach-map.html', '/paul-missionary-journeys-en.html', '/paul-missionary-journeys-ko.html', '/assets/css/missions-frame.css', '/assets/js/missions-frame.js', '/assets/js/missions-pdf-viewer.mjs', '/ai-playground.html', '/assets/css/ai-playground-v2.css', '/assets/js/ai-playground-v2.js', '/gallery-admin.html', '/assets/js/travel-admin.js',
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',
     '/assets/js/sanctuary.js', '/assets/js/sanctuary-daily.js',

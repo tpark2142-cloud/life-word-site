@@ -1,0 +1,63 @@
+/* Topics: a natural-height reading accordion. Never cap a Scripture panel. */
+#topics .topic-panel {
+  display:none;
+  height:auto;
+  max-height:none !important;
+  overflow:visible;
+  transition:none;
+}
+#topics .topic-panel.open {
+  display:block;
+  height:auto;
+  max-height:none !important;
+  overflow:visible;
+}
+#topics .topics-cols {align-items:start}
+#topics .topic-col-card {min-width:0;align-self:start}
+#topics .topic-btn {font-size:18px;min-height:48px;line-height:1.35}
+#topics .topic-btn:focus-visible,#topics .dv-tab:focus-visible {outline:3px solid #b0853f;outline-offset:-3px}
+#topics .tp-inner {min-width:0;padding:8px 16px 22px}
+#topics .tp-note {font-size:16px;line-height:1.65;color:#42554a}
+#topics .tp-inner > div:has(> .dv-tabs) {min-width:0;max-width:100%;height:auto;max-height:none;margin-bottom:16px!important}
+#topics .dv-content p,#topics .dv-content blockquote,#topics .tp-v p {
+  font-size:clamp(18px,1.45vw,21px)!important;
+  line-height:1.7!important;
+  font-style:normal!important;
+  color:#173b2e!important;
+  overflow-wrap:anywhere;
+}
+#topics .dv-content cite,#topics .tp-v cite {
+  display:block;
+  font-size:13px!important;
+  line-height:1.45;
+  letter-spacing:.035em!important;
+  color:#7b5c27!important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#topics .dv-tabs {display:flex;flex-wrap:wrap}
+#topics .dv-tabs .dv-tab {font-size:13px!important;min-height:42px;padding:8px 14px!important}
+#topics .scripture-audio {padding:10px 12px 12px;margin:0;gap:8px;min-width:0}
+#topics .scripture-audio button,#topics .scripture-audio select {min-height:44px;max-width:100%;white-space:normal}
+#topics .scripture-action {margin-bottom:4px}
+#topics .scripture-action strong {font-size:14px;line-height:1.45}
+#topics .scripture-action span {font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+html[lang="ko"] #topics .dv-content p,html[lang="ko"] #topics .dv-content blockquote,
+html[lang="ko"] #topics .tp-v p {font-family:system-ui,"Noto Sans KR","Malgun Gothic",sans-serif!important;word-break:keep-all;overflow-wrap:anywhere}
+
+/* Keep the three-category overview on wide screens; give an open category more room. */
+@media(min-width:1100px) {
+  #topics .topics-cols {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  #topics .topics-cols:has(> .topic-col-card:nth-child(1) .topic-panel.open) {grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+  #topics .topics-cols:has(> .topic-col-card:nth-child(2) .topic-panel.open) {grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+  #topics .topics-cols:has(> .topic-col-card:nth-child(3) .topic-panel.open) {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
+}
+@media(max-width:1099px) {
+  #topics .topics-cols {grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media(max-width:600px) {
+  #topics .topics-bg,#topics.topics-bg {padding-left:12px;padding-right:12px}
+  #topics .tp-inner {padding:8px 10px 16px}
+  #topics .topic-btn {padding:12px 14px}
+  #topics .scripture-audio {padding:8px 9px 10px}
+}
