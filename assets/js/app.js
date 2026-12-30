@@ -2373,7 +2373,7 @@ function updateStaticKjvCards(){
     const refEl=panel.querySelector('cite, span');
     const verseEl=panel.querySelector('p, blockquote');
     if(!refEl || !verseEl)return;
-    const refText=(refEl.textContent||'').trim();
+    const refText=(window.LifeMomentScriptureRef?.original(refEl) || refEl.textContent || '').trim();
     if(!refText || /\(ESV\)/i.test(refText))return;
     const ref=refText.replace(/\s*\(KJV\)\s*$/i,'').trim();
     if(!verseEl.dataset.kjvOriginal){
@@ -2390,7 +2390,7 @@ function updateStaticTopicEsvCards(){
     const refEl=panel.querySelector('cite, span');
     const verseEl=panel.querySelector('p, blockquote');
     if(!refEl || !verseEl)return;
-    const refText=(refEl.textContent||'').trim();
+    const refText=(window.LifeMomentScriptureRef?.original(refEl) || refEl.textContent || '').trim();
     if(!/\(ESV\)/i.test(refText)){
       return;
     }

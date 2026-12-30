@@ -97,7 +97,7 @@
   }
 
   // Spoken Korean references use Hangul numerals, not punctuation or Arabic digits.
-  // Keep the visible reference, underlying verse, favorite key and English audio unchanged.
+  // Preserve the underlying verse, favorite key and English audio.
   const koreanBookNames = {
   Genesis: '창세기',
   Exodus: '출애굽기',
@@ -175,6 +175,8 @@
   for (const [name,ko] of Object.entries({'Song of Songs':'아가','아가서':'아가','예레미야 애가':'예레미야애가','요한 계시록':'요한계시록'})) {
     spokenAliases.set(name.toLowerCase(),ko);
   }
+  // English abbreviations used by emotion and search cards (Phil, Ps, Jn, etc.).
+  for (const [name,ko] of Object.entries({"Gen":"창세기","Ge":"창세기","Exod":"출애굽기","Ex":"출애굽기","Lev":"레위기","Le":"레위기","Num":"민수기","Nu":"민수기","Deut":"신명기","Dt":"신명기","Josh":"여호수아","Jos":"여호수아","Judg":"사사기","Jdg":"사사기","Ru":"룻기","1 Sam":"사무엘상","1 Sa":"사무엘상","2 Sam":"사무엘하","2 Sa":"사무엘하","1 Kgs":"열왕기상","1 Ki":"열왕기상","2 Kgs":"열왕기하","2 Ki":"열왕기하","1 Chr":"역대상","1 Ch":"역대상","2 Chr":"역대하","2 Ch":"역대하","Ezr":"에스라","Neh":"느헤미야","Ne":"느헤미야","Est":"에스더","Jb":"욥기","Psalms":"시편","Ps":"시편","Psa":"시편","Prov":"잠언","Pr":"잠언","Eccl":"전도서","Ecc":"전도서","Song of Songs":"아가","Song":"아가","Sos":"아가","Isa":"이사야","Is":"이사야","Jer":"예레미야","Je":"예레미야","Lam":"예레미야애가","Ezek":"에스겔","Eze":"에스겔","Dan":"다니엘","Da":"다니엘","Hos":"호세아","Joe":"요엘","Am":"아모스","Obad":"오바댜","Ob":"오바댜","Jon":"요나","Mic":"미가","Nah":"나훔","Hab":"하박국","Zeph":"스바냐","Hag":"학개","Zech":"스가랴","Mal":"말라기","Matt":"마태복음","Mt":"마태복음","Mk":"마가복음","Mrk":"마가복음","Lk":"누가복음","Luk":"누가복음","Jn":"요한복음","Jhn":"요한복음","Ac":"사도행전","Rom":"로마서","Ro":"로마서","1 Cor":"고린도전서","1 Co":"고린도전서","2 Cor":"고린도후서","2 Co":"고린도후서","Gal":"갈라디아서","Eph":"에베소서","Phil":"빌립보서","Php":"빌립보서","Col":"골로새서","1 Thess":"데살로니가전서","1 Th":"데살로니가전서","2 Thess":"데살로니가후서","2 Th":"데살로니가후서","1 Tim":"디모데전서","1 Ti":"디모데전서","2 Tim":"디모데후서","2 Ti":"디모데후서","Tit":"디도서","Phlm":"빌레몬서","Phm":"빌레몬서","Heb":"히브리서","Jas":"야고보서","Jm":"야고보서","1 Pet":"베드로전서","1 Pe":"베드로전서","2 Pet":"베드로후서","2 Pe":"베드로후서","1 Jn":"요한일서","1 Jhn":"요한일서","2 Jn":"요한이서","2 Jhn":"요한이서","3 Jn":"요한삼서","3 Jhn":"요한삼서","Jud":"유다서","Rev":"요한계시록","Re":"요한계시록"})) spokenAliases.set(name.toLowerCase(),ko);
   const bookPattern = [...spokenAliases.keys()].sort((a,b)=>b.length-a.length)
     .map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')).join('|');
   const prefix = '(^|[^A-Za-z0-9가-힣])';
@@ -203,6 +205,38 @@
     const cross=endCh&&Number(endCh)!==Number(ch);
     return head+'부터 '+(cross?sinoNumber(endCh)+' '+unit(book)+' ':'')+sinoNumber(last)+' 절까지';
   }
+
+  // Only update dedicated Scripture reference labels, not body text or personal journals.
+  // Keep the initial label so switching back to English restores the original wording.
+  const displayedRefs=new WeakMap();
+  function displayKoreanRef(value) {
+    return value.replace(fullRef,(match,before,name,ch,first,endCh,last)=>{
+      const koName=bookKo(name);
+      return before+koName+' '+ch+':'+first+(last?'-'+(endCh?endCh+':':'')+last:'');
+    }).replace(chapterRef,(match,before,name,ch,last)=>before+bookKo(name)+' '+ch+'장'+(last?'–'+last+'장':''));
+  }
+  function originalReference(el) {
+    const current=el?.textContent||'',state=el&&displayedRefs.get(el);
+    return state&&state.rendered===current?state.original:current;
+  }
+  function localizeReferenceLabels() {
+    const selectors='cite, cite span, .ref, .ec-refs, .sc-ref, .sb-footer-ref, .votd-ref, .promise-ref, .s-memory-ref, .faith-reading-ref, .faith-reading-ref span, #drp-reference, #page-memory-ref, #day-ref, #reading-ref, #reference';
+    document.querySelectorAll(selectors).forEach(el=>{
+      if(el.childElementCount||el.closest('textarea,input,[contenteditable],.journal-verse,#journal,.journal-entry,.journal-card'))return;
+      // Explicit bilingual elements already have a declared display language.
+      const declared=el.closest('[data-faith-lang]')?.getAttribute('data-faith-lang');
+      if(declared&&declared!==language())return;
+      const original=originalReference(el), next=language()==='ko'?displayKoreanRef(original):original;
+      if(next!==el.textContent){
+        displayedRefs.set(el,{original,rendered:next});
+        el.textContent=next;
+      }
+    });
+  }
+  // Existing app.js uses canonical English labels to look up Korean Bible text.
+  // Expose the untouched source label for these lookups, not the translated label.
+  window.LifeMomentScriptureRef={original:originalReference};
+
   function koreanSpeechText(text) {
     return text.split('\n').map(line=>{
       const bare=line.match(bareRef);
@@ -338,6 +372,7 @@
   let lastLanguage = language();
   function scan() {
     pending=false;
+    localizeReferenceLabels();
     const lang=language();
     if (active && (lang!==lastLanguage || !visible(active.group.root))) stop();
     for (const [root,g] of groups) {
