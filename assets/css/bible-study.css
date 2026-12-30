@@ -1,0 +1,46 @@
+/* Phase 1 tools respect existing dark green, gold and cream palette. */
+.phase1-sidebar-tools{margin:4px 0 8px;min-width:0}
+.phase1-nav-link{display:block;padding:9px 12px;color:inherit;text-decoration:none;font:inherit;line-height:1.4;border-left:2px solid transparent;overflow-wrap:anywhere}
+.sidebar .phase1-nav-link{color:#e9dfca;font-size:14px}
+.site-sidebar .phase1-nav-link{color:#f4e8d4;font-size:14px}
+.phase1-nav-link:hover,.phase1-nav-link:focus-visible{border-color:#bc9253;background:rgba(160,189,168,.12)}
+.phase1-size{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 10px}
+.phase1-size span{font-size:12px;line-height:1.5;flex-basis:100%;color:inherit}
+.phase1-size button,.phase1-favorite-row button{font:inherit;font-size:13px;min-height:34px;border:1px solid #bc9253;border-radius:5px;color:inherit;background:transparent;cursor:pointer;padding:4px 8px}
+.phase1-size button[aria-pressed=true]{background:#247568;color:#fff;border-color:#247568}
+.phase1-hero-link{margin:12px 0 0;text-align:center;font-size:15px}
+.phase1-hero-link a{color:#f4d889;text-decoration:underline;text-underline-offset:3px}
+.scripture-audio .phase1-save[aria-pressed=true]{background:#d7e9df;color:#153b32;border-color:#247568}
+.phase1-save[hidden]{display:none!important}
+html[data-reading-size=large] :is(.dv-content p,.dv-content blockquote,.modal-v>p,.res-verse>p,.faith-reading-verse p,.votd-q,.promise-q,.sc-verse,.s-memory-verse,.senior-verse-box>p,.psalm23-box>p,.card.verse blockquote,#drp-verse,#drp-note,#day-verse,#day-note,#page-memory-verse,#reading-body,#verse,#reflection-note,.scripture-action span){font-size:24px!important;line-height:1.75!important;overflow-wrap:anywhere}
+html[data-reading-size=extra] :is(.dv-content p,.dv-content blockquote,.modal-v>p,.res-verse>p,.faith-reading-verse p,.votd-q,.promise-q,.sc-verse,.s-memory-verse,.senior-verse-box>p,.psalm23-box>p,.card.verse blockquote,#drp-verse,#drp-note,#day-verse,#day-note,#page-memory-verse,#reading-body,#verse,#reflection-note,.scripture-action span){font-size:29px!important;line-height:1.75!important;overflow-wrap:anywhere}
+.phase1-study .card{scroll-margin-top:24px}
+.phase1-study .site-sidebar{overflow-y:auto}
+.phase1-study .hero{padding-right:clamp(24px,5vw,40px)}
+.phase1-study .phase1-jump,.phase1-study .phase1-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+.phase1-study .phase1-jump a{color:var(--gold-dark);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.phase1-study .phase1-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #8a6837;padding:9px 14px;border-radius:6px;font:inherit;font-size:15px;line-height:1.4;min-height:44px;text-decoration:none;color:#203327;background:#fffdf9;cursor:pointer;text-align:center}
+.phase1-study .phase1-button.primary,.phase1-study .phase1-button[aria-pressed=true]{background:#247568;color:#fff;border-color:#247568}
+.phase1-study .phase1-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.phase1-study input,.phase1-study select{width:auto;min-width:0;max-width:100%;font:inherit;color:#203327;background:#fff;border:1px solid #bba786;border-radius:6px;padding:9px;min-height:44px}
+.phase1-study #reference-input{flex:1;min-width:180px}
+.phase1-study .phase1-picker{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:10px}
+.phase1-study .phase1-picker label{display:grid;gap:4px;flex:1;min-width:100px;font-size:14px}
+.phase1-study .phase1-picker label:first-child{flex:2}
+.phase1-study .phase1-picker label input,.phase1-study .phase1-picker label select{width:100%}
+.phase1-study .phase1-message{color:#5d6058;font-size:15px}
+.phase1-study .phase1-favorite-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #e2cfaa;padding:12px 0}
+.phase1-study .phase1-favorite-row a{font-weight:bold;color:#24665b}
+.phase1-study .phase1-resource{border-top:1px solid #e2cfaa;padding:15px 0}
+.phase1-study .phase1-resource h3{margin:0 0 4px;font-size:19px}
+.phase1-study .phase1-resource p{margin:0 0 8px}
+.phase1-study .phase1-size{margin:8px 0;color:#203327}
+.phase1-study .site-sidebar .phase1-size{color:#f4e8d4}
+.phase1-study .site-nav .phase1-sidebar-tools a{padding:8px 10px}
+.phase1-study .phase1-size button{min-width:42px;min-height:40px}
+.phase1-study :focus-visible,.phase1-sidebar-tools :focus-visible{outline:2px solid #bc9253;outline-offset:3px}
+@media(max-width:600px){.phase1-study .card{padding:16px}.phase1-study .phase1-form .phase1-button{flex:1}.phase1-study .phase1-actions .phase1-button{width:100%}}
+
+/* Override the earlier Topic-specific reading rules only when visitors choose larger text. */
+html[lang][data-reading-size=large] #topics :is(.dv-content p,.dv-content blockquote,.tp-v p,.scripture-action span){font-size:24px!important;line-height:1.75!important}
+html[lang][data-reading-size=extra] #topics :is(.dv-content p,.dv-content blockquote,.tp-v p,.scripture-action span){font-size:29px!important;line-height:1.75!important}

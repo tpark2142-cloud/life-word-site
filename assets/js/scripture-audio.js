@@ -78,6 +78,9 @@
 
     return '';
   }
+  function updateFavorite(g){
+    if(g.favorite && window.LifeMomentStudy) window.LifeMomentStudy.favorite(g.favorite,references(g));
+  }
   function updateAction(g){
     const verse=verseText(g);
     if(!verse || !window.LifeMomentScriptureAction){g.action.hidden=true;return;}
@@ -183,11 +186,12 @@
     const action=document.createElement('div');action.className='scripture-action';action.hidden=true;
     const actionTitle=document.createElement('strong'),actionText=document.createElement('span');
     action.append(actionTitle,actionText);
-    bar.append(action,listenButton,pauseButton,stopButton,speed,status);
+    const favorite=button();favorite.className="phase1-save";favorite.hidden=true;
+    bar.append(action,listenButton,pauseButton,stopButton,speed,favorite,status);
     if(root.matches('.ec,.sb-footer,.sidebar-verse'))bar.classList.add('scripture-audio-compact');
     // Cards open a modal when clicked; audio controls should not trigger that handler.
     bar.addEventListener('click',event=>event.stopPropagation());
-    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText};
+    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText,favorite};
     groups.set(root,g);
     listenButton.addEventListener('click',()=>listen(g));pauseButton.addEventListener('click',()=>pause(g));stopButton.addEventListener('click',()=>stop());
     // Place the controls below verses, not inside a quote or a search form.
@@ -196,7 +200,7 @@
     else if (selector==='__sanctuary') (document.querySelector('#daily-prayer') || root).after(bar);
     else if (root.matches('.drp-body')) { const actions=root.querySelector('.drp-actions'); if(actions) actions.before(bar); else root.append(bar); }
     else root.append(bar);
-    updateAction(g);paint(g);
+    updateAction(g);updateFavorite(g);paint(g);
   }
   let lastLanguage = language();
   function scan() {
@@ -205,7 +209,7 @@
     if (active && (lang!==lastLanguage || !visible(active.group.root))) stop();
     for (const [root,g] of groups) {
       if (!root.isConnected || !g.bar.isConnected) { if(active && active.group===g) stop(); groups.delete(root); }
-      else {updateAction(g);if(lang!==lastLanguage)paint(g);}
+      else {updateAction(g);updateFavorite(g);if(lang!==lastLanguage)paint(g);}
     }
     if(active && active.text!==textFor(active.group))stop();
     lastLanguage=lang;
@@ -231,6 +235,8 @@
     });
     observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang','class','style','hidden','open','aria-hidden']});
     window.addEventListener('lifeword:languagechange',()=>{ stop(); schedule(); });
+    window.addEventListener('lifemoment:favoriteschange',schedule);
+    window.addEventListener('storage',schedule);
     document.addEventListener('close',schedule,true);
     document.addEventListener('click',schedule,true);
     window.addEventListener('pagehide',()=>stop());
