@@ -15,3 +15,16 @@
 .scripture-audio-status { flex-basis:100%; font-size:12px; color:inherit; }
 .scripture-audio-status:empty { display:none; }
 @media(max-width:600px) { .scripture-audio button,.scripture-audio select { min-height:44px; padding:8px 9px; } }
+/* Practical application is part of the reading, rather than a separate paid audio service. */
+.scripture-action { flex-basis:100%; margin:0 0 3px; padding:9px 12px; border:1px solid #b7cfc0; border-left:3px solid #28776a; background:#f2f8f3; border-radius:6px; color:#1e453b; line-height:1.5; text-align:left; }
+.scripture-action[hidden]{display:none!important}
+.scripture-action strong { display:block; font-size:12px; font-weight:700; color:#205b50; margin-bottom:3px; }
+.scripture-action span { display:block; font-size:14px; }
+.scripture-audio-compact .scripture-action { padding:6px 8px; }
+.scripture-audio-compact .scripture-action span { font-size:12px; }
+.scripture-audio-compact button,.scripture-audio-compact select { min-height:34px; padding:5px 6px; font-size:11px; }
+#daily-reflection-popup .scripture-action { background:#eaf4ed; color:#1e453b; }
+.lang-switcher { touch-action:none; }
+.lang-switcher button,.lang-switcher a { touch-action:none; }
+@media (max-width:600px){.scripture-audio-compact button,.scripture-audio-compact select {min-height:44px}}
+.votd-band .scripture-audio-status,.promise-band .scripture-audio-status,.sb-footer .scripture-audio-status,#daily-reflection-popup .scripture-audio-status {color:#e5f0e9}

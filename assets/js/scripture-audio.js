@@ -10,10 +10,18 @@
     en: {listen:'Listen', pause:'Pause', resume:'Resume', stop:'Stop', speed:'Speed', playing:'Reading…', paused:'Paused', ready:'Starting…', ended:'Finished', error:'Audio unavailable. Check your device’s text-to-speech voices and try again.', unsupported:'Audio reading is not supported by this browser.', empty:'No visible Scripture to read.', group:'Scripture audio'},
     ko: {listen:'말씀 듣기', pause:'일시 정지', resume:'계속 듣기', stop:'정지', speed:'읽기 속도', playing:'낭독 중…', paused:'일시 정지됨', ready:'음성 준비 중…', ended:'낭독 완료', error:'음성을 재생할 수 없습니다. 기기의 텍스트 음성 변환 설정을 확인해 주세요.', unsupported:'이 브라우저는 음성 읽기를 지원하지 않습니다.', empty:'읽을 수 있는 말씀이 없습니다.', group:'말씀 오디오'}
   };
-  const visible = el => !!(el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden], [aria-hidden="true"]'));
+  const visible = el => !!(el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden], [aria-hidden="true"]') && !el.closest('details:not([open])'));
+  function isCurrent(el){
+    const localized=el.closest('[data-faith-lang]');
+    if(el.matches('cite') && el.querySelector('[data-faith-lang]'))return false;
+    if(localized && localized.getAttribute('data-faith-lang')!==language())return false;
+    const pane=el.closest('.dv-content');
+    if(pane && pane.parentElement.querySelector(':scope > .dv-content.active, :scope > .dv-content.on') && !pane.matches('.active,.on'))return false;
+    return true;
+  }
   const clean = text => text.replace(/\s+/g,' ').trim();
   function readNodes(root, selector) {
-    return Array.from(root.querySelectorAll(selector)).filter(visible).map(el => {
+    return Array.from(root.querySelectorAll(selector)).filter(el => visible(el)&&isCurrent(el)).map(el => {
       // Never read input values, editable text, or the other language's hidden content.
       if (el.closest('textarea,input,[contenteditable="true"]')) return '';
       return clean(el.innerText || el.textContent || '');
@@ -22,19 +30,67 @@
   const definitions = [
     ['#daily-reflection-popup .drp-body', '#drp-verse, #drp-reference, #drp-note, #drp-prayer'],
     ['.votd-inner', '.votd-q, .votd-ref, .votd-note'],
+    ['.promise-inner','.promise-q,.promise-ref'],
     ['#m-verses .dual-verse, #m-verses .modal-v, #results-section .dual-verse, #results-section .res-verse', '.dv-content p, .dv-content blockquote, .dv-content cite, :scope > p, :scope > blockquote, :scope > cite'],
     ['.faith-reading-body', '.faith-reading-verse p, .faith-reading-verse cite span'],
     ['.page-memory-verse', '#page-memory-verse, #page-memory-ref'],
-    ['.senior-verse-box', '.s-memory-verse, .s-memory-ref'],
+    ['.senior-verse-box', ':scope > p, :scope > cite'],
+    ['.senior-memory-box', '.s-memory-verse, .s-memory-ref'],
     ['.sc', '.sc-verse, .sc-ref'],
+    ['.ec', '.ec-hint, .ec-refs'],
+    ['.psalm23-box', ':scope > p, :scope > cite'],
+    ['.card.verse', 'blockquote, .ref'],
+    ['.sb-footer', '.sb-footer-verse,.sb-footer-ref'],
+    ['.sidebar-verse', '__self'],
+    ['.sanc-scripture-note', '__self'],
+    ['.prayer-banner > p:not([class]), .lords-prayer > p:not([class])','__self'],
     ['#day-verse', '__day'],
+    ['#reading-body', '__reading'],
     ['#verse', '__sanctuary']
   ];
-  function textFor(group) {
+  function verseText(group) {
     const {root, selector} = group;
+    if (!visible(root)) return '';
+    if (selector === '__self') return clean(root.innerText || root.textContent || '');
     if (selector === '__day') return readNodes(document, '#day-verse, #day-ref, #day-note').join('\n');
+    if (selector === '__reading') return readNodes(document, '#reading-ref, #reading-body').join('\n');
     if (selector === '__sanctuary') return readNodes(document, '#verse, #reference, #reflection-note, #reflection, #daily-prayer').join('\n');
     return readNodes(root, selector).join('\n');
+  }
+  function references(group){
+    const {root,selector}=group;
+    if(selector==='__day')return readNodes(document,'#day-ref');
+    if(selector==='__reading')return readNodes(document,'#reading-ref');
+    if(selector==='__sanctuary')return readNodes(document,'#reference');
+    if(selector==='__self')return (root.innerText||root.textContent||'').split(/\n|[—–]/).map(clean);
+    return readNodes(root,'cite [data-faith-lang], cite, .ref, .sc-ref, .s-memory-ref, .promise-ref, .votd-ref, .sb-footer-ref, .ec-refs, #drp-reference, #page-memory-ref').flatMap(s=>s.split('·').map(clean));
+  }
+  function themeFor(g){
+    if(g.selector==='__sanctuary')return document.getElementById('daily-theme')?.textContent||'';
+    if(g.root.matches('.drp-body,.votd-inner'))return document.getElementById('drp-theme')?.textContent||'';
+    if(g.root.matches('.ec'))return g.root.querySelector('h3')?.textContent||'';
+    const topic=g.root.closest('.topic-item')?.querySelector('.topic-btn');
+    if(topic?.dataset.scriptureTheme)return topic.dataset.scriptureTheme;
+    if(g.root.closest('.prayer-banner,.lords-prayer'))return 'Prayer';
+    if(g.root.matches('.sb-footer,.sidebar-verse'))return 'Obedience & Surrender';
+    if(g.root.matches('.promise-inner'))return 'Faith & Trust';
+    if(g.root.matches('.sanc-scripture-note'))return "God's Presence";
+
+    return '';
+  }
+  function updateAction(g){
+    const verse=verseText(g);
+    if(!verse || !window.LifeMomentScriptureAction){g.action.hidden=true;return;}
+    const ko=language()==='ko';
+    const message=window.LifeMomentScriptureAction.action(references(g),themeFor(g),ko);
+    const title=ko?'오늘의 한 가지 실천':'One Action to Take Today';
+    if(g.actionTitle.textContent!==title)g.actionTitle.textContent=title;
+    if(g.actionText.textContent!==message)g.actionText.textContent=message;
+    g.action.hidden=false;
+  }
+  function textFor(g){
+    const verse=verseText(g);
+    return verse && g.action && !g.action.hidden ? verse+'\n'+g.actionTitle.textContent+'. '+g.actionText.textContent : verse;
   }
   function pieces(text) {
     // Short utterances avoid the common browser cutoff on long text.
@@ -99,6 +155,7 @@
       active.paused = false; paint(g,'ready'); speak(); return;
     }
     stop();
+    updateAction(g);
     const text = textFor(g);
     const chunks = pieces(text);
     if (!chunks.length) { paint(g,'empty'); return; }
@@ -113,7 +170,8 @@
   }
   function add(root, selector) {
     if (groups.has(root)) return;
-    if (selector !== '__day' && selector !== '__sanctuary' && !root.querySelector(selector)) return;
+    if (!selector.startsWith('__') && !root.querySelector(selector)) return;
+    if (root.closest('button,a,input,textarea,[contenteditable=true]')) return;
     const bar = document.createElement('div'); bar.className = 'scripture-audio'; bar.setAttribute('role','group');
     const button = () => { const b=document.createElement('button');b.type='button';return b; };
     const listenButton=button(), pauseButton=button(), stopButton=button();
@@ -122,26 +180,34 @@
     for (const rate of [0.8,1,1.2]) { const option=document.createElement('option');option.value=rate;option.textContent=rate+'×';speed.append(option); }
     speed.value='1';
     const status=document.createElement('span');status.className='scripture-audio-status';status.setAttribute('role','status');
-    bar.append(listenButton,pauseButton,stopButton,speed,status);
-    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status};
+    const action=document.createElement('div');action.className='scripture-action';action.hidden=true;
+    const actionTitle=document.createElement('strong'),actionText=document.createElement('span');
+    action.append(actionTitle,actionText);
+    bar.append(action,listenButton,pauseButton,stopButton,speed,status);
+    if(root.matches('.ec,.sb-footer,.sidebar-verse'))bar.classList.add('scripture-audio-compact');
+    // Cards open a modal when clicked; audio controls should not trigger that handler.
+    bar.addEventListener('click',event=>event.stopPropagation());
+    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText};
     groups.set(root,g);
     listenButton.addEventListener('click',()=>listen(g));pauseButton.addEventListener('click',()=>pause(g));stopButton.addEventListener('click',()=>stop());
     // Place the controls below verses, not inside a quote or a search form.
     if (selector==='__day') (document.querySelector('#day-note') || root).after(bar);
+    else if (selector==='__reading' || selector==='__self') root.after(bar);
     else if (selector==='__sanctuary') (document.querySelector('#daily-prayer') || root).after(bar);
     else if (root.matches('.drp-body')) { const actions=root.querySelector('.drp-actions'); if(actions) actions.before(bar); else root.append(bar); }
     else root.append(bar);
-    paint(g);
+    updateAction(g);paint(g);
   }
   let lastLanguage = language();
   function scan() {
     pending=false;
     const lang=language();
-    if (active && (lang!==lastLanguage || !visible(active.group.root) || active.text!==textFor(active.group))) stop();
+    if (active && (lang!==lastLanguage || !visible(active.group.root))) stop();
     for (const [root,g] of groups) {
       if (!root.isConnected || !g.bar.isConnected) { if(active && active.group===g) stop(); groups.delete(root); }
-      else if(lang!==lastLanguage) paint(g);
+      else {updateAction(g);if(lang!==lastLanguage)paint(g);}
     }
+    if(active && active.text!==textFor(active.group))stop();
     lastLanguage=lang;
     for (const [selector,content] of definitions) {
       document.querySelectorAll(selector).forEach(root => {
@@ -161,7 +227,7 @@
     scan();
     const observer = new MutationObserver(records => {
       // Our own status/button changes must not start another scan.
-      if(records.some(r => !(r.target.nodeType===1 ? r.target : r.target.parentElement)?.closest('.scripture-audio'))) schedule();
+      if(records.some(r => !(r.target.nodeType===1 ? r.target : r.target.parentElement)?.closest('.scripture-audio,.lang-switcher'))) schedule();
     });
     observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang','class','style','hidden','open','aria-hidden']});
     window.addEventListener('lifeword:languagechange',()=>{ stop(); schedule(); });

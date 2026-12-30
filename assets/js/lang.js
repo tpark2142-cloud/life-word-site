@@ -1,6 +1,6 @@
 (function(){
   const STORAGE_KEY='lifeword.siteLang';
-  const POSITION_KEY='lifeword.langSwitcherPosition.v1';
+  const POSITION_KEY='lifeword.langSwitcherPosition.v2';
   const DRAG_THRESHOLD=6;
   let suppressClicksUntil=0;
 
@@ -68,12 +68,16 @@
   }
 
   function clampPosition(left, top, width, height){
-    const maxLeft=Math.max(0, window.innerWidth - width);
-    const maxTop=Math.max(0, window.innerHeight - height);
-    return {
-      left: Math.min(Math.max(0, left), maxLeft),
-      top: Math.min(Math.max(0, top), maxTop)
-    };
+    const vv=window.visualViewport;
+    const w=Math.min(window.innerWidth,vv ? vv.width : window.innerWidth);
+    const h=Math.min(window.innerHeight,vv ? vv.height : window.innerHeight);
+    const maxLeft=Math.max(0,w-width-6), maxTop=Math.max(0,h-height-6);
+    // The desktop left navigation is a reserved area, not a floating-button dock.
+    const sidebar=document.querySelector('.sidebar');
+    const rect=sidebar?.getBoundingClientRect();
+    const minLeft=rect && rect.right>0 && rect.width>0 && window.innerWidth>760
+      ? Math.min(maxLeft,rect.right+8) : Math.min(6,maxLeft);
+    return {left:Math.min(Math.max(minLeft,left),maxLeft),top:Math.min(Math.max(6,top),maxTop)};
   }
 
   function readSavedPosition(){
@@ -110,87 +114,55 @@
 
   function initializeFloatingSwitcher(){
     const switcher=document.querySelector('.lang-switcher');
-    if(!switcher){
-      return;
-    }
-
-    switcher.style.position='fixed';
-    switcher.style.cursor='grab';
-    switcher.style.touchAction='none';
-    switcher.style.userSelect='none';
-
-    const saved=readSavedPosition();
-    if(saved){
-      applyFloatingPosition(switcher, saved.left, saved.top);
-    }else{
-      const rect=switcher.getBoundingClientRect();
-      applyFloatingPosition(switcher, rect.left, rect.top);
-    }
-
-    let pointerId=null;
-    let startX=0;
-    let startY=0;
-    let originLeft=0;
-    let originTop=0;
-    let dragged=false; let downButton = null;
-
-    switcher.addEventListener('pointerdown', (event) => {
-      if(event.button !== 0){
-        return;
-      }
-      downButton = (event.target && event.target.closest) ? event.target.closest('[data-lang-btn]') : null; pointerId=event.pointerId;
-      startX=event.clientX;
-      startY=event.clientY;
-      const rect=switcher.getBoundingClientRect();
-      originLeft=rect.left;
-      originTop=rect.top;
-      dragged=false;
+    if(!switcher)return;
+    // Keep above navigation/search results, independent of their stacking contexts.
+    if(switcher.parentElement!==document.body)document.body.appendChild(switcher);
+    Object.assign(switcher.style,{position:'fixed',zIndex:'12000',cursor:'grab',touchAction:'none',userSelect:'none'});
+    switcher.querySelectorAll('button,a').forEach(el=>el.style.touchAction='none');
+    switcher.title='Drag to move · 끌어서 이동';
+    const saved=readSavedPosition(),rect=switcher.getBoundingClientRect();
+    applyFloatingPosition(switcher,saved?saved.left:window.innerWidth-rect.width-12,saved?saved.top:8);
+    let drag=null;
+    // Capture only after movement, allowing normal tap and keyboard activation.
+    switcher.addEventListener('pointerdown',event=>{
+      if(event.button!==0 || drag!==null)return;
+      const r=switcher.getBoundingClientRect();
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:r.left,top:r.top,moved:false};
+    });
+    window.addEventListener('pointermove',event=>{
+      if(!drag || event.pointerId!==drag.id)return;
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      if(!drag.moved && Math.hypot(dx,dy)<DRAG_THRESHOLD)return;
+      if(!drag.moved){drag.moved=true;try{switcher.setPointerCapture(drag.id)}catch(_){}}
+      if(event.cancelable)event.preventDefault();
       switcher.style.cursor='grabbing';
-      if(typeof switcher.setPointerCapture === 'function'){
-        switcher.setPointerCapture(pointerId);
+      const next=applyFloatingPosition(switcher,drag.left+dx,drag.top+dy);
+      savePosition(next.left,next.top);
+    },{capture:true,passive:false});
+    function end(event){
+      if(!drag || event.pointerId!==drag.id)return;
+      if(drag.moved){
+        suppressClicksUntil=Date.now()+400;
+        if(event.cancelable)event.preventDefault();
+        try{switcher.releasePointerCapture(drag.id)}catch(_){}
       }
-    });
-
-    switcher.addEventListener('pointermove', (event) => {
-      if(pointerId !== event.pointerId){
-        return;
-      }
-      const deltaX=event.clientX - startX;
-      const deltaY=event.clientY - startY;
-      if(!dragged && Math.hypot(deltaX, deltaY) < DRAG_THRESHOLD){
-        return;
-      }
-      dragged=true;
-      const next=applyFloatingPosition(switcher, originLeft + deltaX, originTop + deltaY);
-      savePosition(next.left, next.top);
-    });
-
-    function endDrag(event){
-
-
-      if(pointerId !== event.pointerId){ downButton = null;
-        return;
-      }
-      const wasDragged = dragged; if(typeof switcher.releasePointerCapture === 'function'){
-        try{
-          switcher.releasePointerCapture(pointerId);
-        }catch(_error){}
-      }
-      pointerId=null;
-      switcher.style.cursor='grab'; if(!wasDragged && downButton){ setSiteLanguage(downButton.getAttribute('data-lang-btn')); } downButton = null;
-      if(wasDragged){
-        suppressClicksUntil=Date.now() + 250;
-      }
+      drag=null;switcher.style.cursor='grab';
     }
-
-    switcher.addEventListener('pointerup', endDrag);
-    switcher.addEventListener('pointercancel', endDrag);
-
-    window.addEventListener('resize', () => {
-      const rect=switcher.getBoundingClientRect();
-      const next=applyFloatingPosition(switcher, rect.left, rect.top);
-      savePosition(next.left, next.top);
-    });
+    window.addEventListener('pointerup',end,true);
+    window.addEventListener('pointercancel',end,true);
+    // Window capture runs before home-page language-navigation capture handlers.
+    window.addEventListener('click',event=>{
+      if(Date.now()<suppressClicksUntil && switcher.contains(event.target)){
+        event.preventDefault();event.stopImmediatePropagation();
+      }
+    },true);
+    function constrain(){
+      const r=switcher.getBoundingClientRect();
+      const next=applyFloatingPosition(switcher,r.left,r.top);
+      savePosition(next.left,next.top);
+    }
+    window.addEventListener('resize',constrain);
+    window.visualViewport?.addEventListener('resize',constrain);
   }
 
   window.getSiteLanguage = getSiteLanguage;
