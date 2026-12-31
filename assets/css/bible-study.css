@@ -45,21 +45,26 @@ html[data-reading-size=extra] :is(.dv-content p,.dv-content blockquote,.modal-v>
 html[lang][data-reading-size=large] #topics :is(.dv-content p,.dv-content blockquote,.tp-v p,.scripture-action span){font-size:24px!important;line-height:1.75!important}
 html[lang][data-reading-size=extra] #topics :is(.dv-content p,.dv-content blockquote,.tp-v p,.scripture-action span){font-size:29px!important;line-height:1.75!important}
 
-/* Match the teal highlighted navigation entries without altering reading controls. */
+/* Match the existing Bible Search category label; keep the size buttons unchanged. */
 :is(.sidebar,.site-sidebar) .phase1-sidebar-tools .phase1-size{
   min-width:0;
 }
 :is(.sidebar,.site-sidebar) .phase1-sidebar-tools .phase1-size > span{
-  display:flex;
-  align-items:center;
+  display:block;
   flex-basis:100%;
-  min-height:42px;
   width:100%;
   box-sizing:border-box;
-  padding:8px 13px;
-  border-radius:6px;
-  background:#246c61;
-  color:#fff;
-  font:600 14px/1.45 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;
+  margin:0 0 2px;
+  padding:7px 12px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#69D7C5;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.45;
+  text-transform:uppercase;
   overflow-wrap:anywhere;
 }
