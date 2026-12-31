@@ -15,3 +15,17 @@ html[lang^="ko"] #topics .lm-topic-hymn [data-hymn-lang="en"],html:not([lang^="k
 
 #topics .lm-topic-hymn .lmh-score{display:inline-block;margin-top:7px;min-height:36px;padding:8px 0;color:#245b4e;text-decoration:underline;font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 #topics .lm-topic-hymn .lmh-score:focus-visible{outline:3px solid #aa8847;outline-offset:2px}
+/* v280: embedded audio controls, scoped to hymn cards. */
+#topics .lmh-inline-player{margin:9px 0 7px;min-width:0}
+#topics .lmh-play{cursor:pointer;max-width:100%;box-sizing:border-box}
+#topics .lmh-audio-note{font:400 12px/1.5 system-ui,sans-serif;color:#456256;margin:7px 0 0}
+#topics .lmh-credit,#topics .lmh-video-link{color:#245b4e;text-decoration:underline;overflow-wrap:anywhere}
+#topics .lmh-video-link{display:block;font:500 13px/1.5 system-ui,sans-serif;min-height:36px;padding:8px 0}
+#topics .lmh-controls{margin:9px 0;padding:9px;background:#fff;border:1px solid #cedbd1;border-radius:8px}
+#topics .lmh-controls[hidden]{display:none!important}
+#topics .lmh-audio{display:block;width:100%;min-width:0;max-width:100%;height:48px}
+#topics .lmh-audio-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+#topics .lmh-stop{min-height:40px;padding:6px 12px;background:white;color:#245b4e;border:1px solid #2a7566;border-radius:6px;font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}
+#topics .lmh-volume-label{font:500 12px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
+#topics .lmh-volume{width:100px;max-width:100%;accent-color:#2a7566}
+#topics .lmh-status{font:400 12px/1.5 system-ui,sans-serif;color:#395b50;margin:7px 0 0}

@@ -17,7 +17,7 @@
     'search.brave.com','clova.ai','suno.com','www.canva.com','canva.com','elevenlabs.io','runwayml.com',
     'www.deepl.com','translate.google.com','wrtn.ai','manus.im','www.udio.com','www.mureka.ai','soundraw.io',
     'www.capcut.com','gamma.app','music.youtube.com','open.spotify.com','music.apple.com','www.google.com','maps.google.com',
-    '1drv.ms','onedrive.live.com','hymnary.org','www.hymnary.org'
+    '1drv.ms','onedrive.live.com','hymnary.org','www.hymnary.org','goodtvbible.goodtv.co.kr','bibleapple.goodtv.co.kr','www.hymnsite.com','hymnsite.com','sarah-bereza.com','www.sarah-bereza.com','www.cts.tv','cts.tv','www.publicdomainaudiobibles.com','www.capitolhillbaptist.org','kcm.kr','www.kcm.kr','musescore.com','www.musescore.com','www.hymntime.com','hymntime.com'
   ]);
   const labels = {
     en:{recording:'Listen to the hymn on its original video page.',listenOriginal:'Open original hymn video',title:'External resource',inside:'Viewing inside LifeMoment',blocked:'This website does not reliably allow an embedded window.',unknown:'This website’s embedded access has not been confirmed.',privacy:'For account sign-in, use the official website directly.',external:'Open official website in a new tab',return:'Back to this page',home:'LifeMoment home',copy:'Copy address',copied:'Address copied.',copyFail:'Select and copy the address.',try:'Try inside LifeMoment',loading:'If the page is blank, refuses to connect, or requires sign-in, use the official website button. This page stays open.',returnHelp:'Your LifeMoment page stays open in this tab. When finished, close the external tab or switch back here and select Back to this page or LifeMoment home.',address:'Original website address',frame:'External website preview',opened:'The external link opens separately. Return to this LifeMoment tab when finished.',newTab:'Opens in a separate tab',close:'Close resource'},
@@ -27,7 +27,9 @@
   const text = () => labels[lang()];
   const isLocal = u => u.origin === location.origin || localHosts.has(u.hostname);
   function safe(raw) {
-    try { const u = new URL(raw,location.href); return u.protocol==='https:' && !u.username && !u.password && !isLocal(u) ? u : null; }
+    try { const u = new URL(raw,location.href);
+      if(u.origin===location.origin && u.pathname==='/hymn-library.html' && /^\?lang=(en|ko)$/.test(u.search) && !u.hash)return u;
+      return u.protocol==='https:' && !u.username && !u.password && !isLocal(u) ? u : null; }
     catch (_) { return null; }
   }
   function route(raw,recording=false) {
@@ -35,6 +37,11 @@
     if (!u) return null;
     if(recording)return {url:u.href,mode:'external',recording:true};
     const host=u.hostname;
+    if(u.origin===location.origin&&u.pathname==='/hymn-library.html')return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
+    // Initial pages were checked as text catalogs, no media players in their HTML.
+    // No scripting, popup permissions or media privileges for these views.
+    if((host==='hymn.ridecop.co.kr'&& (u.pathname==='/'||/^\/hymn\/(?:[1-9][0-9]{0,2})\/$/.test(u.pathname))) ||
+       (host==='worshipchordbook.com'&&u.pathname==='/hymns')||(host==='openhymnal.org'&&u.pathname==='/'))return {url:u.href,src:u.href,mode:'frame',catalog:true};
     // Convert existing learning-video links to the provider's official privacy-enhanced player.
     if (host==='youtu.be'||host==='www.youtube.com'||host==='youtube.com'||host==='m.youtube.com'||host==='www.youtube-nocookie.com') {
       let id=host==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v');
@@ -95,6 +102,9 @@
     reason.textContent=item.recording?t.recording:item.mode==='external'?t.blocked:t.unknown;
     dialog.querySelector('#lm-ex-help').textContent=t.returnHelp+' '+t.privacy;
     attempt.textContent=t.try;attempt.hidden=item.mode!=='unknown'||!item.src;
+    frame.setAttribute('sandbox',item.catalog?'allow-same-origin':'allow-scripts allow-same-origin allow-forms allow-presentation');
+    frame.setAttribute('allow',item.catalog?"autoplay 'none'; encrypted-media 'none'; camera 'none'; microphone 'none'":"fullscreen; encrypted-media; picture-in-picture");
+    external.hidden=!!item.localLibrary;
     frame.src=inFrame?item.src:'about:blank';
   }
   function openHere(raw,label,recording=false) {
@@ -123,6 +133,11 @@
     if(!a||a.hasAttribute('download')||a.hasAttribute('data-lm-external-bypass')||a.closest('#lm-external-viewer'))return;
     // Existing inline music playlist player is already on the page; retain its behavior.
     if(a.dataset.src && /loadMusicPlaylist/.test(a.getAttribute('onclick')||''))return;
+    if(a.hasAttribute('data-lm-hymn-library')){
+      e.preventDefault();e.stopImmediatePropagation();
+      const choice=lang();try{if(typeof window.closeSidebar==='function')window.closeSidebar();}catch(_){}
+      open('/hymn-library.html?lang='+choice,choice==='ko'?'찬송가 자료실':'Hymn Library');return;
+    }
     const u=safe(a.href);if(!u)return;
     const label=a.getAttribute('aria-label')||a.dataset.title||a.textContent.trim()||u.hostname;
     if(a.hasAttribute('data-lm-hymn-recording')){
