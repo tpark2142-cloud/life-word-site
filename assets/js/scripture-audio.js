@@ -86,12 +86,28 @@
   function updateFavorite(g){
     if(g.favorite && window.LifeMomentStudy) window.LifeMomentStudy.favorite(g.favorite,references(g));
   }
+  // Only pop-up Scripture panels fold; regular cards retain their existing presentation.
+  function createAction(root){
+    const actionFold=!!root.closest('#daily-reflection-popup,#modal-overlay,#m-verses,dialog,[role="dialog"]');
+    const action=document.createElement(actionFold?'details':'div');
+    action.className='scripture-action'+(actionFold?' scripture-action-fold':'');
+    action.hidden=true;
+    const actionTitle=document.createElement(actionFold?'summary':'strong');
+    const actionText=document.createElement('span');actionText.className='scripture-action-text';
+    action.append(actionTitle,actionText);
+    if(actionFold)action.open=false;
+    return {action,actionTitle,actionText,actionFold};
+  }
   function updateAction(g){
     const verse=verseText(g);
-    if(!verse || !window.LifeMomentScriptureAction){g.action.hidden=true;return;}
+    if(!verse || !window.LifeMomentScriptureAction){g.action.hidden=true;if(g.actionFold)g.action.open=false;g.lastActionVerse='';return;}
     const ko=language()==='ko';
     const message=window.LifeMomentScriptureAction.action(references(g),themeFor(g),ko);
     const title=ko?'오늘의 한 가지 실천':'One Action to Take Today';
+    // Reset when the passage/language changes or the popup has been hidden.
+    // A click on the summary does not trigger a reset during subsequent scans.
+    if(g.actionFold && (g.lastActionVerse!==verse || g.actionTitle.textContent!==title || g.actionText.textContent!==message))g.action.open=false;
+    g.lastActionVerse=verse;
     if(g.actionTitle.textContent!==title)g.actionTitle.textContent=title;
     if(g.actionText.textContent!==message)g.actionText.textContent=message;
     g.action.hidden=false;
@@ -451,9 +467,7 @@
     for (const rate of [0.8,0.9,1,1.2]) { const option=document.createElement('option');option.value=rate;option.textContent=rate+'×';speed.append(option); }
     speed.value=language()==='ko'?'0.9':'1';
     const status=document.createElement('span');status.className='scripture-audio-status';status.setAttribute('role','status');
-    const action=document.createElement('div');action.className='scripture-action';action.hidden=true;
-    const actionTitle=document.createElement('strong'),actionText=document.createElement('span');
-    action.append(actionTitle,actionText);
+    const {action,actionTitle,actionText,actionFold}=createAction(root);
     const favorite=button();favorite.className="phase1-save";favorite.hidden=true;
 
     const voiceSettings=document.createElement('details');voiceSettings.className='scripture-voice-settings';
@@ -466,7 +480,7 @@
     if(root.matches('.ec,.sb-footer,.sidebar-verse'))bar.classList.add('scripture-audio-compact');
     // Cards open a modal when clicked; audio controls should not trigger that handler.
     bar.addEventListener('click',event=>event.stopPropagation());
-    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText,favorite,voiceSettings,voiceSelect,voicePreview,voiceInfo};
+    const g={root,selector,bar,listen:listenButton,pause:pauseButton,stop:stopButton,speed,status,action,actionTitle,actionText,actionFold,favorite,voiceSettings,voiceSelect,voicePreview,voiceInfo};
     groups.set(root,g);
     voiceSelect.addEventListener('change',()=>storeVoice(voiceSelect.value));
     voicePreview.addEventListener('click',()=>previewVoice(g));
@@ -517,7 +531,12 @@
     window.addEventListener('storage',event=>{if(event.key===voiceKey){preferredVoice=event.newValue||'';syncAllVoices();}schedule();});
     if(supported&&typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',syncAllVoices);
     else if(supported&&'onvoiceschanged' in synth)synth.onvoiceschanged=syncAllVoices;
-    document.addEventListener('close',schedule,true);
+    document.addEventListener('close',event=>{
+      // Native daily reflection dialogs reset immediately on dismissal.
+      // Do not alter the separate Korean voice chooser.
+      for(const g of groups.values())if(g.actionFold && event.target?.contains?.(g.root)){g.action.open=false;g.lastActionVerse='';}
+      schedule();
+    },true);
     document.addEventListener('click',schedule,true);
     window.addEventListener('pagehide',()=>stop());
     document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
