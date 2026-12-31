@@ -68,3 +68,11 @@ html[lang][data-reading-size=extra] #topics :is(.dv-content p,.dv-content blockq
   text-transform:uppercase;
   overflow-wrap:anywhere;
 }
+
+/* Same 22px sidebar inset as .sb-link's first icon column on desktop and mobile. */
+.sidebar .phase1-sidebar-tools .phase1-size{
+  margin-inline:22px;
+}
+.sidebar .phase1-sidebar-tools .phase1-size > span{
+  padding-inline:0;
+}

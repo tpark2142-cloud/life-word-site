@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v287';
+const CACHE = 'lifemoment-static-v288';
 const PRECACHE = [
       './',
       './index.html',
@@ -94,7 +94,7 @@ const CORE = [
   './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=284',
   './assets/css/emotion-situation-fold.css?v=274',
   './bible-study.html', './ko/bible-study.html',
-  './assets/css/bible-study.css?v=287', './assets/js/bible-study.js?v=267',
+  './assets/css/bible-study.css?v=288', './assets/js/bible-study.js?v=267',
   './assets/css/topic-reading.css?v=266',
   './assets/js/topic-reading.js?v=266',
   './assets/css/floating-language.css?v=265',
