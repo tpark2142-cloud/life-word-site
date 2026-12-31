@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v281';
+const CACHE = 'lifemoment-static-v282';
 const PRECACHE = [
       './',
       './index.html',
@@ -80,7 +80,7 @@ const PRECACHE = [
       './assets/css/app.css?v=20260813g',
       './assets/css/app.css?v=20261001b',
       './assets/css/seo-pages.css?v=20260924a',
-      './assets/js/app.js?v=278',
+      './assets/js/app.js?v=282',
       './assets/js/lang.js?v=264',
       './assets/js/pwa.js?v=20261114c',
       './assets/js/data.js?v=275',
@@ -88,8 +88,8 @@ const PRECACHE = [
       './assets/img/social-preview-v11.png'
     ];
 const CORE = [
-  './assets/css/topic-hymns.css?v=280', './assets/css/hymn-library.css?v=281', './assets/js/hymn-library.js?v=281', './hymn-library.html?lang=en', './hymn-library.html?lang=ko', './assets/js/topic-hymn-player.js?v=280',
-  './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=281',
+  './assets/css/topic-hymns.css?v=280', './assets/css/topic-study.css?v=282', './assets/js/topic-study.js?v=282', './assets/css/hymn-library.css?v=281', './assets/js/hymn-library.js?v=281', './hymn-library.html?lang=en', './hymn-library.html?lang=ko', './assets/js/topic-hymn-player.js?v=280',
+  './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=282',
   './assets/css/emotion-situation-fold.css?v=274',
   './bible-study.html', './ko/bible-study.html',
   './assets/css/bible-study.css?v=267', './assets/js/bible-study.js?v=267',
@@ -131,7 +131,7 @@ self.addEventListener('activate', event => {
 
 function isFreshResource(url) {
   return url.origin === self.location.origin && (/^\/(?:en|ko)\/(?:bible-verses-|prayers?-)[^/]+\.html$/.test(url.pathname) || [
-    '/assets/css/topic-hymns.css', '/assets/css/hymn-library.css', '/assets/js/hymn-library.js', '/hymn-library.html', '/assets/js/topic-hymn-player.js', '/assets/css/external-resources.css', '/assets/js/external-resources.js', '/open-gemini.html', '/open-grok.html', '/bible-study.html', '/ko/bible-study.html', '/assets/css/bible-study.css', '/assets/js/bible-study.js',
+    '/assets/css/topic-hymns.css', '/assets/css/topic-study.css', '/assets/js/topic-study.js', '/assets/css/hymn-library.css', '/assets/js/hymn-library.js', '/hymn-library.html', '/assets/js/topic-hymn-player.js', '/assets/css/external-resources.css', '/assets/js/external-resources.js', '/open-gemini.html', '/open-grok.html', '/bible-study.html', '/ko/bible-study.html', '/assets/css/bible-study.css', '/assets/js/bible-study.js',
     '/', '/index.html', '/ko/', '/ko/index.html', '/privacy.html', '/ko/privacy.html', '/assets/js/menu-analytics.js', '/assets/css/emotion-situation-fold.css', '/assets/css/scripture-audio.css', '/assets/js/scripture-audio.js', '/assets/js/scripture-action.js', '/assets/js/lang.js', '/assets/css/topic-reading.css', '/assets/js/topic-reading.js', '/assets/css/floating-language.css', '/assets/js/floating-language.js',
     '/missions.html', '/missions-outreach-map.html', '/paul-missionary-journeys-en.html', '/paul-missionary-journeys-ko.html', '/assets/css/missions-frame.css', '/assets/js/missions-frame.js', '/assets/js/missions-pdf-viewer.mjs', '/ai-playground.html', '/assets/css/ai-playground-v2.css', '/assets/js/ai-playground-v2.js', '/gallery-admin.html', '/assets/js/travel-admin.js',
     '/sanctuary.html', '/ko/sanctuary.html', '/assets/css/sanctuary.css',

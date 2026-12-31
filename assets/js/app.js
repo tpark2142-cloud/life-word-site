@@ -2360,7 +2360,7 @@ function injectTopicBonusVerses(){
     const bonusVerses=topicKey ? TOPIC_BONUS_VERSES[topicKey] : null;
     if(!bonusVerses || !bonusVerses.length)return;
     bonusVerses.forEach(verseData=>{
-      const hymnCard=inner.querySelector(':scope > .lm-topic-hymn');
+      const hymnCard=inner.querySelector(':scope > .lm-topic-study') || inner.querySelector(':scope > .lm-topic-hymn');
       if(hymnCard) hymnCard.insertAdjacentHTML('beforebegin', renderTopicBonusVerseCard(topicKey, verseData));
       else inner.insertAdjacentHTML('beforeend', renderTopicBonusVerseCard(topicKey, verseData));
     });

@@ -1,0 +1,27 @@
+/* Phase 2: compact study cards which preserve the existing topic design. */
+html[lang^="ko"] [data-study-lang="en"],html:not([lang^="ko"]) [data-study-lang="ko"]{display:none!important}
+#topics .lm-topic-study{margin:14px 0 10px;border:1px solid #cedbd1;border-left:3px solid #34786a;border-radius:8px;background:#f8faf7;color:#24483c;min-width:0;overflow-wrap:anywhere}
+#topics .lm-topic-study summary{cursor:pointer;padding:12px 13px;color:#245a4d;font:650 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:44px}
+#topics .lm-topic-study summary::marker{color:#34786a}
+#topics .lm-study-content{padding:0 13px 13px}
+#topics .lm-study-content h4{font:650 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#214e42;margin:14px 0 5px}
+#topics .lm-study-content p{font:400 14px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:#314e44;margin:0 0 9px;white-space:normal;word-break:normal}
+#topics .lm-study-focus{padding:9px 11px;background:#e9f1eb;border-radius:6px;margin-bottom:10px}
+#topics .lm-study-focus .lm-study-label{font-weight:650;font-size:12px;margin-bottom:2px}
+#topics .lm-study-ref{display:inline-flex;align-items:center;min-height:36px;padding:3px 2px;color:#226658;text-decoration:underline;text-underline-offset:2px;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:normal;overflow-wrap:anywhere}
+#topics .lm-study-ref:focus-visible,#topics .lm-topic-study summary:focus-visible,.lm-study-index a:focus-visible,.lm-study-index input:focus-visible{outline:3px solid #b08c55;outline-offset:2px}
+#topics .lm-study-cross{padding:0;margin:3px 0 10px;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+#topics .lm-study-cross li{border:1px solid #c8d9cd;border-radius:6px;background:#fff;padding:2px 8px}
+#topics .lm-study-reflection{background:#eaf3ee;border-left:3px solid #31786a;border-radius:5px;padding:8px 10px;margin-top:10px}
+#topics .lm-study-reflection h4{margin:0 0 4px}
+#topics .lm-study-reflection p{margin:0}
+#topics .lm-study-content .lm-study-note{font-size:12px;color:#536e62;margin:9px 0 0}
+#topics .lm-study-intro{text-align:center;font:400 14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#475f53;margin:6px auto 18px;max-width:650px}
+.lm-study-index label{display:block;font:600 14px/1.5 system-ui,sans-serif;color:#245b4e;margin:12px 0 5px}
+.lm-study-index input{max-width:100%;width:100%;padding:11px 12px;border:1px solid #c6d2c7;border-radius:6px;font:16px system-ui,sans-serif;min-height:44px;color:#24483c;background:#fff;box-sizing:border-box}
+.lm-study-index .lm-study-topic-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px;margin:12px 0 0}
+.lm-study-index .lm-study-topic-list li[hidden]{display:none!important}
+.lm-study-index .lm-study-topic-list a{min-height:42px;display:flex;align-items:center;text-decoration:none;color:#246456;background:#eef4ee;border:1px solid #cedbd1;border-radius:6px;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif}
+.lm-study-index #lm-study-results{font:400 12px/1.4 system-ui,sans-serif;color:#536e62;margin:7px 0}
+#lm-ex-official[hidden]{display:none!important}
+@media(max-width:480px){#topics .lm-study-content{padding:0 9px 11px}#topics .lm-topic-study summary{padding:10px 9px}#topics .lm-study-content p{font-size:14px}#topics .lm-study-cross{display:block}#topics .lm-study-cross li{margin-bottom:5px}#topics .lm-study-ref{min-height:42px}}
