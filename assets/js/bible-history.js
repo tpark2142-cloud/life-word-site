@@ -8,7 +8,7 @@ const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)
 function refLabel(r){if(!ko)return r;const m=r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/);if(!m)return r;const b=data.books.find(b=>b[0]===m[1]);return (b?b[1]:m[1])+' '+m[2]+'장'+(m[3]?' '+m[3]+(m[4]?'–'+m[4]:'')+'절':'')}
 function refLink(r){const a=el('a',refLabel(r),'bh-ref');a.href=(ko?'/ko/bible-study.html':'/bible-study.html')+'?ref='+encodeURIComponent(r)+'&frame=study#reference-search';return a}
 function refs(row){const div=el('div',undefined,'bh-refs');row.forEach(r=>div.append(refLink(r)));return div}
-function action(text){return el('p',t('One action: ','오늘의 한 가지 실천: ')+text,'bh-action')}
+function action(text){const d=el('details',undefined,'bh-action rp-action-fold');d.open=false;d.append(el('summary',t('One Action to Take Today','오늘의 한 가지 실천')),el('p',text,'rp-action-text'));return d}
 function para(parent,text,cls){parent.append(el('p',text,cls))}
 function card(title){const a=el('article',undefined,'bh-card');a.append(el('h3',title));return a}
 function heading(text,desc){const out=$('bh-content');out.append(el('h2',text),el('p',desc));return out}

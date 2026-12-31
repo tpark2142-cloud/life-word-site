@@ -40,14 +40,14 @@ function renderPlanMeter(){const p=plan(),n=(state.plans[p.id]||[]).length;$('rp
  for(const b of $('rp-plan-options').children){const q=plans.find(x=>x.id===b.dataset.plan);b.textContent=q[ko?'ko':'en']+' · '+(state.plans[q.id]||[]).length+'/'+q.days.length;b.setAttribute('aria-pressed',String(q.id===p.id))}
 }
 function renderPlan(){const p=plan(),list=$('rp-day-list'),done=new Set(state.plans[p.id]||[]);list.replaceChildren();const next=p.days.findIndex((_,i)=>!done.has(i+1))+1;
- p.days.forEach((r,i)=>{const n=i+1,d=node('details',undefined,'rp-day'),head=node('summary',t('Day '+n,n+'일차')+' · '+r[ko?2:1]),body=node('div'),reading=node('p'),reflect=node('p'),action=node('p'),label=node('label'),input=node('input');
+ p.days.forEach((r,i)=>{const n=i+1,d=node('details',undefined,'rp-day'),head=node('summary',t('Day '+n,n+'일차')+' · '+r[ko?2:1]),body=node('div'),reading=node('p'),reflect=node('p'),action=node('details',undefined,'rp-action-fold'),label=node('label'),input=node('input');
  const heading=t('Day '+n,n+'일차')+' · '+r[ko?2:1];
- d.id='rp-day-'+n;d.open=n===next;d.classList.toggle('done',done.has(n));head.textContent=heading+(done.has(n)?t(' · ✓ Complete',' · ✓ 완료'):'');reading.append(node('strong',t('Read: ','말씀: ')),refLink(r[0],refLabel(r[0])));reflect.append(node('strong',t('Reflect: ','묵상: ')),document.createTextNode(r[ko?4:3]));action.append(node('strong',t('One action: ','오늘의 한 가지 실천: ')),document.createTextNode(r[ko?6:5]));
+ d.id='rp-day-'+n;d.open=n===next;d.classList.toggle('done',done.has(n));head.textContent=heading+(done.has(n)?t(' · ✓ Complete',' · ✓ 완료'):'');reading.append(node('strong',t('Read: ','말씀: ')),refLink(r[0],refLabel(r[0])));reflect.append(node('strong',t('Reflect: ','묵상: ')),document.createTextNode(r[ko?4:3]));action.append(node('summary',t('One Action to Take Today','오늘의 한 가지 실천')),node('p',r[ko?6:5],'rp-action-text'));action.open=false;d.addEventListener('toggle',e=>{if(e.target===d&&!d.open)action.open=false});
  input.type='checkbox';input.checked=done.has(n);label.append(input,document.createTextNode(t('Mark day complete','오늘의 과정 완료')));input.addEventListener('change',()=>{setItem('plans',p.id,n,input.checked);d.classList.toggle('done',input.checked);head.textContent=heading+(input.checked?t(' · ✓ Complete',' · ✓ 완료'):'');renderPlanMeter()});
  body.append(reading,reflect,action,label);d.append(head,body);list.append(d);
  });renderPlanMeter();
 }
-function tab(name,persist=true){state.tab=name;if(persist)save();$('rp-chapters').hidden=name!=='chapters';$('rp-plans').hidden=name!=='plans';$('rp-tab-chapters').setAttribute('aria-pressed',String(name==='chapters'));$('rp-tab-plans').setAttribute('aria-pressed',String(name==='plans'))}
+function tab(name,persist=true){if(name!=='plans')for(const action of $('rp-day-list').querySelectorAll('.rp-action-fold[open]'))action.open=false;state.tab=name;if(persist)save();$('rp-chapters').hidden=name!=='chapters';$('rp-plans').hidden=name!=='plans';$('rp-tab-chapters').setAttribute('aria-pressed',String(name==='chapters'));$('rp-tab-plans').setAttribute('aria-pressed',String(name==='plans'))}
 function init(){
  document.title=t('Bible Reading & Spiritual Growth · LifeMoment','성경 읽기와 신앙 성장 · LifeMoment');
  const labels={

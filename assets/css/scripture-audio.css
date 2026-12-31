@@ -37,9 +37,12 @@
 .scripture-voice-settings .scripture-voice-info{font:inherit;font-size:12px!important;line-height:1.5!important;margin:5px 0 0;overflow-wrap:anywhere}
 .votd-band .scripture-voice-settings,.promise-band .scripture-voice-settings,.sb-footer .scripture-voice-settings,#daily-reflection-popup .scripture-voice-settings{color:#e5f0e9}
 
-/* Popup: a compact, native keyboard-accessible disclosure. Audio still reads the action. */
+/* Every Scripture card uses a compact, native keyboard-accessible disclosure. Audio still reads the action. */
 .scripture-action-fold{box-sizing:border-box;width:100%;min-width:0;padding:0 12px}
 .scripture-action-fold > summary{display:list-item;cursor:pointer;color:#205b50;font:700 14px/1.5 system-ui,sans-serif;padding:12px 0;min-height:44px;overflow-wrap:anywhere;list-style-position:inside}
 .scripture-action-fold > summary:focus-visible{outline:3px solid #b0853f;outline-offset:2px;border-radius:4px}
 .scripture-action-fold:not([open]) > .scripture-action-text{display:none!important}
 .scripture-action-fold[open] > .scripture-action-text{display:block;font:400 14px/1.65 system-ui,sans-serif;padding:0 0 12px;overflow-wrap:anywhere}
+
+.scripture-audio.scripture-audio-compact .scripture-action-fold{padding:0 8px}
+.scripture-audio.scripture-audio-compact .scripture-action-fold > summary{font-size:12px;min-height:44px}

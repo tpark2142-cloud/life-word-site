@@ -86,16 +86,16 @@
   function updateFavorite(g){
     if(g.favorite && window.LifeMomentStudy) window.LifeMomentStudy.favorite(g.favorite,references(g));
   }
-  // Only pop-up Scripture panels fold; regular cards retain their existing presentation.
+  // All Scripture action cards use the same closed-by-default native disclosure.
   function createAction(root){
-    const actionFold=!!root.closest('#daily-reflection-popup,#modal-overlay,#m-verses,dialog,[role="dialog"]');
-    const action=document.createElement(actionFold?'details':'div');
-    action.className='scripture-action'+(actionFold?' scripture-action-fold':'');
+    const actionFold=true;
+    const action=document.createElement('details');
+    action.className='scripture-action scripture-action-fold';
     action.hidden=true;
-    const actionTitle=document.createElement(actionFold?'summary':'strong');
+    const actionTitle=document.createElement('summary');
     const actionText=document.createElement('span');actionText.className='scripture-action-text';
     action.append(actionTitle,actionText);
-    if(actionFold)action.open=false;
+    action.open=false;
     return {action,actionTitle,actionText,actionFold};
   }
   function updateAction(g){
@@ -104,7 +104,7 @@
     const ko=language()==='ko';
     const message=window.LifeMomentScriptureAction.action(references(g),themeFor(g),ko);
     const title=ko?'오늘의 한 가지 실천':'One Action to Take Today';
-    // Reset when the passage/language changes or the popup has been hidden.
+    // Reset when the passage/language changes or its Scripture panel has been hidden.
     // A click on the summary does not trigger a reset during subsequent scans.
     if(g.actionFold && (g.lastActionVerse!==verse || g.actionTitle.textContent!==title || g.actionText.textContent!==message))g.action.open=false;
     g.lastActionVerse=verse;
