@@ -30,6 +30,8 @@
     try { const u = new URL(raw,location.href);
       if(u.origin===location.origin && (u.pathname==='/hymn-library.html'||u.pathname==='/reading-plans.html') && /^\?lang=(en|ko)$/.test(u.search) && !u.hash)return u;
       if(u.origin===location.origin && (u.pathname==='/bible-study.html'||u.pathname==='/ko/bible-study.html') && u.hash==='#reference-search' && u.searchParams.get('frame')==='study' && [...u.searchParams.keys()].length===2 && /^[A-Za-z0-9 :–-]{1,100}$/.test(u.searchParams.get('ref')||''))return u;
+      if(u.origin===location.origin && u.pathname==='/bible-history.html' && /^\?lang=(en|ko)(&tab=(timeline|map|people|books))?$/.test(u.search) && !u.hash)return u;
+      if(u.origin===location.origin && /^\/paul-missionary-journeys-(en|ko)\.html$/.test(u.pathname) && !u.search && !u.hash)return u;
       return u.protocol==='https:' && !u.username && !u.password && !isLocal(u) ? u : null; }
     catch (_) { return null; }
   }
@@ -39,6 +41,7 @@
     if(recording)return {url:u.href,mode:'external',recording:true};
     const host=u.hostname;
     if(u.origin===location.origin&&(u.pathname==='/hymn-library.html'||u.pathname==='/reading-plans.html'))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
+    if(u.origin===location.origin&&(u.pathname==='/bible-history.html'||/^\/paul-missionary-journeys-(en|ko)\.html$/.test(u.pathname)))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
     if(u.origin===location.origin&&u.searchParams.get('frame')==='study'&&(u.pathname==='/bible-study.html'||u.pathname==='/ko/bible-study.html'))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
     // Initial pages were checked as text catalogs, no media players in their HTML.
     // No scripting, popup permissions or media privileges for these views.
@@ -135,6 +138,11 @@
     if(!a||a.hasAttribute('download')||a.hasAttribute('data-lm-external-bypass')||a.closest('#lm-external-viewer'))return;
     // Existing inline music playlist player is already on the page; retain its behavior.
     if(a.dataset.src && /loadMusicPlaylist/.test(a.getAttribute('onclick')||''))return;
+    if(a.hasAttribute('data-lm-bible-history')){
+      e.preventDefault();e.stopImmediatePropagation();
+      const choice=lang(),part=['timeline','map','people','books'].includes(a.dataset.historyTab)?'&tab='+a.dataset.historyTab:'';try{if(typeof window.closeSidebar==='function')window.closeSidebar();}catch(_){}
+      open('/bible-history.html?lang='+choice+part,choice==='ko'?'성경 역사와 지리·인물 연구':'Bible History & Study Atlas');return;
+    }
     if(a.hasAttribute('data-lm-reading-plans')){
       e.preventDefault();e.stopImmediatePropagation();
       const choice=lang();try{if(typeof window.closeSidebar==='function')window.closeSidebar();}catch(_){}
