@@ -1,12 +1,10 @@
-const CACHE = 'lifemoment-static-v294';
+const CACHE = 'lifemoment-static-v295';
 const PRECACHE = [
       './',
       './index.html',
-      './assets/js/menu-analytics.js?v=2',
+      './assets/js/menu-analytics.js?v=295',
       './privacy.html',
       './ko/privacy.html',
-      './gallery-admin.html',
-      './assets/js/travel-admin.js?v=20261229c',
       './ko/index.html',
       './sanctuary.html',
       './ko/sanctuary.html',
@@ -29,13 +27,9 @@ const PRECACHE = [
       './assets/css/missions-frame.css?v=1',
       './assets/js/missions-frame.js?v=1',
       './assets/js/missions-pdf-viewer.mjs?v=1',
-      './assets/vendor/pdfjs/pdf.min.mjs',
-      './assets/vendor/pdfjs/pdf.worker.min.mjs',
       './missions-outreach-map.html',
       './paul-missionary-journeys-en.html',
       './paul-missionary-journeys-ko.html',
-      './assets/documents/paul-missionary-travels-english.pdf',
-      './assets/documents/Paul-missionary-travel-korean.pdf',
       './living-word.html',
       './bible-verses-for-anxiety.html',
       './bible-verses-for-grief.html',
@@ -82,22 +76,23 @@ const PRECACHE = [
       './assets/css/seo-pages.css?v=20260924a',
       './assets/js/app.js?v=282',
       './assets/js/lang.js?v=264',
-      './assets/js/pwa.js?v=20261114c',
+      './assets/js/pwa.js?v=295',
       './assets/js/data.js?v=275',
       './assets/img/app-icon.png',
       './assets/img/social-preview-v11.png'
     ];
 const CORE = [
+  './assets/css/reading-size-global.css?v=295', './assets/js/reading-size-global.js?v=295',
   './mission-center.html?lang=en', './mission-center.html?lang=ko', './assets/css/mission-center.css?v=293', './assets/js/mission-center-data.js?v=293', './assets/js/mission-center.js?v=294',
   './spiritual-growth.html?lang=en', './spiritual-growth.html?lang=ko', './assets/css/spiritual-growth.css?v=292', './assets/js/spiritual-growth.js?v=292',
-  './bible-learning.html?lang=en', './bible-learning.html?lang=ko', './assets/css/bible-learning.css?v=291', './assets/js/bible-learning-data.js?v=291', './assets/js/bible-learning.js?v=291',
+  './bible-learning.html?lang=en', './bible-learning.html?lang=ko', './assets/css/bible-learning.css?v=291', './assets/js/bible-learning-data.js?v=291', './assets/js/bible-learning.js?v=295',
   './bible-history.html?lang=en', './bible-history.html?lang=ko', './assets/css/bible-history.css?v=284', './assets/js/bible-history-data.js?v=284', './assets/js/bible-history.js?v=290',
   './reading-plans.html?lang=en', './reading-plans.html?lang=ko', './assets/css/reading-plans.css?v=290', './assets/js/reading-plans-data.js?v=283', './assets/js/reading-plans.js?v=290',
   './assets/css/topic-hymns.css?v=280', './assets/css/topic-study.css?v=282', './assets/js/topic-study.js?v=282', './assets/css/hymn-library.css?v=281', './assets/js/hymn-library.js?v=281', './hymn-library.html?lang=en', './hymn-library.html?lang=ko', './assets/js/topic-hymn-player.js?v=280',
-  './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=293',
+  './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=295',
   './assets/css/emotion-situation-fold.css?v=274',
   './bible-study.html', './ko/bible-study.html',
-  './assets/css/bible-study.css?v=288', './assets/js/bible-study.js?v=267',
+  './assets/css/bible-study.css?v=288', './assets/js/bible-study.js?v=295',
   './assets/css/topic-reading.css?v=266',
   './assets/js/topic-reading.js?v=266',
   './assets/css/floating-language.css?v=265',
@@ -105,7 +100,7 @@ const CORE = [
   './assets/js/scripture-action.js?v=264',
   './assets/js/lang.js?v=264',
   './assets/css/scripture-audio.css?v=290',
-  './assets/js/scripture-audio.js?v=290',
+  './assets/js/scripture-audio.js?v=295',
   './sanctuary.html',
   './ko/sanctuary.html',
   './assets/css/sanctuary.css?v=20261227e',
@@ -118,10 +113,8 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     // One missing optional resource must not prevent the new worker activating.
-    await cache.addAll(CORE.map(path => new Request(new URL(path, self.location.href), {cache:'reload'})));
-    await Promise.allSettled(PRECACHE.filter(path => !CORE.includes(path)).map(path =>
-      cache.add(new Request(new URL(path, self.location.href), {cache:'reload'}))
-    ));
+    const paths=[...new Set([...CORE,...PRECACHE])];
+    for(let i=0;i<paths.length;i+=8) await Promise.allSettled(paths.slice(i,i+8).map(path=>cache.add(new Request(new URL(path,self.location.href),{cache:'reload'}))));
     await self.skipWaiting();
   })());
 });
@@ -148,7 +141,7 @@ function isFreshResource(url) {
 async function fromNetwork(request, cache, url) {
   try {
     const response = await fetch(request, {cache:'no-cache'});
-    if (response.ok) {
+    if (response.status === 200) {
       try { await cache.put(request, response.clone()); } catch (_) {}
       return response;
     }
@@ -166,16 +159,21 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || request.headers.has('Range') || ['/gallery-admin.html','/assets/js/travel-admin.js'].includes(url.pathname)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     // Fresh online Sanctuary pages, shared styles and standalone spiritual pages; cached copy when unavailable.
-    if (isFreshResource(url)) return fromNetwork(request, cache, url);
+    if (request.mode === 'navigate' || /\.(js|css)$/.test(url.pathname) || isFreshResource(url)) {
+      try { return await fromNetwork(request,cache,url); } catch (error) {
+        if(request.mode==='navigate') return new Response('Offline — reconnect to open this page. · 인터넷 연결 후 다시 열어주세요.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+        throw error;
+      }
+    }
     const saved = await cache.match(request);
     if (saved) return saved;
     try {
       const response = await fetch(request);
-      if (response.ok) {
+      if (response.status === 200) {
         try { await cache.put(request, response.clone()); } catch (_) {}
       }
       return response;

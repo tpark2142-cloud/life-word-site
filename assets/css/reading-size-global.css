@@ -1,0 +1,35 @@
+/* Shared reading preference; keep navigation, map tiles and interactive controls at their original sizes. */
+.lm-global-reading{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0;color:inherit}
+.lm-global-reading>span{font:600 .88rem/1.5 system-ui,sans-serif;color:inherit}
+.lm-global-reading button{font:600 .9rem/1.4 system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid #a7c0b4;border-radius:7px;background:#fff;color:#205b50;cursor:pointer}
+.lm-global-reading button[aria-pressed=true]{background:#20695d;color:#fff;border-color:#20695d}
+.lm-global-reading button:focus-visible{outline:3px solid #ae854d;outline-offset:2px}
+html[data-reading-size=large]{--lm-reading-font:24px}
+html[data-reading-size=extra]{--lm-reading-font:29px}
+html:is([data-reading-size=large],[data-reading-size=extra]) :is(
+ .rp-main section p,.rp-main section li,.rp-main section blockquote,.rp-main .rp-action-text,
+ .rp-main .rp-day summary,.rp-main .rp-day p,.rp-main .rp-chapter a,
+ .phase1-study .card p,.phase1-study .card blockquote,.phase1-study .card li,
+ #mission-resource-menu p,#mission-resource-menu li,#mission-resource-menu summary,
+ .missions-reading-card p,.living-word-card p,.journal-card p,.devotion-card p,
+ .dv-content p,.dv-content blockquote,.topic-panel p,.tp-v p,.modal-v>p,.res-verse>p,
+ .faith-reading-verse p,.votd-q,.promise-q,.sc-verse,.ec-hint,.s-memory-verse,
+ .senior-verse-box>p,.psalm23-box>p,.card.verse blockquote,#drp-verse,#drp-note,#drp-prayer,
+ #day-verse,#day-note,#page-memory-verse,#reading-body,#verse,#reflection-note,#reflection,#daily-prayer,
+ .scripture-action span,.rp-action-fold .rp-action-text,.sanc-scripture-note,.prayer-banner>p,.lords-prayer>p,
+ main.content .card p,main.content .card li,main.content .card blockquote,.lm-library article p,.lm-library article li,main .seo-card p,main .seo-card blockquote,
+ .ai-verse-text,.ai-result-text,.ai-result-body,.hymn-library-content p,.s-intro,.home-pathways p,.site-announcement-list li,.gallery-card p,.living-word-grid p,.mc-paper p,.bl-card p,.sg-card p,
+ body[data-mission-frame-root] main>p,body[data-mission-frame-root] main details>p
+){font-size:var(--lm-reading-font)!important;line-height:1.65!important;overflow-wrap:anywhere}
+html:is([data-reading-size=large],[data-reading-size=extra]) :is(.rp-main textarea,.sg-body textarea){font-size:var(--lm-reading-font)!important;line-height:1.5!important}
+html:is([data-reading-size=large],[data-reading-size=extra]) .rp-main :is(.rp-privacy,.bl-small,.sg-small,.mc-small){font-size:clamp(16px,0.75em + 4px,20px)!important}
+@media(max-width:520px){.lm-global-reading>span{flex-basis:100%}}
+@media print{.lm-global-reading{display:none!important}}
+/* Standalone study introductions, private notes, and ordinary reading content. */
+html:is([data-reading-size=large],[data-reading-size=extra]) :is(
+ .rp-main>p:not(.rp-brand):not(.rp-privacy):not([role=status]), .rp-main aside p,.rp-main aside li,
+ .day-verse,.reading-note,.day-note,.day-prayer,.sanctuary-content article p,.sanctuary-content blockquote,
+ #ai-summary .ap-intro,#ai-summary .ap-tool p,#ai-summary .ap-compose textarea,
+ .lm-library section>p,.home-update-inner>p,.home-update .site-announcement-list li,
+ .main-content .verse-text,.main-content .scripture-text
+){font-size:var(--lm-reading-font)!important;line-height:1.65!important;overflow-wrap:anywhere}

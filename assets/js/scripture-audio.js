@@ -233,7 +233,7 @@
   function displayKoreanRef(value) {
     return value.replace(fullRef,(match,before,name,ch,first,endCh,last)=>{
       const koName=bookKo(name);
-      return before+koName+' '+ch+':'+first+(last?'-'+(endCh?endCh+':':'')+last:'');
+      return before+koName+' '+ch+'장 '+first+(last?(endCh?'절–'+endCh+'장 ':'–')+last:'')+'절';
     }).replace(chapterRef,(match,before,name,ch,last)=>before+bookKo(name)+' '+ch+'장'+(last?'–'+last+'장':''));
   }
   function originalReference(el) {

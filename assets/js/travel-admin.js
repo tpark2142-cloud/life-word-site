@@ -117,6 +117,7 @@ const MENU_VISIT_LABELS = [
  ['sanctuary_entry','Spiritual Sanctuary · 영혼의 안식처 진입'],['emotions','Emotions · 감정'],['situations','Situations · 상황'],
  ['topics','Topics · 주제'],['topics_overview','Topics Overview · 성경 주제 전체'],['twilight_season','Twilight Season · 황혼 시절'],
  ['gallery','Gallery · 갤러리'],['ai_playground','AI Playground · AI 놀이터'],['english_and_word','English & the Word · 영어와 말씀'],
+ ['bible_study','Bible Study · 성경 연구'],['hymn_library','Hymn Library · 찬송가 자료'],['bible_reading','Bible Reading · 성경 읽기'],['bible_history','Bible History · 성경 역사'],['bible_learning','Bible Learning · 성경 교육'],['spiritual_growth_entry','Spiritual Growth entry · 신앙 성장 진입'],['mission_center','Mission Center · 전도 센터'],
  ['missions','Missions · 선교'],['living_word','Living the Word · 말씀의 삶'],['devotion','Devotion · 묵상'],['prayer','Prayer · 기도'],['comfort','Comfort · 위로']
 ];
 let menuVisitRenderSequence = 0;

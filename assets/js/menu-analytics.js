@@ -7,6 +7,7 @@
   const PROJECT='https://ytfjmlhfkgvdoifhknxq.supabase.co', PUBLISHABLE='sb_publishable_LBT8442LBjSc0ZOvaUxkFg_MIIBacTw';
   const paths={
     'gallery.html':'gallery','ai-playground.html':'ai_playground','missions.html':'missions',
+    'bible-study.html':'bible_study','hymn-library.html':'hymn_library','reading-plans.html':'bible_reading','bible-history.html':'bible_history','bible-learning.html':'bible_learning','mission-center.html':'mission_center',
     'living-word.html':'living_word','devotion.html':'devotion','prayer.html':'prayer','comfort.html':'comfort'
   };
   const topicHashes={'#emotions':'emotions','#situations':'situations','#topics':'topics','#seniors':'twilight_season'};
@@ -62,6 +63,7 @@
       try{
         const u=new URL(a.href,window.location.href);
         if(u.origin===window.location.origin&&/^\/(?:ko\/)?sanctuary\.html$/.test(u.pathname)&&u.hash!=='#journal')send('sanctuary_entry');
+        if(u.origin===window.location.origin&&u.pathname==='/spiritual-growth.html')send('spiritual_growth_entry');
       }catch(_){}
     }
     const button=e.target.closest('#daily-reflection-open,[data-daily-reflection-announcement]');

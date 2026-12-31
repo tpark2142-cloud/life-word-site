@@ -163,7 +163,7 @@
 
   window.addEventListener('load', () => {
     if('serviceWorker' in navigator){
-      navigator.serviceWorker.register('/service-worker.js?v=173', {scope:'/'}).catch(() => {});
+      navigator.serviceWorker.register('/service-worker.js?v=173', {scope:'/',updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {});
     }
     setTimeout(showPrompt, 1200);
   });

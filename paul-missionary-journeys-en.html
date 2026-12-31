@@ -6,11 +6,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10201e;color:#e6e5dc;font:16px/1.5 system-ui,sans-serif}.bar{background:#20382d;border-bottom:1px solid #41635a;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}h1{margin:0;color:#ead4a5;font-size:clamp(18px,2.5vw,24px)}.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px}button,a{font:600 15px/1.25 system-ui,sans-serif;color:#fff;background:#28483b;border:1px solid #53786b;border-radius:7px;padding:9px 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}button:disabled{opacity:.4;cursor:default}input{font:inherit;width:60px;min-height:44px;border:1px solid #53786b;border-radius:7px;padding:6px;background:#20382d;color:#fff}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ead4a5;outline-offset:2px}#pdf-status{margin:0 10px 8px;color:#c8d2cb;font-size:14px}#pdf-wrap{overflow:auto;width:100%;max-height:calc(100dvh - 145px);min-height:220px;background:#25342d;padding:10px;overscroll-behavior:contain}#pdf-canvas{display:block;max-width:none;margin:0 auto;background:#fff;box-shadow:0 2px 10px #0005}[hidden]{display:none!important}@media(max-width:600px){.buttons{padding:7px}button,a{padding:8px 10px;font-size:14px}#pdf-wrap{max-height:calc(100dvh - 190px)}}
 </style><link rel="stylesheet" href="/assets/css/external-resources.css?v=277">
+<link rel="stylesheet" href="/assets/css/reading-size-global.css?v=295">
 </head>
 <body data-pdf="assets/documents/paul-missionary-travels-english.pdf">
 <header class="bar"><h1>Paul’s Missionary Journeys</h1><a id="pdf-back" href="missions.html">Back to Missions</a></header>
 <div class="buttons"><button type="button" id="pdf-prev" disabled>← Previous</button><input type="number" id="pdf-page" aria-label="Page number" min="1" value="1" disabled><span id="pdf-total"></span><button type="button" id="pdf-next" disabled>Next →</button><button type="button" id="pdf-zoom-out" aria-label="Zoom out" disabled>−</button><button type="button" id="pdf-zoom-in" aria-label="Zoom in" disabled>+</button><button type="button" id="pdf-fit" disabled>Fit width</button><a id="pdf-download" href="assets/documents/paul-missionary-travels-english.pdf" download hidden>Save PDF file</a></div>
 <p id="pdf-status" role="status"></p><div id="pdf-wrap"><canvas id="pdf-canvas" role="img"></canvas></div>
 <script type="module" src="assets/js/missions-pdf-viewer.mjs?v=1"></script>
-<script defer src="/assets/js/external-resources.js?v=293"></script>
+<script defer src="/assets/js/external-resources.js?v=295"></script>
+<script defer src="/assets/js/reading-size-global.js?v=295"></script>
 </body></html>

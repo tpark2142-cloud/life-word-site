@@ -109,13 +109,13 @@
     previous.textContent=t.return;home.textContent=t.home;home.href=lang()==='ko'?'/ko/':'/';
     external.textContent=item.recording?t.listenOriginal:t.external;external.href=item.url;external.setAttribute('aria-label',external.textContent+' — '+new URL(item.url).hostname);
     copy.textContent=t.copy;input.value=item.url;input.setAttribute('aria-label',t.address);
-    status.textContent='';note.textContent=inFrame?t.loading:t.returnHelp;
+    status.textContent='';note.textContent=item.localLibrary?(lang()==='ko'?'위의 이전 화면 또는 홈페이지 버튼을 사용하세요.':'Use the Back or LifeMoment home button above.'):inFrame?t.loading:t.returnHelp;
     frame.title=item.title||t.frame;
     frame.hidden=!inFrame;panel.hidden=inFrame;
     reason.textContent=item.recording?t.recording:item.mode==='external'?t.blocked:t.unknown;
     dialog.querySelector('#lm-ex-help').textContent=t.returnHelp+' '+t.privacy;
     attempt.textContent=t.try;attempt.hidden=item.mode!=='unknown'||!item.src;
-    frame.setAttribute('sandbox',item.catalog?'allow-same-origin':item.outreachMap?'allow-scripts allow-same-origin allow-forms allow-presentation allow-modals allow-downloads':(item.learning||item.growth||item.mission)?'allow-scripts allow-same-origin allow-forms allow-presentation allow-modals':'allow-scripts allow-same-origin allow-forms allow-presentation');
+    frame.setAttribute('sandbox',item.catalog?'allow-same-origin':item.outreachMap?'allow-scripts allow-same-origin allow-forms allow-presentation allow-modals allow-downloads allow-top-navigation-by-user-activation':(item.learning||item.growth||item.mission)?'allow-scripts allow-same-origin allow-forms allow-presentation allow-modals allow-top-navigation-by-user-activation':item.localLibrary?'allow-scripts allow-same-origin allow-forms allow-presentation allow-top-navigation-by-user-activation':'allow-scripts allow-same-origin allow-forms allow-presentation');
     frame.setAttribute('allow',item.catalog?"autoplay 'none'; encrypted-media 'none'; camera 'none'; microphone 'none'":"fullscreen; encrypted-media; picture-in-picture");
     external.hidden=!!item.localLibrary;
     frame.src=inFrame?item.src:'about:blank';

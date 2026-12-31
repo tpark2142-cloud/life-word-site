@@ -17,7 +17,7 @@ function parse(value){
  if(chapter<1||chapter>books[i][3]||start!==null&&(start<1||end<start))return null;
  return {i,chapter,start,end};
 }
-function format(r,k=false){return books[r.i][k?1:0]+' '+r.chapter+(r.start===null?'':':'+r.start+(r.end!==r.start?'-'+r.end:''))}
+function format(r,k=false){if(k)return books[r.i][1]+' '+r.chapter+'장'+(r.start===null?'':' '+r.start+(r.end!==r.start?'–'+r.end:'')+'절');return books[r.i][0]+' '+r.chapter+(r.start===null?'':':'+r.start+(r.end!==r.start?'-'+r.end:''))}
 const key='lifemoment.favoriteReferences.v1',sizeKey='lifemoment.readingSize.v1';
 function getSaved(){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&parse(x)))]:[]}catch(_){return []}}
 function has(r){return getSaved().includes(format(r))}
