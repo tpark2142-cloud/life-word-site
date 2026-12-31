@@ -44,3 +44,22 @@ html[data-reading-size=extra] :is(.dv-content p,.dv-content blockquote,.modal-v>
 /* Override the earlier Topic-specific reading rules only when visitors choose larger text. */
 html[lang][data-reading-size=large] #topics :is(.dv-content p,.dv-content blockquote,.tp-v p,.scripture-action span){font-size:24px!important;line-height:1.75!important}
 html[lang][data-reading-size=extra] #topics :is(.dv-content p,.dv-content blockquote,.tp-v p,.scripture-action span){font-size:29px!important;line-height:1.75!important}
+
+/* Match the teal highlighted navigation entries without altering reading controls. */
+:is(.sidebar,.site-sidebar) .phase1-sidebar-tools .phase1-size{
+  min-width:0;
+}
+:is(.sidebar,.site-sidebar) .phase1-sidebar-tools .phase1-size > span{
+  display:flex;
+  align-items:center;
+  flex-basis:100%;
+  min-height:42px;
+  width:100%;
+  box-sizing:border-box;
+  padding:8px 13px;
+  border-radius:6px;
+  background:#246c61;
+  color:#fff;
+  font:600 14px/1.45 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;
+  overflow-wrap:anywhere;
+}
