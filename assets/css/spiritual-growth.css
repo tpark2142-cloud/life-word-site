@@ -1,0 +1,24 @@
+.sg-body .rp-main{max-width:1000px}.sg-body .rp-tabs button{flex:1 1 125px;min-width:0}
+.sg-body h3{font-size:1.16rem;margin:10px 0;color:#244a3e}
+.sg-card{background:white;border:1px solid #d8e2d5;border-radius:10px;margin:12px 0;padding:14px;min-width:0}
+.sg-card p{margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:12px 0}
+.sg-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.sg-body .sg-primary{background:#20695d;color:#fff;border-color:#20695d}
+.sg-label{display:grid;gap:6px;margin:10px 0;font:600 .95rem/1.55 system-ui,sans-serif}
+.sg-body input:not([type=checkbox]),.sg-body textarea{width:100%;min-width:0;max-width:100%;border:1px solid #a7c0b4;border-radius:8px;background:white;color:#213d32;padding:11px;font:1rem/1.5 system-ui,sans-serif}
+.sg-body textarea{min-height:110px;resize:vertical}.sg-check{display:flex;align-items:center;gap:10px;min-height:44px;font:600 .95rem system-ui,sans-serif}
+.sg-small{font:.9rem/1.55 system-ui,sans-serif;color:#54685d}.sg-muted{color:#64776b}
+.sg-body .sg-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 11px;border:1px solid #b8d2c3;border-radius:7px;background:#edf5ef;text-decoration:none;font:600 .9rem/1.5 system-ui,sans-serif}
+.sg-body .sg-danger{color:#815044;border-color:#d1bdb6}.sg-body .sg-done{background:#e7f2eb}
+.sg-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0}
+.sg-calendar span{text-align:center;font:.78rem system-ui,sans-serif}
+.sg-body .sg-calendar button{padding:5px 1px;min-width:0;min-height:48px;font:600 .9rem system-ui,sans-serif;display:grid;justify-items:center;align-content:center;gap:2px}
+.sg-calendar button small{font-size:.72rem}.sg-calendar button.sg-active{background:#e0eee5;border-color:#8db6a2}
+.sg-calendar button[aria-pressed=true]{background:#20695d;color:#fff}
+.sg-calendar button:disabled{opacity:.42;cursor:default}
+.sg-bars{display:grid;gap:10px}.sg-bar-label{display:flex;justify-content:space-between;gap:8px;font:600 .93rem system-ui,sans-serif}
+.sg-bar-track{height:14px;background:#e4e9e1;border-radius:5px;overflow:hidden}.sg-bar-fill{height:100%;background:#267b6c;border-radius:5px}
+.sg-text{white-space:pre-wrap;overflow-wrap:anywhere}.sg-ref{color:#8b6e3d;font:600 .95rem system-ui,sans-serif}
+.sg-body [role=status]{font:.9rem/1.4 system-ui,sans-serif;color:#815044}
+@media(max-width:520px){.sg-body .rp-tabs button{flex-basis:100px}.sg-card{padding:10px}.sg-calendar{gap:2px}.sg-calendar button{font-size:.8rem!important}.sg-controls button{max-width:100%}}

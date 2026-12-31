@@ -30,6 +30,7 @@
     try { const u = new URL(raw,location.href);
       if(u.origin===location.origin && (u.pathname==='/hymn-library.html'||u.pathname==='/reading-plans.html') && /^\?lang=(en|ko)$/.test(u.search) && !u.hash)return u;
       if(u.origin===location.origin && (u.pathname==='/bible-study.html'||u.pathname==='/ko/bible-study.html') && u.hash==='#reference-search' && u.searchParams.get('frame')==='study' && [...u.searchParams.keys()].length===2 && /^[A-Za-z0-9 :–-]{1,100}$/.test(u.searchParams.get('ref')||''))return u;
+      if(u.origin===location.origin && u.pathname==='/spiritual-growth.html' && /^\?lang=(en|ko)(&tab=(overview|prayers|gratitude|favorites|calendar|weekly|goals))?$/.test(u.search) && !u.hash)return u;
       if(u.origin===location.origin && u.pathname==='/bible-learning.html' && /^\?lang=(en|ko)(&tab=(quiz|memory|lessons|groups))?$/.test(u.search) && !u.hash)return u;
       if(u.origin===location.origin && u.pathname==='/bible-history.html' && /^\?lang=(en|ko)(&tab=(timeline|map|people|books))?$/.test(u.search) && !u.hash)return u;
       if(u.origin===location.origin && /^\/paul-missionary-journeys-(en|ko)\.html$/.test(u.pathname) && !u.search && !u.hash)return u;
@@ -42,6 +43,7 @@
     if(recording)return {url:u.href,mode:'external',recording:true};
     const host=u.hostname;
     if(u.origin===location.origin&&(u.pathname==='/hymn-library.html'||u.pathname==='/reading-plans.html'))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
+    if(u.origin===location.origin&&u.pathname==='/spiritual-growth.html')return {url:u.href,src:u.href,mode:'frame',localLibrary:true,growth:true};
     if(u.origin===location.origin&&u.pathname==='/bible-learning.html')return {url:u.href,src:u.href,mode:'frame',localLibrary:true,learning:true};
     if(u.origin===location.origin&&(u.pathname==='/bible-history.html'||/^\/paul-missionary-journeys-(en|ko)\.html$/.test(u.pathname)))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
     if(u.origin===location.origin&&u.searchParams.get('frame')==='study'&&(u.pathname==='/bible-study.html'||u.pathname==='/ko/bible-study.html'))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
@@ -109,7 +111,7 @@
     reason.textContent=item.recording?t.recording:item.mode==='external'?t.blocked:t.unknown;
     dialog.querySelector('#lm-ex-help').textContent=t.returnHelp+' '+t.privacy;
     attempt.textContent=t.try;attempt.hidden=item.mode!=='unknown'||!item.src;
-    frame.setAttribute('sandbox',item.catalog?'allow-same-origin':item.learning?'allow-scripts allow-same-origin allow-forms allow-presentation allow-modals':'allow-scripts allow-same-origin allow-forms allow-presentation');
+    frame.setAttribute('sandbox',item.catalog?'allow-same-origin':(item.learning||item.growth)?'allow-scripts allow-same-origin allow-forms allow-presentation allow-modals':'allow-scripts allow-same-origin allow-forms allow-presentation');
     frame.setAttribute('allow',item.catalog?"autoplay 'none'; encrypted-media 'none'; camera 'none'; microphone 'none'":"fullscreen; encrypted-media; picture-in-picture");
     external.hidden=!!item.localLibrary;
     frame.src=inFrame?item.src:'about:blank';
@@ -140,6 +142,11 @@
     if(!a||a.hasAttribute('download')||a.hasAttribute('data-lm-external-bypass')||a.closest('#lm-external-viewer'))return;
     // Existing inline music playlist player is already on the page; retain its behavior.
     if(a.dataset.src && /loadMusicPlaylist/.test(a.getAttribute('onclick')||''))return;
+    if(a.hasAttribute('data-lm-spiritual-growth')){
+      e.preventDefault();e.stopImmediatePropagation();
+      const choice=lang();try{if(typeof window.closeSidebar==='function')window.closeSidebar();}catch(_){}
+      open('/spiritual-growth.html?lang='+choice,choice==='ko'?'개인 신앙 성장 센터':'Personal Spiritual Growth');return;
+    }
     if(a.hasAttribute('data-lm-bible-learning')){
       e.preventDefault();e.stopImmediatePropagation();
       const choice=lang();try{if(typeof window.closeSidebar==='function')window.closeSidebar();}catch(_){}
