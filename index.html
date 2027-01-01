@@ -334,21 +334,21 @@ window.loadMusicPlaylist=function(link){
 
     <div class="home-pathways-grid">
       <article class="home-pathway-card">
-        <p class="home-pathway-eyebrow" id="pathway-1-eyebrow">Need a verse?</p>
+
         <h3 id="pathway-1-title">Find Scripture</h3>
         <p id="pathway-1-copy">Search by feeling or life situation and open verses that speak to that moment.</p>
         <a class="home-pathway-link" id="pathway-1-link" href="#home-start" onclick="document.getElementById('hero-input').focus();return false;">Start Search</a>
       </article>
 
       <article class="home-pathway-card">
-        <p class="home-pathway-eyebrow" id="pathway-2-eyebrow">Need comfort?</p>
+
         <h3 id="pathway-2-title">Prayer &amp; Comfort</h3>
         <p id="pathway-2-copy">Find a prayer and words of comfort for a difficult moment.</p>
         <a class="home-pathway-link" id="pathway-2-link" href="comfort.html">Explore Prayer &amp; Comfort</a>
       </article>
 
       <article class="home-pathway-card">
-        <p class="home-pathway-eyebrow" id="pathway-3-eyebrow">Time to reflect?</p>
+
         <h3 id="pathway-3-title">Devotion</h3>
         <p id="pathway-3-copy">Pause with a short devotional and carry a verse into your day.</p>
         <a class="home-pathway-link" id="pathway-3-link" href="devotion.html">Read a Devotion</a>
@@ -731,9 +731,9 @@ window.applyPageLanguage=function(lang){
           title:'오늘 필요한 것부터 가볍게 시작해 보세요.',
           copy:'먼저 말씀을 찾고, 기도와 위로 또는 짧은 묵상으로 이어가 보세요.',
           cards:[
-            ['말씀이 필요할 때','말씀 찾기','감정이나 삶의 상황을 입력하면 그 순간에 맞는 성경 말씀을 바로 볼 수 있습니다.','검색 시작'],
-            ['위로가 필요할 때','기도와 위로','어려운 순간에 드릴 기도와 마음을 붙드는 위로의 말씀을 찾아보세요.','기도와 위로 보기'],
-            ['잠시 묵상하고 싶을 때','묵상','짧은 묵상과 말씀으로 하루의 방향을 가다듬어 보세요.','묵상 읽기']
+            ['말씀 찾기','감정이나 삶의 상황을 입력하면 그 순간에 맞는 성경 말씀을 바로 볼 수 있습니다.','검색 시작'],
+            ['기도와 위로','어려운 순간에 드릴 기도와 마음을 붙드는 위로의 말씀을 찾아보세요.','기도와 위로 보기'],
+            ['묵상','짧은 묵상과 말씀으로 하루의 방향을 가다듬어 보세요.','묵상 읽기']
           ]
         },
         spotlight:{
@@ -806,9 +806,9 @@ window.applyPageLanguage=function(lang){
           title:'Start with what you need today.',
           copy:'Start with Scripture, then continue with prayer, comfort, or a short devotion.',
           cards:[
-            ['Need a verse?','Find Scripture','Search by feeling or life situation and open verses that speak to that moment.','Start Search'],
-            ['Need comfort?','Prayer & Comfort','Find a prayer and words of comfort for a difficult moment.','Explore Prayer & Comfort'],
-            ['Time to reflect?','Devotion','Pause with a short devotional and carry a verse into your day.','Read a Devotion']
+            ['Find Scripture','Search by feeling or life situation and open verses that speak to that moment.','Start Search'],
+            ['Prayer & Comfort','Find a prayer and words of comfort for a difficult moment.','Explore Prayer & Comfort'],
+            ['Devotion','Pause with a short devotional and carry a verse into your day.','Read a Devotion']
           ]
         },
         spotlight:{
@@ -1029,18 +1029,15 @@ window.applyPageLanguage=function(lang){
   setText('#pathways-kicker', text.pathways.kicker);
   setText('#pathways-title', text.pathways.title);
   setText('#pathways-copy', text.pathways.copy);
-  setText('#pathway-1-eyebrow', text.pathways.cards[0][0]);
-  setText('#pathway-1-title', text.pathways.cards[0][1]);
-  setText('#pathway-1-copy', text.pathways.cards[0][2]);
-  setText('#pathway-1-link', text.pathways.cards[0][3]);
-  setText('#pathway-2-eyebrow', text.pathways.cards[1][0]);
-  setText('#pathway-2-title', text.pathways.cards[1][1]);
-  setText('#pathway-2-copy', text.pathways.cards[1][2]);
-  setText('#pathway-2-link', text.pathways.cards[1][3]);
-  setText('#pathway-3-eyebrow', text.pathways.cards[2][0]);
-  setText('#pathway-3-title', text.pathways.cards[2][1]);
-  setText('#pathway-3-copy', text.pathways.cards[2][2]);
-  setText('#pathway-3-link', text.pathways.cards[2][3]);
+  setText('#pathway-1-title', text.pathways.cards[0][0]);
+  setText('#pathway-1-copy', text.pathways.cards[0][1]);
+  setText('#pathway-1-link', text.pathways.cards[0][2]);
+  setText('#pathway-2-title', text.pathways.cards[1][0]);
+  setText('#pathway-2-copy', text.pathways.cards[1][1]);
+  setText('#pathway-2-link', text.pathways.cards[1][2]);
+  setText('#pathway-3-title', text.pathways.cards[2][0]);
+  setText('#pathway-3-copy', text.pathways.cards[2][1]);
+  setText('#pathway-3-link', text.pathways.cards[2][2]);
   setText('#spot-most-kicker', text.spotlight.most[0]);
   setText('#spot-most-title', text.spotlight.most[1]);
   setText('#spot-most-1', text.spotlight.most[2]);
