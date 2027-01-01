@@ -257,7 +257,7 @@ gtag('config', 'G-2SJCBS84VD');
 <button type="button" id="daily-reflection-open" aria-haspopup="dialog" aria-controls="daily-reflection-popup">Today’s Meditation Verse</button>
   <div class="hero-search">
     <div class="search-wrap">
-      <input type="text" id="hero-input" placeholder="검색: 슬픔, 두려움, 질병, 소망, 용서, 결혼&hellip;" autocomplete="off"/>
+      <input type="text" id="hero-input" aria-label="Search Scripture" placeholder="검색: 슬픔, 두려움, 질병, 소망, 용서, 결혼&hellip;" autocomplete="off"/>
       <button id="hero-clear" onclick="clearHeroSearch()" title="Clear">&#10005;</button>
       <button class="go" onclick="doHeroSearch()">Search Bible</button>
     </div>
@@ -454,7 +454,7 @@ window.loadMusicPlaylist=function(link){
     <div id="results-grid"></div>
     <div id="no-results">
       <p>No verses found for that search.</p>
-      <a href="#topics" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth',block:'start'});return false;">Browse all topics &rarr;</a>
+      <a href="/topics.html#topics">Browse all topics &rarr;</a>
     </div>
     <div class="section-return">
       <a class="section-return-btn" id="results-back-btn" href="#home-start">Back to Start</a>
@@ -1023,6 +1023,14 @@ window.applyPageLanguage=function(lang){
   setText('#results-back-btn', text.backToStart);
   setText('#living-back-btn', text.backToStart);
   setPlaceholder('#hero-input', text.heroPlaceholder);
+  const searchInputForA11y=document.getElementById('hero-input');
+  if(searchInputForA11y) searchInputForA11y.setAttribute('aria-label',lang==='ko'?'성경 말씀 검색':'Search Scripture');
+  const searchClearForA11y=document.getElementById('hero-clear');
+  if(searchClearForA11y){
+    const clearLabel=lang==='ko'?'검색어 지우기':'Clear search';
+    searchClearForA11y.setAttribute('aria-label',clearLabel);
+    searchClearForA11y.title=clearLabel;
+  }
   setText('.search-wrap button.go', text.heroButton);
   setText('#hero-quick-search', text.heroQuick[0]);
   setText('#hero-quick-living', text.heroQuick[1]);
