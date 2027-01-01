@@ -4,8 +4,8 @@
 .lm-global-reading button{font:600 .9rem/1.4 system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid #a7c0b4;border-radius:7px;background:#fff;color:#205b50;cursor:pointer}
 .lm-global-reading button[aria-pressed=true]{background:#20695d;color:#fff;border-color:#20695d}
 .lm-global-reading button:focus-visible{outline:3px solid #ae854d;outline-offset:2px}
-html[data-reading-size=large]{--lm-reading-font:24px}
-html[data-reading-size=extra]{--lm-reading-font:29px}
+html[data-reading-size=large]{--lm-reading-min:24px;--lm-reading-font:var(--lm-reading-min);--lm-verse-scale:1.2}
+html[data-reading-size=extra]{--lm-reading-min:29px;--lm-reading-font:var(--lm-reading-min);--lm-verse-scale:1.4}
 html:is([data-reading-size=large],[data-reading-size=extra]) :is(
  .rp-main section p,.rp-main section li,.rp-main section blockquote,.rp-main .rp-action-text,
  .rp-main .rp-day summary,.rp-main .rp-day p,.rp-main .rp-chapter a,
@@ -33,3 +33,38 @@ html:is([data-reading-size=large],[data-reading-size=extra]) :is(
  .lm-library section>p,.home-update-inner>p,.home-update .site-announcement-list li,
  .main-content .verse-text,.main-content .scripture-text
 ){font-size:var(--lm-reading-font)!important;line-height:1.65!important;overflow-wrap:anywhere}
+
+
+/* Featured verses already have larger responsive typography. Never shrink them
+   when users choose A+ or A++. Scale their original responsive baseline,
+   while keeping the existing 24px / 29px minimum for ordinary reading text. */
+html:is([data-reading-size=large],[data-reading-size=extra]) .sanc-daily #verse {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(1.55rem,3.35vw,2.15rem) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .day-verse {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(22px,3.5vw,36px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .promise-q {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(22px,3.5vw,38px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .votd-q {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(22px,3vw,34px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .psalm23-box > p {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(18px,2.8vw,24px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .s-memory-verse {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(18px,2.3vw,24px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .senior-verse-box > p {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(19px,2.8vw,26px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) #drp-verse {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(19px,5vw,24px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .prayer-banner > p[data-scripture-reference][style] {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(20px,3.5vw,34px) * var(--lm-verse-scale)));
+}
+html:is([data-reading-size=large],[data-reading-size=extra]) .bl-verse {
+  --lm-reading-font: max(var(--lm-reading-min), calc(clamp(1.12rem,2.8vw,1.4rem) * var(--lm-verse-scale)));
+}
