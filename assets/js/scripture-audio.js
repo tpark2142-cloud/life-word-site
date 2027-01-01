@@ -41,8 +41,6 @@
     ['.ec', '.ec-hint, .ec-refs'],
     ['.psalm23-box', ':scope > p, :scope > cite'],
     ['.card.verse', 'blockquote, .ref'],
-    ['.sb-footer', '.sb-footer-verse,.sb-footer-ref'],
-    ['.sidebar-verse', '__self'],
     ['.sanc-scripture-note', '__self'],
     ['.prayer-banner > p:not([class]), .lords-prayer > p:not([class])','__self'],
     ['#day-verse', '__day'],
@@ -99,7 +97,7 @@
     return {action,actionTitle,actionText,actionFold};
   }
   function allowAction(root){
-    // The shared sidebar repeats the daily action across navigation; keep only audio and save there.
+    // The shared sidebar is a visual quote only; it never has an action card.
     // The daily reflection popup and individual search/study verses retain their action.
     if (root.closest('#daily-reflection-popup')) return true;
     if (root.matches('.sb-footer,.sidebar-verse') || root.closest('.sb-footer,.sidebar-verse')) return false;
@@ -469,6 +467,8 @@
     active.paused = true; generation++; clearTimeout(active.timer); synth.cancel(); paint(g,'paused');
   }
   function add(root, selector) {
+    // Sidebar is a compact visual quote only; full audio and saving remain in the main content and reflection popup.
+    if (root.matches('.sb-footer,.sidebar-verse') || root.closest('.sb-footer,.sidebar-verse')) return;
     if (groups.has(root)) return;
     if (!selector.startsWith('__') && !root.querySelector(selector)) return;
     if (root.closest('button,a,input,textarea,[contenteditable=true]')) return;

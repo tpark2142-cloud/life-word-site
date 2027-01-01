@@ -56,3 +56,11 @@ body.home-page .scripture-action:not(#daily-reflection-popup .scripture-action, 
 body[data-lm-popup-action-only] .scripture-action:not(#daily-reflection-popup .scripture-action, #results-section .scripture-action, #m-verses .scripture-action) {
   display:none!important;
 }
+
+/* v300: sidebar shows the Scripture quote and reference only, including with cached scripts. */
+.sb-footer .scripture-audio,
+.sb-footer + .scripture-audio,
+.sidebar-verse .scripture-audio,
+.sidebar-verse + .scripture-audio {
+  display:none!important;
+}
