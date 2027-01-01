@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v297';
+const CACHE = 'lifemoment-static-v298';
 const PRECACHE = [
       './',
       './index.html',
@@ -101,6 +101,7 @@ const CORE = [
   './assets/js/lang.js?v=264',
   './assets/css/scripture-audio.css?v=290',
   './assets/js/scripture-audio.js?v=295',
+  './assets/js/scripture-audio.js?v=298',
   './sanctuary.html',
   './ko/sanctuary.html',
   './assets/css/sanctuary.css?v=20261227e',

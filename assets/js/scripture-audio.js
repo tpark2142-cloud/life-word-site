@@ -98,7 +98,18 @@
     action.open=false;
     return {action,actionTitle,actionText,actionFold};
   }
+  function allowAction(root){
+    // The landing pages already show today's action in the daily reflection dialog.
+    // Keep the feature on other routes, including search, sanctuary and study pages.
+    return !document.body?.hasAttribute?.('data-lm-popup-action-only') ||
+      !!root.closest('#daily-reflection-popup') ||
+      !!root.closest('#results-section, #m-verses');
+  }
   function updateAction(g){
+    if(!allowAction(g.root)){
+      g.action.hidden=true;g.action.open=false;g.lastActionVerse='';
+      return;
+    }
     const verse=verseText(g);
     if(!verse || !window.LifeMomentScriptureAction){g.action.hidden=true;if(g.actionFold)g.action.open=false;g.lastActionVerse='';return;}
     const ko=language()==='ko';
@@ -114,7 +125,7 @@
   }
   function textFor(g){
     const verse=verseText(g);
-    return verse && g.action && !g.action.hidden ? verse+'\n'+g.actionTitle.textContent+'. '+g.actionText.textContent : verse;
+    return verse && allowAction(g.root) && g.action && !g.action.hidden ? verse+'\n'+g.actionTitle.textContent+'. '+g.actionText.textContent : verse;
   }
 
   // Spoken Korean references use Hangul numerals, not punctuation or Arabic digits.
@@ -476,7 +487,8 @@
     const voicePreview=button();voicePreview.textContent='음성 미리 듣기';
     const voiceInfo=document.createElement('p');voiceInfo.className='scripture-voice-info';
     voiceSettings.append(voiceSummary,voiceSelect,voicePreview,voiceInfo);
-    bar.append(action,listenButton,pauseButton,stopButton,speed,favorite,status,voiceSettings);
+    if(allowAction(root))bar.append(action);
+    bar.append(listenButton,pauseButton,stopButton,speed,favorite,status,voiceSettings);
     if(root.matches('.ec,.sb-footer,.sidebar-verse'))bar.classList.add('scripture-audio-compact');
     // Cards open a modal when clicked; audio controls should not trigger that handler.
     bar.addEventListener('click',event=>event.stopPropagation());
