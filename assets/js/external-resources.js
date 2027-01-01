@@ -94,8 +94,17 @@
     dialog.addEventListener('close',cleanup);
     dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   }
+  // Highlight only the left marker of the matching resource while its viewer is open.
+  function syncSidebarEntry(item){
+    const path=item?new URL(item.url,location.href).pathname:'';
+    document.querySelectorAll('.sidebar .lm-hymn-entry-wrap > a.lm-hymn-entry').forEach(a=>{
+      const selected=!!item && item.localLibrary && new URL(item.url,location.href).origin===location.origin && new URL(a.href,location.href).pathname===path;
+      a.toggleAttribute('data-lm-entry-active',selected);
+    });
+  }
   function cleanup(){
     if (!dialog) return;
+    syncSidebarEntry(null);
     frame.src='about:blank';stack=[];
     document.body.style.overflow=overflow||'';
     if(priorFocus&&priorFocus.isConnected){try{priorFocus.focus({preventScroll:true});}catch(_){}}
@@ -103,6 +112,7 @@
   }
   function close(){if(!dialog?.open)return;if(typeof dialog.close==='function')dialog.close();else {dialog.removeAttribute('open');cleanup();}}
   function render(item){
+    syncSidebarEntry(item);
     const t=text(), inFrame=item.mode==='frame';
     title.textContent=item.title||t.title;
     badge.textContent=inFrame?t.inside:t.title;

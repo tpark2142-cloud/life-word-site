@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v300';
+const CACHE = 'lifemoment-static-v301';
 const PRECACHE = [
       './',
       './index.html',
@@ -88,8 +88,8 @@ const CORE = [
   './bible-learning.html?lang=en', './bible-learning.html?lang=ko', './assets/css/bible-learning.css?v=291', './assets/js/bible-learning-data.js?v=291', './assets/js/bible-learning.js?v=295',
   './bible-history.html?lang=en', './bible-history.html?lang=ko', './assets/css/bible-history.css?v=284', './assets/js/bible-history-data.js?v=284', './assets/js/bible-history.js?v=290',
   './reading-plans.html?lang=en', './reading-plans.html?lang=ko', './assets/css/reading-plans.css?v=290', './assets/js/reading-plans-data.js?v=283', './assets/js/reading-plans.js?v=290',
-  './assets/css/topic-hymns.css?v=280', './assets/css/topic-study.css?v=282', './assets/js/topic-study.js?v=282', './assets/css/hymn-library.css?v=281', './assets/js/hymn-library.js?v=281', './hymn-library.html?lang=en', './hymn-library.html?lang=ko', './assets/js/topic-hymn-player.js?v=280',
-  './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=295',
+  './assets/css/topic-hymns.css?v=280', './assets/css/topic-study.css?v=282', './assets/js/topic-study.js?v=282', './assets/css/hymn-library.css?v=301', './assets/js/hymn-library.js?v=281', './hymn-library.html?lang=en', './hymn-library.html?lang=ko', './assets/js/topic-hymn-player.js?v=280',
+  './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=295', './assets/js/external-resources.js?v=301',
   './assets/css/emotion-situation-fold.css?v=274',
   './bible-study.html', './ko/bible-study.html',
   './assets/css/bible-study.css?v=288', './assets/js/bible-study.js?v=295',

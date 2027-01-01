@@ -47,3 +47,49 @@ html[lang^="ko"] [data-lm-entry-lang="en"],html:not([lang^="ko"]) [data-lm-entry
 #lm-ex-official[hidden]{display:none!important}
 .lm-directory-list .lm-directory-listen{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;min-height:37px;background:#edf4ef;border:1px solid #cedbd1;border-radius:6px;padding:7px 9px;white-space:nowrap}
 @media(max-width:380px){.lm-directory-list li{gap:6px;padding:8px}.lm-directory-num{flex-basis:44px}.lm-directory-list .lm-directory-listen{font-size:11px;padding:5px 6px}}
+
+/* v301: the six resource links follow the regular sidebar menu treatment,
+   independent of indexed .sb-link translation and main-content CTA styling. */
+.sidebar .lm-hymn-entry-wrap {
+  padding:0; margin:0; flex-shrink:0;
+}
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry {
+  display:grid; grid-template-columns:24px minmax(0,1fr); align-items:center;
+  column-gap:12px; width:100%; min-height:44px; padding:11px 22px;
+  font-family:'EB Garamond',serif; font-size:16px; font-weight:400; line-height:1.4;
+  text-align:left; color:rgba(255,255,255,.62)!important; text-decoration:none;
+  background:transparent; border:0; border-radius:0; box-shadow:none;
+  position:relative; box-sizing:border-box;
+}
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry::before {
+  content:''; position:absolute; left:18px; top:20%; bottom:20%; width:2.5px;
+  border-radius:0 2px 2px 0; background:#69d7c5;
+  transform:scaleY(0); transition:transform .18s ease;
+}
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry:hover,
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry:active,
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry[data-lm-entry-active] {
+  background:transparent;
+}
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry:hover::before,
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry:active::before,
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry:focus-visible::before,
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry[data-lm-entry-active]::before {
+  transform:scaleY(1);
+}
+.sidebar .lm-entry-icon {
+  display:inline-flex; justify-content:center; align-items:center;
+  font-size:16px; width:24px; min-width:24px; opacity:.85; line-height:1;
+}
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry [data-lm-entry-lang] {
+  min-width:0; overflow-wrap:anywhere;
+}
+.sidebar .lm-hymn-entry-wrap > .lm-hymn-entry:focus-visible {
+  outline:2px solid #69d7c5; outline-offset:-3px;
+}
+@media(max-width:768px) {
+  .sidebar .lm-hymn-entry-wrap > .lm-hymn-entry {
+    grid-template-columns:26px minmax(0,1fr); column-gap:13px; padding:13px 22px; font-size:17px;
+  }
+  .sidebar .lm-entry-icon {font-size:18px;width:26px;min-width:26px}
+}
