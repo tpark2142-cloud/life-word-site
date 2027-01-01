@@ -87,6 +87,9 @@ gtag('config', 'G-2SJCBS84VD');
 </style>
 <style id="daily-reflection-popup-style">
 /* Small, bilingual daily reflection; no new browser window. */
+/* The decorative hero overlay must never intercept mouse or touch input. */
+#home-start.hero::before{pointer-events:none}
+#home-start #daily-reflection-open{position:relative;z-index:1;pointer-events:auto}
 #daily-reflection-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:1px solid #d8bd82;border-radius:8px;background:#223c2e;color:#f2ddae;font:600 16px/1.4 system-ui,sans-serif;cursor:pointer;margin:6px auto 16px;touch-action:manipulation}
 #daily-reflection-open:focus-visible,#daily-reflection-popup button:focus-visible,#daily-reflection-popup a:focus-visible{outline:3px solid #f4d889;outline-offset:3px}
 #daily-reflection-popup{box-sizing:border-box;width:min(430px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 26px);margin:auto;padding:0;border:1px solid #9e8558;border-radius:16px;background:#172a20;color:#ece8dc;box-shadow:0 14px 48px #0008;font:16px/1.55 system-ui,sans-serif;overflow:auto;text-align:left}
@@ -251,7 +254,7 @@ gtag('config', 'G-2SJCBS84VD');
   <h1>Life&rsquo;s Moments,<br><em>God&rsquo;s Word</em></h1>
   <p class="hero-lead">Find Bible verses for what you are facing today.</p>
 
-<button type="button" id="daily-reflection-open">Today’s Meditation Verse</button>
+<button type="button" id="daily-reflection-open" aria-haspopup="dialog" aria-controls="daily-reflection-popup">Today’s Meditation Verse</button>
   <div class="hero-search">
     <div class="search-wrap">
       <input type="text" id="hero-input" placeholder="검색: 슬픔, 두려움, 질병, 소망, 용서, 결혼&hellip;" autocomplete="off"/>
@@ -1364,13 +1367,14 @@ document.addEventListener('click',function(event){
     reopenOnPromotion=false;
     $('drp-x').focus({preventScroll:true});
   }
-  trigger.addEventListener('click',()=>show(true));
-  // The announcement is a direct popup action, not a scroll-to-button link.
+  // The hero button and the announcement use the same accessible native dialog.
+  function openDailyReflection(event){
+    if(event)event.preventDefault();
+    show(true);
+  }
+  trigger.addEventListener('click',openDailyReflection);
   document.querySelectorAll('[data-daily-reflection-announcement]').forEach(link=>{
-    link.addEventListener('click',event=>{
-      event.preventDefault();
-      show(true);
-    });
+    link.addEventListener('click',openDailyReflection);
   });
   $('drp-close').addEventListener('click',()=>dialog.close());
   $('drp-x').addEventListener('click',()=>dialog.close());
