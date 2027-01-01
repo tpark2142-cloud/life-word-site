@@ -46,3 +46,13 @@
 
 .scripture-audio.scripture-audio-compact .scripture-action-fold{padding:0 8px}
 .scripture-audio.scripture-audio-compact .scripture-action-fold > summary{font-size:12px;min-height:44px}
+
+/* v299: no repeated daily action in the shared sidebar, even with a cached audio script. */
+.sb-footer .scripture-action,
+.sb-footer + .scripture-audio .scripture-action,
+.sidebar-verse .scripture-action,
+.sidebar-verse + .scripture-audio .scripture-action,
+body.home-page .scripture-action:not(#daily-reflection-popup .scripture-action, #results-section .scripture-action, #m-verses .scripture-action),
+body[data-lm-popup-action-only] .scripture-action:not(#daily-reflection-popup .scripture-action, #results-section .scripture-action, #m-verses .scripture-action) {
+  display:none!important;
+}

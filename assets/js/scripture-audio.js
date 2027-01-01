@@ -99,11 +99,13 @@
     return {action,actionTitle,actionText,actionFold};
   }
   function allowAction(root){
-    // The landing pages already show today's action in the daily reflection dialog.
-    // Keep the feature on other routes, including search, sanctuary and study pages.
-    return !document.body?.hasAttribute?.('data-lm-popup-action-only') ||
-      !!root.closest('#daily-reflection-popup') ||
-      !!root.closest('#results-section, #m-verses');
+    // The shared sidebar repeats the daily action across navigation; keep only audio and save there.
+    // The daily reflection popup and individual search/study verses retain their action.
+    if (root.closest('#daily-reflection-popup')) return true;
+    if (root.matches('.sb-footer,.sidebar-verse') || root.closest('.sb-footer,.sidebar-verse')) return false;
+    const landing = document.body?.hasAttribute?.('data-lm-popup-action-only') ||
+      document.body?.classList?.contains('home-page');
+    return !landing || !!root.closest('#results-section, #m-verses');
   }
   function updateAction(g){
     if(!allowAction(g.root)){
