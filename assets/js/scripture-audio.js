@@ -280,7 +280,7 @@
           return before+book+' '+sinoNumber(ch)+u+(last?'부터 '+sinoNumber(last)+u+'까지':'');
         });
       // Natural pauses between multiple Scripture references; do not change ordinary prose.
-      return normalized!==line ? normalized.replace(/\s*·\s*/g,', ').replace(/\(ESV\)/gi,'이에스브이').replace(/\(KJV\)/gi,'킹 제임스 성경') : normalized;
+      return normalized!==line ? normalized.replace(/\s*·\s*/g,', ') : normalized;
     }).join('\n');
   }
 
@@ -317,8 +317,27 @@
     return spoken!==line?spoken.replace(/\s*·\s*/g,', '):spoken;
   }
 
+  // Translation names are display metadata, never part of the spoken Scripture.
+  // Remove only recognized version labels; leave the actual text, reference and visible HTML intact.
+  const versionName = '(?:(?:기존\\s*사이트\\s*)?(?:한글|한국어|영어)?\\s*(?:KJV|NKJV|ESV|NIV|NASB(?:1995|2020)?|KLB|KRV|KNT|NLT|NRSV(?:UE)?|RSV|ASV|WEB|CSB|HCSB|AMP|NET|CEV|GNT|King\\s+James(?:\\s+Version)?|New\\s+King\\s+James\\s+Version|English\\s+Standard\\s+Version|New\\s+International\\s+Version|킹\\s*제임스(?:\\s*(?:성경|역본))?|개역개정|개역한글|현대인의\\s*성경|새번역|공동번역|이에스브이|케이제이브이)(?:\\s*(?:번역본?|역본|translation|version))?(?:\\s*[;；]\\s*(?:selected\\s+passages?|excerpts?|발췌(?:\\s*포함)?))?)';
+  const versionTag = new RegExp('\\s*[（(\\[]\\s*'+versionName+'\\s*[）)\\]]','gi');
+  const versionOnly = new RegExp('^\\s*'+versionName+'\\s*[.。]?\\s*$','i');
+  const versionTail = new RegExp('(?:\\s+|\\s*[·,;–—]\\s*)'+versionName+'\\s*[.。]?\\s*$','i');
+  function stripTranslationLabels(line) {
+    let cleanLine=line.replace(versionTag,'');
+    if(versionOnly.test(cleanLine))return '';
+    const tail=cleanLine.match(versionTail);
+    if(tail){
+      const before=cleanLine.slice(0,tail.index);
+      // An unbracketed name is metadata only when it follows a recognizable Bible reference.
+      if(before.search(fullRef)>=0 || before.search(clockRef)>=0 || before.search(chapterRef)>=0 || bareRef.test(before))cleanLine=before;
+    }
+    return cleanLine.trim();
+  }
   function prepareSpeechText(text, lang) {
     return String(text).split('\n').map(line => {
+      line=stripTranslationLabels(line);
+      if (!line) return '';
       if (lang !== 'ko' && !/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(line)) return englishSpeechText(line);
       const safeLine = line.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'')
         .replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10));
