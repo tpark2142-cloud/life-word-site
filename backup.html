@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Private backup & restore | LifeMoment</title><style>:root{color-scheme:light;--teal:#21675e;--ink:#183e36;--line:#d5ddd5}*{box-sizing:border-box}body{margin:0;background:#f8f5ec;color:var(--ink);font:18px/1.65 system-ui,sans-serif}header,main{max-width:780px;margin:auto;padding:22px}header{border-bottom:1px solid var(--line)}h1{font: bold clamp(1.7rem,5vw,2.3rem)/1.25 Georgia,serif;margin:12px 0}h2{font-size:1.35rem;margin:0 0 12px}a{color:var(--teal);text-underline-offset:3px}nav{display:flex;gap:18px;flex-wrap:wrap}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}p{margin:8px 0 14px}label{display:block;font-weight:600;margin-top:12px}input:not([type=checkbox]){display:block;max-width:100%;width:100%;font:inherit;color:var(--ink);border:1px solid #aabbb3;border-radius:8px;padding:10px;background:#fff}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:var(--teal)}button{font:inherit;font-weight:600;background:var(--teal);color:white;border:1px solid var(--teal);border-radius:8px;padding:10px 14px;margin:12px 8px 0 0;cursor:pointer}button.secondary{color:var(--teal);background:#fff}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b4863e;outline-offset:3px}small{display:block}ul{padding-left:24px}#backup-status{border-left:4px solid var(--teal);padding:12px;background:#eaf1eb;overflow-wrap:anywhere}#backup-status.error{border-color:#9f382c;background:#fef1ed}[hidden]{display:none!important}.note{font-size:.92em;color:#425a4e}</style><script defer src="/assets/js/private-backup.js?v=309"></script></head>
+<body><header><nav><a href="/">Home</a><a href="/sanctuary.html">Spiritual Sanctuary</a><a href="/ko/backup.html">한국어</a></nav><h1>Private backup & restore</h1>
+<p>Keep your saved personal records on your own device. No upload, account or additional service is required.</p></header>
+<main><noscript>JavaScript is required.</noscript>
+<section><h2>Saved records in this browser</h2><ul id="backup-current"></ul><p id="backup-empty" hidden>No supported saved records yet.</p><p class="note">Only saved record groups listed above are included. Save any unfinished entries first. Server statistics and account credentials are excluded.</p></section>
+<section><h2>Create an encrypted backup</h2>
+<p>Use a strong, unique password of at least 12 characters. Keep the password separately; it cannot be recovered.</p>
+<label for="backup-password">Backup password</label><input id="backup-password" type="password" minlength="12" maxlength="256" autocomplete="new-password">
+<label for="backup-repeat">Repeat password</label><input id="backup-repeat" type="password" minlength="12" maxlength="256" autocomplete="new-password">
+<button id="backup-download" type="button">Download encrypted backup</button></section>
+<section><h2>Restore from a backup</h2>
+<p>Save a fresh backup first. Close other LifeMoment tabs before restoring. Restore replaces only categories present in the file.</p>
+<label for="backup-file">Backup file (.lmbackup)</label><input id="backup-file" type="file" accept=".lmbackup,application/json">
+<label for="restore-password">Backup password</label><input id="restore-password" type="password" maxlength="256" autocomplete="off">
+<button id="backup-preview" type="button">Verify and preview</button>
+<div id="backup-preview-box" hidden><h3>Verified backup</h3><p><span id="backup-date"></span></p><ul id="backup-incoming"></ul>
+<label><input id="backup-confirm" type="checkbox"> I understand that these record groups will be replaced.</label>
+<button id="backup-apply" type="button" disabled>Restore records</button><button id="backup-cancel" type="button" class="secondary">Cancel</button></div></section>
+<p id="backup-status" role="status" aria-live="polite">Ready.</p>
+<section><h2>Privacy and storage</h2><p>The downloaded file is encrypted, but the original records in your browser are not. Anyone using the same browser profile may read them. Clearing browser data removes local records. The official HTTPS website and the same browser profile must be used to back up existing records. Keep a copy on a separate device.</p><a href="/privacy.html">Privacy information</a></section></main></body></html>

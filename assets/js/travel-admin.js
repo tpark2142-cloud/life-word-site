@@ -83,7 +83,7 @@ let galleryPreviewValid = false;
 let livingPendingMedia = { src:'', kind:'', mime:'', name:'' };
 const GALLERY_FEEDBACK_ADMIN_EMOJIS = ['🙏','❤️','😊','✨','👍','🎉','🌿','✝️'];
 const supabaseClient = window.supabase && SUPABASE_PROJECT_URL && SUPABASE_PUBLISHABLE_KEY
-  ? window.supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_PUBLISHABLE_KEY)
+  ? window.supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}})
   : null;
 
 const loginCard = document.getElementById('login-card');
@@ -315,12 +315,16 @@ async function init(){
   renderGalleryReactionIconEditor(DEFAULT_GALLERY_REACTION_ICONS);
   if (supabaseClient) {
     try {
-      await supabaseClient.auth.signOut();
+      const legacyKey = 'sb-' + new URL(SUPABASE_PROJECT_URL).hostname.split('.')[0] + '-auth-token';
+      localStorage.removeItem(legacyKey);
     } catch (_error) {
-      // Ignore sign-out errors on load.
+      // Storage may be unavailable; the new session stays in memory.
     }
   }
   showLogin();
+  if (supabaseClient) supabaseClient.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT') showLogin();
+  });
 }
 
 function populateGalleryPhotoStemOptions(stems = SUPABASE_GALLERY_FILE_STEMS){
@@ -399,9 +403,17 @@ async function login(){
     showLoginError('Enter the administrator email and its Supabase password.');
     return;
   }
+  if (email !== ADMIN_EMAIL.toLowerCase()) {
+    showLoginError('Check the administrator email and password.');
+    return;
+  }
   try {
     const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
     if (error) throw error;
+    if (!data?.session || data.user?.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      await supabaseClient.auth.signOut({scope:'local'});
+      throw new Error('Administrator sign-in required.');
+    }
     passwordInput.value = '';
     setPasswordVisibility(false);
     loginError.style.display = 'none';
@@ -414,7 +426,7 @@ async function login(){
 async function logout(){
   if (supabaseClient) {
     try {
-      await supabaseClient.auth.signOut();
+      await supabaseClient.auth.signOut({scope:'local'});
     } catch (_error) {
       // Ignore sign-out errors and continue.
     }

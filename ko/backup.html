@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>개인 기록 백업 및 복원 | LifeMoment</title><style>:root{color-scheme:light;--teal:#21675e;--ink:#183e36;--line:#d5ddd5}*{box-sizing:border-box}body{margin:0;background:#f8f5ec;color:var(--ink);font:18px/1.65 system-ui,sans-serif}header,main{max-width:780px;margin:auto;padding:22px}header{border-bottom:1px solid var(--line)}h1{font: bold clamp(1.7rem,5vw,2.3rem)/1.25 Georgia,serif;margin:12px 0}h2{font-size:1.35rem;margin:0 0 12px}a{color:var(--teal);text-underline-offset:3px}nav{display:flex;gap:18px;flex-wrap:wrap}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}p{margin:8px 0 14px}label{display:block;font-weight:600;margin-top:12px}input:not([type=checkbox]){display:block;max-width:100%;width:100%;font:inherit;color:var(--ink);border:1px solid #aabbb3;border-radius:8px;padding:10px;background:#fff}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:var(--teal)}button{font:inherit;font-weight:600;background:var(--teal);color:white;border:1px solid var(--teal);border-radius:8px;padding:10px 14px;margin:12px 8px 0 0;cursor:pointer}button.secondary{color:var(--teal);background:#fff}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b4863e;outline-offset:3px}small{display:block}ul{padding-left:24px}#backup-status{border-left:4px solid var(--teal);padding:12px;background:#eaf1eb;overflow-wrap:anywhere}#backup-status.error{border-color:#9f382c;background:#fef1ed}[hidden]{display:none!important}.note{font-size:.92em;color:#425a4e}</style><script defer src="/assets/js/private-backup.js?v=309"></script></head>
+<body><header><nav><a href="/ko/">홈페이지</a><a href="/ko/sanctuary.html">영혼의 안식처</a><a href="/backup.html">English</a></nav><h1>개인 기록 백업 및 복원</h1>
+<p>저장한 개인 기록을 내 기기에 보관하세요. 서버 전송이나 추가 서비스, 계정이 필요하지 않습니다.</p></header>
+<main><noscript>JavaScript가 필요합니다.</noscript>
+<section><h2>이 브라우저에 저장된 기록</h2><ul id="backup-current"></ul><p id="backup-empty" hidden>아직 지원되는 저장 기록이 없습니다.</p><p class="note">위에 표시된 저장 기록만 포함됩니다. 작성 중인 내용은 먼저 저장하세요. 서버 통계 및 로그인 정보는 포함하지 않습니다.</p></section>
+<section><h2>암호화 백업 만들기</h2>
+<p>12자 이상의 강력하고 고유한 비밀번호를 사용하세요. 비밀번호는 별도로 보관하세요. 분실 시 복구할 수 없습니다.</p>
+<label for="backup-password">백업 비밀번호</label><input id="backup-password" type="password" minlength="12" maxlength="256" autocomplete="new-password">
+<label for="backup-repeat">비밀번호 확인</label><input id="backup-repeat" type="password" minlength="12" maxlength="256" autocomplete="new-password">
+<button id="backup-download" type="button">암호화 백업 다운로드</button></section>
+<section><h2>백업 파일로 복원</h2>
+<p>현재 기록을 먼저 백업하세요. 복원 전 다른 LifeMoment 탭을 닫으세요. 파일에 포함된 기록 종류만 덮어씁니다.</p>
+<label for="backup-file">백업 파일 (.lmbackup)</label><input id="backup-file" type="file" accept=".lmbackup,application/json">
+<label for="restore-password">백업 비밀번호</label><input id="restore-password" type="password" maxlength="256" autocomplete="off">
+<button id="backup-preview" type="button">검증 및 미리보기</button>
+<div id="backup-preview-box" hidden><h3>검증된 백업</h3><p><span id="backup-date"></span></p><ul id="backup-incoming"></ul>
+<label><input id="backup-confirm" type="checkbox"> 포함된 기록 종류가 덮어써지는 데 동의합니다.</label>
+<button id="backup-apply" type="button" disabled>기록 복원</button><button id="backup-cancel" type="button" class="secondary">취소</button></div></section>
+<p id="backup-status" role="status" aria-live="polite">준비되었습니다.</p>
+<section><h2>개인정보 및 저장 안내</h2><p>다운로드 파일은 암호화되지만 기존 브라우저 기록 자체는 암호화되지 않습니다. 동일 브라우저 프로필을 사용하는 사람은 기록을 읽을 수 있습니다. 브라우저 데이터를 지우면 기록이 사라질 수 있습니다. 기존 기록을 백업하려면 같은 브라우저 프로필에서 공식 HTTPS 홈페이지를 이용하세요. 별도 기기에 백업 파일을 보관하세요.</p><a href="/ko/privacy.html">개인정보 안내</a></section></main></body></html>
