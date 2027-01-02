@@ -1,4 +1,3 @@
-﻿const ADMIN_PASSWORD = 'TeaPark2026';
 const ADMIN_SESSION_KEY = 'lifeword.galleryAdmin.auth';
 const STORAGE_GALLERY = 'lifeword.travelGallery.v2';
 const STORAGE_LIVING = 'lifeword.livingWord.v1';
@@ -308,6 +307,53 @@ if (livingSummaryInput) livingSummaryInput.addEventListener('input', updateLivin
 document.getElementById('living-clear-button').addEventListener('click', clearLivingForm);
 document.getElementById('living-media').addEventListener('change', handleLivingMedia);
 
+let siteFeedbackSequence=0, siteFeedbackPage=0;
+const siteFeedbackMenuNames={"none": "Select a menu (optional) · 메뉴 선택 (선택 사항)", "bible_search": "Bible Search · 성경 말씀 찾기", "topics": "Topics · 주제", "daily_scripture": "Daily Scripture · 매일 묵상 말씀", "emotions": "Emotions · 감정", "situations": "Situations · 상황", "prayer": "Prayer · 기도", "comfort": "Comfort · 위로", "devotion": "Devotion · 묵상", "bible_study": "Bible Study · 성경 연구", "bible_reading": "Bible Reading · 성경 읽기", "bible_history": "Bible History & Study Atlas · 성경 역사와 지도", "bible_learning": "Bible Learning & Quiz · 성경 학습 및 퀴즈", "sanctuary": "Spiritual Sanctuary · 영혼의 안식처", "spiritual_growth": "Personal Spiritual Growth · 개인 신앙 성장", "hymns": "Hymn Library · 찬송가 자료실", "missions": "Missions · 선교", "other": "Other · 기타"};
+const siteFeedbackKinds={general:'General · 일반',suggestion:'Suggestion · 개선',error:'Error · 오류'};
+function sf(id){return document.getElementById('site-feedback-'+id)}
+function clearSiteFeedback(){
+  siteFeedbackSequence++;siteFeedbackPage=0;
+  ['summary','menus','status','list'].forEach(id=>sf(id)?.replaceChildren());
+  ['prev','next'].forEach(id=>{if(sf(id))sf(id).disabled=true});
+}
+async function renderSiteFeedback(){
+  if(!sf('summary')||!supabaseClient||dashboard.style.display==='none')return;
+  const seq=++siteFeedbackSequence,page=siteFeedbackPage,size=25;
+  const current=()=>seq===siteFeedbackSequence&&dashboard.style.display!=='none';
+  sf('status').textContent='Loading · 불러오는 중…';
+  sf('prev').disabled=sf('next').disabled=true;
+  sf('summary').replaceChildren();sf('menus').replaceChildren();sf('list').replaceChildren();
+  try{
+    const {data:sessionData,error:authError}=await supabaseClient.auth.getSession();
+    if(authError||sessionData?.session?.user?.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase())throw new Error('auth');
+    if(!current())return;
+    let query=supabaseClient.from('lifemoment_site_feedback').select('id,created_at,language,rating,menu_key,kind,message',{count:'exact'});
+    if(sf('language').value)query=query.eq('language',sf('language').value);
+    if(sf('kind').value)query=query.eq('kind',sf('kind').value);
+    query=query.order('created_at',{ascending:false}).order('id',{ascending:false}).range(page*size,page*size+size-1);
+    const [summary,result]=await Promise.all([supabaseClient.rpc('lifemoment_feedback_summary'),query]);
+    if(!current())return;
+    if(summary.error||result.error||!summary.data)throw new Error('records');
+    const d=summary.data;
+    sf('summary').textContent='All recorded · 전체 '+d.total+' | Rated · 평가 '+d.rated+' | Average · 평균 '+(d.average==null?'—':Number(d.average).toFixed(2)+'/5')+' | EN '+d.en+' / KR '+d.ko+' | Suggestions · 개선 '+d.suggestions+' | Errors · 오류 '+d.errors;
+    const heading=document.createElement('strong');heading.textContent='Most helpful menus · 도움이 된 메뉴';sf('menus').append(heading);
+    const ul=document.createElement('ul');for(const m of d.menus||[]){const li=document.createElement('li');li.textContent=(siteFeedbackMenuNames[m.menu]||m.menu)+': '+m.count;ul.append(li)}if(!ul.children.length){const li=document.createElement('li');li.textContent='No menu selections · 선택 기록 없음';ul.append(li)}sf('menus').append(ul);
+    const rows=result.data||[],total=result.count||0;
+    if(!rows.length&&page>0){siteFeedbackPage=0;return renderSiteFeedback()}
+    sf('status').textContent=total?' '+(page*size+1)+'–'+(page*size+rows.length)+' / '+total:'No feedback · 의견 없음';
+    for(const r of rows){
+      const item=document.createElement('article');item.style.cssText='padding:12px;margin:8px 0;border:1px solid #ccd8cf;border-radius:8px;overflow-wrap:anywhere';
+      const meta=document.createElement('strong');meta.textContent=new Date(r.created_at).toLocaleString()+' · '+(r.language==='ko'?'KR':'EN')+' · '+(siteFeedbackKinds[r.kind]||r.kind)+' · '+(r.rating==null?'—':r.rating+'/5');
+      const menu=document.createElement('div');menu.textContent=r.menu_key==='none'?'':siteFeedbackMenuNames[r.menu_key]||r.menu_key;
+      const msg=document.createElement('p');msg.style.whiteSpace='pre-wrap';msg.textContent=r.message||'—';item.append(meta,menu,msg);sf('list').append(item);
+    }
+    sf('prev').disabled=page===0;sf('next').disabled=(page+1)*size>=total;
+  }catch(_){if(current())sf('status').textContent='Feedback unavailable. Run Phase 16 SQL or sign in again. · 의견을 불러올 수 없습니다. Phase 16 SQL 실행 또는 재로그인해 주세요.'}
+}
+['language','kind'].forEach(id=>sf(id)?.addEventListener('change',()=>{siteFeedbackPage=0;renderSiteFeedback()}));
+sf('refresh')?.addEventListener('click',()=>{siteFeedbackPage=0;renderSiteFeedback()});
+sf('prev')?.addEventListener('click',()=>{siteFeedbackPage=Math.max(0,siteFeedbackPage-1);renderSiteFeedback()});
+sf('next')?.addEventListener('click',()=>{siteFeedbackPage++;renderSiteFeedback()});
 init();
 
 async function init(){
@@ -437,6 +483,7 @@ async function logout(){
 }
 
 function showLogin(){
+  clearSiteFeedback();
   ++visitRenderSequence;
   clearMenuVisitStats();
   ['homepage-visits-list','homepage-visits-summary','phase11-home-overview','daily-visits-chart','monthly-visits-chart','yearly-visits-chart'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
@@ -448,6 +495,7 @@ function showDashboard(){
   loginCard.style.display = 'none';
   dashboard.style.display = 'block';
   loginError.style.display = 'none';
+  renderSiteFeedback();
   refreshData();
 }
 

@@ -225,7 +225,18 @@
         <p class="admin-session">Counts start after the new logging feature is activated. A browser session is not a unique person. Spiritual Sanctuary and Personal Spiritual Growth count entry-link clicks only; daily Scripture counts manually opened popups. · 새 기능 활성화 이후부터 집계합니다. 세션은 실제 사람 수와 다릅니다. 영혼의 안식처와 개인 신앙 성장 센터는 진입 링크 클릭, 매일 묵상은 직접 열기만 집계합니다. 개인 일기는 포함하지 않습니다.</p>
       </div>
 
-      <section class="admin-card admin-panel" style="margin-bottom:24px"><h2>Maintenance &amp; backup · 유지 관리 및 백업</h2>
+      <section class="admin-card admin-panel" style="margin-bottom:24px" id="site-feedback-panel">
+<h2>Visitor Feedback · 방문자 의견</h2>
+<p>Private submissions · 비공개 의견 (공개 방명록 아님)</p>
+<button type="button" id="site-feedback-refresh">Refresh · 새로고침</button>
+<p id="site-feedback-summary" aria-live="polite"></p><div id="site-feedback-menus"></div>
+<h3>Recent feedback · 최근 의견</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label>Language · 언어 <select id="site-feedback-language"><option value="">All · 전체</option><option value="en">EN</option><option value="ko">KR</option></select></label>
+<label>Type · 유형 <select id="site-feedback-kind"><option value="">All · 전체</option><option value="general">General · 일반</option><option value="suggestion">Suggestion · 개선</option><option value="error">Error · 오류</option></select></label>
+</div><p id="site-feedback-status" role="status"></p><div id="site-feedback-list"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="site-feedback-prev" disabled>Previous · 이전</button><button type="button" id="site-feedback-next" disabled>Next · 다음</button></div></section>
+<section class="admin-card admin-panel" style="margin-bottom:24px"><h2>Maintenance &amp; backup · 유지 관리 및 백업</h2>
         <p class="admin-session">Admin sessions are held in memory. Reloading requires sign-in. · 관리자 로그인은 메모리에만 유지되며 새로고침 시 다시 로그인해야 합니다.</p>
         <p>Save the menu statistics CSV above with All recorded selected. · 위 메뉴 통계에서 전체 기록을 선택하여 CSV를 저장하세요.</p>
         <p>CSV is a summary, not a database backup. Back up the database and gallery storage separately. · CSV는 요약이며 전체 DB 백업이 아닙니다. DB와 갤러리 파일은 별도로 백업하세요.</p>
@@ -369,6 +380,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/travel-admin.js?v=309"></script>
+  <script src="assets/js/travel-admin.js?v=317"></script>
 </body>
 </html>

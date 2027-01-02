@@ -28,6 +28,7 @@
   const isLocal = u => u.origin === location.origin || localHosts.has(u.hostname);
   function safe(raw) {
     try { const u = new URL(raw,location.href);
+      if(u.origin===location.origin && ['/feedback.html','/ko/feedback.html'].includes(u.pathname) && !u.search && !u.hash)return u;
       if(u.origin===location.origin && (u.pathname==='/hymn-library.html'||u.pathname==='/reading-plans.html') && /^\?lang=(en|ko)$/.test(u.search) && !u.hash)return u;
       if(u.origin===location.origin && (u.pathname==='/bible-study.html'||u.pathname==='/ko/bible-study.html') && u.hash==='#reference-search' && u.searchParams.get('frame')==='study' && [...u.searchParams.keys()].length===2 && /^[A-Za-z0-9 :–-]{1,100}$/.test(u.searchParams.get('ref')||''))return u;
       if(u.origin===location.origin && u.pathname==='/mission-center.html' && /^\?lang=(en|ko)(&tab=(gospel|prepare|talk|follow|training|report|resources))?$/.test(u.search) && !u.hash)return u;
@@ -44,6 +45,7 @@
     if (!u) return null;
     if(recording)return {url:u.href,mode:'external',recording:true};
     const host=u.hostname;
+    if(u.origin===location.origin&&['/feedback.html','/ko/feedback.html'].includes(u.pathname))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
     if(u.origin===location.origin&&(u.pathname==='/hymn-library.html'||u.pathname==='/reading-plans.html'))return {url:u.href,src:u.href,mode:'frame',localLibrary:true};
     if(u.origin===location.origin&&u.pathname==='/mission-center.html')return {url:u.href,src:u.href,mode:'frame',localLibrary:true,mission:true};
     if(u.origin===location.origin&&u.pathname==='/missions-outreach-map.html')return {url:u.href,src:u.href,mode:'frame',localLibrary:true,outreachMap:true};
@@ -198,5 +200,8 @@
   document.addEventListener('click',handle,true);
   document.addEventListener('auxclick',handle,true);
   document.addEventListener('lifeword:languagechange',()=>{if(dialog?.open&&stack.length)render(stack[stack.length-1]);});
+  function updateFeedbackLink(){const ko=lang()==='ko';document.querySelectorAll('[data-lm-feedback-entry]').forEach(a=>{a.href=ko?'/ko/feedback.html':'/feedback.html';a.textContent=ko?'의견 보내기':'Feedback';});}
+  window.addEventListener('lifeword:languagechange',updateFeedbackLink);
+  updateFeedbackLink();
   window.LifeMomentExternal={open,openHere};
 })();
