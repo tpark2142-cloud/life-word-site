@@ -1,6 +1,6 @@
-const CACHE = 'lifemoment-static-v317';
+const CACHE = 'lifemoment-static-v319';
 const PRECACHE = [
-    './feedback.html', './ko/feedback.html', './assets/js/site-feedback.js?v=317', './assets/js/external-resources.js?v=317',
+    './feedback.html', './ko/feedback.html', './assets/js/site-feedback.js?v=317', './assets/js/external-resources.js?v=317', './assets/js/external-resources.js?v=318',
     "./backup.html", "./ko/backup.html", "./assets/js/private-backup.js?v=309",
     './hymn-library.html', './ko/hymn-library.html', './reading-plans.html', './ko/reading-plans.html', './bible-history.html', './ko/bible-history.html', './bible-learning.html', './ko/bible-learning.html', './spiritual-growth.html', './ko/spiritual-growth.html', './mission-center.html', './ko/mission-center.html',
       './',

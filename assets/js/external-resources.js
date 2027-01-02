@@ -64,6 +64,8 @@
       if (/^[A-Za-z0-9_-]{11}$/.test(id||'')) return {url:u.href,src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0',mode:'frame',video:true};
       return {url:u.href,mode:'external'};
     }
+    // Owner-provided New Year share links only. Try the viewer; the official-link fallback stays available.
+    if(["https://muse.ai/s/new-year-greeting-card-x0xm7nrqdxqnxyxd/WyB5wdL4w_It5HSYjbkvwzc9fkkE2i8MAz_qnWJDPH8", "https://muse.ai/s/sinnyeon-insa-yeonhajang-ixo7mxtxfx0xrymxe/yNuD_maYVqPYpZGYsWNBJnf94ihnbc-hdYX0UyT_Voc"].includes(u.href))return {url:u.href,src:u.href,mode:'frame'};
     if (restricted.has(host)) return {url:u.href,mode:'external'};
     if (allowed.has(host)) return {url:u.href,src:u.href,mode:'frame'};
     return {url:u.href,src:u.href,mode:'unknown'};
