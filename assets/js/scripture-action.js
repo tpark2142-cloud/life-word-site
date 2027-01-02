@@ -46,16 +46,17 @@ const actions={
 };
 const data=window.LifeMomentSanctuaryDaily;
 const byRef=new Map();
-function norm(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/[–—−]/g,'-').replace(/[^a-z0-9가-힣:~-]/g,'').replace(/~/g,'-');}
+function norm(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\([^)]*\)/g,'').replace(/(\d)\s*(?:장|편)\s*(?=\d)/g,'$1:').replace(/(\d)\s*[장절편]/g,'$1').replace(/[–—−]/g,'-').replace(/[^a-z0-9가-힣:~-]/g,'').replace(/~/g,'-');}
 function base(s){return norm(s).replace(/[-]\d+$/,'');}
 for(const r of data?.entries||[]){for(const ref of r.slice(0,2)){const k=norm(ref);if(!byRef.has(k))byRef.set(k,r[2]);if(!byRef.has(base(ref)))byRef.set(base(ref),r[2]);}}
 const themeAliases=new Map();
 for(const [name,t] of Object.entries(data?.themes||{})){themeAliases.set(norm(name),name);themeAliases.set(norm(t[0]),name);}
+for(const [alias,key] of Object.entries({'Sorrow':'Sorrow & Grief','슬픔':'Sorrow & Grief','Anxiety':'Anxiety & Worry','불안':'Anxiety & Worry','Guilt':'Guilt & Regret','Love':'Love & Compassion','사랑':'Love & Compassion'}))themeAliases.set(norm(alias),key);
 const fallback=['Identify one way this passage can shape your next decision, and carry it out today.','이 말씀이 다음 선택에 어떤 영향을 주어야 하는지 한 가지를 정하고 오늘 실천하세요.'];
 window.LifeMomentScriptureAction={
   action(refs,theme,isKo){
-    let key=themeAliases.get(norm(theme));
-    if(!key){for(const ref of refs){key=byRef.get(norm(ref))||byRef.get(base(ref));if(key)break;}}
+    let key=themeAliases.get(norm(theme))||Object.keys(actions).find(x=>norm(x)===norm(theme));
+    if(!key){for(const ref of refs){const parsed=window.LifeMomentStudy?.parse(ref);const canonical=parsed?window.LifeMomentStudy.format(parsed):ref;key=byRef.get(norm(canonical))||byRef.get(base(canonical))||byRef.get(norm(ref))||byRef.get(base(ref));if(key)break;}}
     return (actions[key]||fallback)[isKo?1:0];
   }, themes:Object.keys(actions)
 };

@@ -20,11 +20,12 @@
     return true;
   }
   const clean = text => text.replace(/\s+/g,' ').trim();
-  function readNodes(root, selector) {
-    return Array.from(root.querySelectorAll(selector)).filter(el => visible(el)&&isCurrent(el)).map(el => {
+  function readNodes(root, selector, sourceReference=false) {
+    const nodes=Array.from(root.querySelectorAll(selector)).filter(el => visible(el)&&isCurrent(el));
+    return nodes.filter(el=>!nodes.some(other=>other!==el&&el.contains(other))).map(el => {
       // Never read input values, editable text, or the other language's hidden content.
       if (el.closest('textarea,input,[contenteditable="true"]')) return '';
-      return clean(el.innerText || el.textContent || '');
+      return clean(sourceReference ? originalReference(el) : el.innerText || el.textContent || '');
     }).filter(Boolean);
   }
   const tabbedVerseSelector = '.dv-content p, .dv-content blockquote, .dv-content cite, .dv-content cite [data-faith-lang], .dv-content > span';
@@ -55,23 +56,27 @@
       const ref=root.dataset.scriptureReference;
       return [...body, ...(ref?[ref]:[])].join('\n');
     }
-    if (selector === '__day') return readNodes(document, '#day-verse, #day-ref, #day-note').join('\n');
+    if (selector === '__day') return [...readNodes(document,'#day-verse'),...readNodes(document,'#day-ref'),...readNodes(document,'#day-note')].join('\n');
     if (selector === '__reading') return [...readNodes(document, '#reading-body'), ...readNodes(document, '#reading-ref')].join('\n');
-    if (selector === '__sanctuary') return readNodes(document, '#verse, #reference, #reflection-note, #reflection, #daily-prayer').join('\n');
+    if (selector === '__sanctuary') return [...readNodes(document,'#verse'),...readNodes(document,'#reference'),...readNodes(document,'#reflection-note, #reflection, #daily-prayer')].join('\n');
+    if(root.matches('.ec')&&root.dataset.scriptureReference)return [...readNodes(root,'.ec-hint'),root.dataset.scriptureReference].join('\n');
     return readNodes(root, selector).join('\n');
   }
   function references(group){
     const {root,selector}=group;
-    if(selector==='__day')return readNodes(document,'#day-ref');
-    if(selector==='__reading')return readNodes(document,'#reading-ref');
-    if(selector==='__sanctuary')return readNodes(document,'#reference');
+    if(root.dataset.scriptureReference)return [root.dataset.scriptureReference];
+    if(selector==='__day')return readNodes(document,'#day-ref',true);
+    if(selector==='__reading')return readNodes(document,'#reading-ref',true);
+    if(selector==='__sanctuary')return readNodes(document,'#reference',true);
     if(selector==='__self')return root.dataset.scriptureReference?[root.dataset.scriptureReference]:(root.innerText||root.textContent||'').split(/\n|\s+[—–]\s+/).map(clean);
-    return readNodes(root,'cite [data-faith-lang], cite, .dv-content > span, .ref, .sc-ref, .s-memory-ref, .promise-ref, .votd-ref, .sb-footer-ref, .ec-refs, #drp-reference, #page-memory-ref').flatMap(s=>s.split('·').map(clean));
+    return readNodes(root,'cite [data-faith-lang], cite, .dv-content > span, .ref, .sc-ref, .s-memory-ref, .promise-ref, .votd-ref, .sb-footer-ref, .ec-refs, #drp-reference, #page-memory-ref',true).flatMap(s=>s.split('·').map(clean));
   }
   function themeFor(g){
     if(g.selector==='__sanctuary')return document.getElementById('daily-theme')?.textContent||'';
     if(g.root.matches('.drp-body,.votd-inner'))return document.getElementById('drp-theme')?.textContent||'';
     if(g.root.matches('.ec'))return g.root.querySelector('h3')?.textContent||'';
+    const explicitTheme=g.root.closest('[data-scripture-theme]')?.dataset.scriptureTheme;
+    if(explicitTheme)return explicitTheme;
     const topic=g.root.closest('.topic-item')?.querySelector('.topic-btn');
     if(topic?.dataset.scriptureTheme)return topic.dataset.scriptureTheme;
     if(g.root.closest('.prayer-banner,.lords-prayer'))return 'Prayer';
@@ -319,7 +324,7 @@
 
   // Translation names are display metadata, never part of the spoken Scripture.
   // Remove only recognized version labels; leave the actual text, reference and visible HTML intact.
-  const versionName = '(?:(?:기존\\s*사이트\\s*)?(?:한글|한국어|영어)?\\s*(?:KJV|NKJV|ESV|NIV|NASB(?:1995|2020)?|KLB|KRV|KNT|NLT|NRSV(?:UE)?|RSV|ASV|WEB|CSB|HCSB|AMP|NET|CEV|GNT|King\\s+James(?:\\s+Version)?|New\\s+King\\s+James\\s+Version|English\\s+Standard\\s+Version|New\\s+International\\s+Version|킹\\s*제임스(?:\\s*(?:성경|역본))?|개역개정|개역한글|현대인의\\s*성경|새번역|공동번역|이에스브이|케이제이브이)(?:\\s*(?:번역본?|역본|translation|version))?(?:\\s*[;；]\\s*(?:selected\\s+passages?|excerpts?|발췌(?:\\s*포함)?))?)';
+  const versionName = '(?:(?:기존\\s*사이트\\s*)?(?:한글|한국어|영어)?\\s*(?:KJV|NKJV|ESV|NIV|NASB(?:1995|2020)?|KLB|KRV|KNT|NLT|NRSV(?:UE)?|RSV|ASV|WEB|CSB|HCSB|AMP|NET|CEV|GNT|King\\s+James(?:\\s+Version)?|New\\s+King\\s+James\\s+Version|English\\s+Standard\\s+Version|New\\s+International\\s+Version|킹\\s*제임스(?:\\s*(?:성경|역본))?|개역개정|개역한글|현대인의\\s*성경|새번역|공동번역|이에스브이|케이제이브이)(?:\\s*(?:참고(?:\\s*번역)?|번역본?|역본|translation|version))?(?:\\s*[;；]\\s*(?:selected\\s+passages?|excerpts?|발췌(?:\\s*포함)?))?)';
   const versionTag = new RegExp('\\s*[（(\\[]\\s*'+versionName+'\\s*[）)\\]]','gi');
   const versionOnly = new RegExp('^\\s*'+versionName+'\\s*[.。]?\\s*$','i');
   const versionTail = new RegExp('(?:\\s+|\\s*[·,;–—]\\s*)'+versionName+'\\s*[.。]?\\s*$','i');
@@ -338,7 +343,7 @@
     return String(text).split('\n').map(line => {
       line=stripTranslationLabels(line);
       if (!line) return '';
-      if (lang !== 'ko' && !/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(line)) return englishSpeechText(line);
+      if (lang !== 'ko') return englishSpeechText(line);
       const safeLine = line.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'')
         .replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10));
       return koreanSpeechText(safeLine);
@@ -448,7 +453,7 @@
     if (!a || a.paused) return;
     if (a.index >= a.chunks.length) { stop('ended'); return; }
     const token = ++generation;
-    const value = prepareSpeechText(a.chunks[a.index], a.lang);
+    const value = a.chunks[a.index]; // Already normalized once before segmenting.
     const utterance = new SpeechSynthesisUtterance(value);
     // Some Korean passages intentionally contain untranslated English.
     const hasKorean = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(value);
@@ -461,7 +466,7 @@
     a.utterance = utterance;
     clearTimeout(a.timer);
     a.timer = setTimeout(() => { if (active === a && token === generation) stop('error'); }, 25000);
-    utterance.onstart = () => { if (active === a && token === generation) { clearTimeout(a.timer); paint(a.group,'playing'); } };
+    utterance.onstart = () => { if (active === a && token === generation) { clearTimeout(a.timer); a.timer=setTimeout(()=>{if(active===a&&token===generation)stop('error');},60000); paint(a.group,'playing'); } };
     utterance.onend = () => { if (active === a && token === generation && !a.paused) { clearTimeout(a.timer); a.index++; speak(); } };
     utterance.onerror = () => { if (active === a && token === generation) stop('error'); };
     try { synth.speak(utterance); } catch (_) { stop('error'); }
@@ -526,10 +531,21 @@
     else root.append(bar);
     updateAction(g);updateFavorite(g);paint(g);
   }
+  function labelVersionTabs(){
+    const ko=language()==='ko';
+    document.querySelectorAll('.dv-tabs').forEach(tabs=>{
+      const buttons=tabs.querySelectorAll('.dv-tab');
+      if(buttons.length!==2)return;
+      const names=ko?['킹 제임스 참고','ESV 참고']:['KJV','ESV'];
+      const tip=ko?'LifeMoment 한글 참고 번역입니다. 공인 한국어 성경 번역본으로 확인된 본문은 아닙니다.':'LifeMoment Scripture selection; may be an excerpt.';
+      buttons.forEach((button,i)=>{if(button.textContent!==names[i])button.textContent=names[i];if(button.title!==tip)button.title=tip;});
+    });
+  }
   let lastLanguage = language();
   function scan() {
     pending=false;
     localizeReferenceLabels();
+    labelVersionTabs();
     const lang=language();
     if (active && (lang!==lastLanguage || !visible(active.group.root))) stop();
     for (const [root,g] of groups) {

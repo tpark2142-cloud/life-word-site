@@ -62,6 +62,9 @@ function refreshEmotionCardsForLanguage(){
     if(title)title.textContent=item.title;
     if(hint){
       const verse=EMOTIONS[name]?.verses?.find(v=>v.r===previewRefs[name]);
+      if(verse){card.dataset.scriptureReference=verse.r;card.dataset.scriptureTheme=name;}
+      const citation=card.querySelector('.ec-refs');
+      if(verse&&citation)citation.textContent=lang==='ko'?formatVerseRefForLanguage(verse.r,lang):verse.r;
       const text=verse?(lang==='ko'?getKoreanEsvText(verse.r,verse.esv):verse.esv):'';
       hint.textContent=text?'“'+text+'”':item.hint;
     }
@@ -75,6 +78,13 @@ function refreshEmotionCardsForLanguage(){
   if(intro)intro.textContent=lang==='ko'?'아래 감정을 선택하면 그 마음에 직접 말해 주는 성경구절을 볼 수 있습니다.':'Click any emotion below — and see the actual Bible verses that speak directly to that feeling.';
 }
 const KOREAN_VERSE_BY_REF = {
+  // Phase 13: Korean reference renderings (not an official Korean Bible edition).
+  "Philippians 4:6-7": "아무것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희의 구하는 것들을 감사함으로 하나님께 알려지게 하라. 그리하면 모든 지각을 초월하시는 하나님의 평강이 그리스도 예수 안에서 너희의 마음과 생각을 지키시리라.",
+  "Psalm 90:1": "주여, 주는 대대에 우리의 거처가 되셨나이다.",
+  "1 Thessalonians 4:16": "주께서 친히 호령과 천사장의 음성과 하나님의 나팔 소리와 함께 하늘로부터 내려오시리니 그리스도 안에서 죽은 자들이 먼저 일어나고.",
+  "Psalm 31:5": "내가 내 영을 주의 손에 부탁하나이다. 오 주 진리의 하나님이여, 주께서 나를 구속하셨나이다.",
+  "Matthew 6:9-13": "하늘에 계신 우리 아버지여, 아버지의 이름이 거룩히 여김을 받으시오며, 아버지의 왕국이 오게 하시며, 아버지의 뜻이 하늘에서 이루어진 것같이 땅에서도 이루어지이다. 오늘 우리에게 일용할 양식을 주시옵고, 우리가 우리에게 빚진 자들을 용서하는 것같이 우리의 빚진 것들도 용서해 주시옵소서. 우리를 시험에 들게 하지 마시옵고, 악에서 구하여 주시옵소서.",
+
   'Philippians 4:13': '내게 능력 주시는 그리스도를 통하여 내가 모든 것을 할 수 있느니라.',
   'Philippians 4:4': '주 안에서 항상 기뻐하라. 내가 다시 말하노니 기뻐하라.',
   'Psalm 16:11': '주께서 내게 생명의 길을 보여 주시리니 주의 면전에는 충만한 기쁨이 있고 주의 오른편에는 즐거움이 영원무궁토록 있나이다.',
@@ -475,6 +485,20 @@ const KOREAN_VERSE_BY_REF = {
 };
 
 const KOREAN_ESV_BY_REF = {
+  // Phase 13: Korean reference renderings (not an official Korean Bible edition).
+  "Philippians 4:6-7": "아무것도 염려하지 말고, 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라. 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라.",
+  "Psalm 90:1": "주여, 주는 대대에 우리의 거처가 되셨나이다.",
+  "1 Thessalonians 4:16": "주께서 호령과 천사장의 음성과 하나님의 나팔 소리와 함께 하늘로부터 친히 내려오시리니, 그리스도 안에서 죽은 자들이 먼저 일어나고.",
+  "Psalm 31:5": "내 영을 주의 손에 부탁하나이다. 진실하신 하나님 여호와여, 주께서 나를 구속하셨나이다.",
+  "Matthew 6:9-13": "하늘에 계신 우리 아버지여, 이름이 거룩히 여김을 받으시오며, 나라가 임하시오며, 뜻이 하늘에서 이루어진 것같이 땅에서도 이루어지이다. 오늘 우리에게 일용할 양식을 주시옵고, 우리가 우리에게 빚진 자를 용서한 것같이 우리 빚을 용서하여 주시옵고, 우리를 시험에 들게 하지 마시옵고, 악에서 구하여 주시옵소서.",
+  "James 1:2": "나의 형제자매 여러분, 여러 가지 시련을 만날 때 온전히 기쁘게 여기십시오.",
+  "Psalm 37:24": "그가 비틀거리더라도 넘어지지 않을 것이니, 주께서 손으로 그를 붙들어 주시기 때문입니다.",
+  "Psalm 23:1": "주님은 나의 목자시니, 내게 부족함이 없을 것입니다.",
+  "James 1:22": "말씀을 듣기만 하여 자신을 속이지 말고 말씀을 실천하는 사람이 되십시오.",
+  "1 Peter 1:15": "여러분을 부르신 분이 거룩하신 것처럼 여러분도 모든 행실에서 거룩하십시오.",
+  "Romans 12:2": "이 세상을 본받지 말고 마음을 새롭게 하여 변화되십시오.",
+  "Hebrews 12:14": "모든 사람과 화평을 이루며 거룩함을 추구하십시오. 거룩함이 없이는 아무도 주님을 뵙지 못할 것입니다.",
+
   'Psalm 16:11': '주께서 생명의 길을 내게 알려 주시니 주의 앞에는 충만한 기쁨이 있고 주의 오른편에는 영원한 즐거움이 있습니다.',
   'Philippians 4:4': '주 안에서 항상 기뻐하십시오. 다시 말하겠습니다. 기뻐하십시오.',
   'John 15:11': '내가 이것을 너희에게 말한 것은 나의 기쁨이 너희 안에 있게 하고 너희의 기쁨을 충만하게 하려는 것입니다.',
@@ -873,12 +897,12 @@ function normalizeVerseRef(ref) {
 
 function getKoreanVerseText(ref, fallback) {
   const normalizedRef = normalizeVerseRef(ref);
-  return KOREAN_VERSE_BY_REF[normalizedRef] || KOREAN_VERSE_BY_REF[String(ref || '').trim()] || fallback || '';
+  return KOREAN_VERSE_BY_REF[normalizedRef] || KOREAN_VERSE_BY_REF[String(ref || '').trim()] || (/[가-힣]/.test(fallback||'')?fallback:'');
 }
 
 function getKoreanEsvText(ref, fallback) {
   const normalizedRef = normalizeVerseRef(ref);
-  return KOREAN_ESV_BY_REF[normalizedRef] || KOREAN_ESV_BY_REF[String(ref || '').trim()] || getKoreanVerseText(ref, fallback) || fallback || '';
+  return KOREAN_ESV_BY_REF[normalizedRef] || KOREAN_ESV_BY_REF[String(ref || '').trim()] || (/[가-힣]/.test(fallback||'')?fallback:'');
 }
 
 const KOREAN_BOOK_NAMES = {
@@ -1164,11 +1188,12 @@ function openEmotion(name){
   document.getElementById('m-title').textContent=localized?localized.title:name;
   document.getElementById('m-note').textContent=localized?localized.note:d.note;
   let dvIdx = 1000;
+  document.getElementById('m-verses').dataset.scriptureTheme=name;
   document.getElementById('m-verses').innerHTML=d.verses.map(v=>{
     if(v.kjv !== undefined){
       const id = 'mdv'+(++dvIdx);
-      const kjvText = lang==='ko' ? getKoreanVerseText(v.r, v.kjv) : v.kjv;
-      const esvText = lang==='ko' ? getKoreanEsvText(v.r, v.esv) : v.esv;
+      const kjvText = lang==='ko' ? (getKoreanVerseText(v.r, v.kjv)||'한글 참고 번역이 준비되지 않았습니다. 영어 페이지에서 확인하세요.') : v.kjv;
+      const esvText = lang==='ko' ? (getKoreanEsvText(v.r, v.esv)||'한글 참고 번역이 준비되지 않았습니다. 영어 페이지에서 확인하세요.') : v.esv;
       return '<div class="modal-dv dual-verse">'
         +'<div class="dv-tabs">'
         +'<button class="dv-tab active" onclick="switchTab(this,\''+id+'-kjv\')">'+getKjvLabel()+'</button>'
@@ -1922,14 +1947,14 @@ function doHeroSearch(options){
       : matched.length+' topic'+(matched.length!==1?'s':'')+' found';
     matched.forEach((t,i)=>{
       const displayTopic=getLocalizedTopicResult(t, lang);
-      const c=document.createElement('div');c.className='res-card';c.style.animationDelay=(i*.06)+'s';
+      const c=document.createElement('div');c.className='res-card';c.dataset.scriptureTheme=t.name;c.style.animationDelay=(i*.06)+'s';
       c.innerHTML='<div class="res-card-head"><h3>'+hl(displayTopic.name,words)+'</h3><span class="res-cat">'+displayTopic.cat+'</span></div>'
         +'<div class="res-card-body"><p class="res-ref-note">'+hl(displayTopic.note,words)+'</p>'
         +t.verses.map(v=>{
           if(v.kjv){
             const rid='rs'+(++_resIdx); // globally unique per search
-            const kjvText = lang==='ko' ? getKoreanVerseText(v.r, v.kjv) : v.kjv;
-            const esvText = lang==='ko' ? getKoreanEsvText(v.r, v.esv) : v.esv;
+            const kjvText = lang==='ko' ? (getKoreanVerseText(v.r, v.kjv)||'한글 참고 번역이 준비되지 않았습니다. 영어 페이지에서 확인하세요.') : v.kjv;
+            const esvText = lang==='ko' ? (getKoreanEsvText(v.r, v.esv)||'한글 참고 번역이 준비되지 않았습니다. 영어 페이지에서 확인하세요.') : v.esv;
             return '<div class="res-dual dual-verse">'
               +'<div class="dv-tabs">'
               +'<button class="dv-tab active" onclick="rTab(this)">'+getKjvLabel()+'</button>'
@@ -2282,13 +2307,14 @@ function dualVerse(kjv, esv, ref) {
   const id = 'dv' + (++dvCounter);
   const lang=typeof window.getSiteLanguage==='function'?window.getSiteLanguage():'en';
   const kjvText = lang==='ko' ? getKoreanVerseText(ref, kjv) : kjv;
+  const esvText = lang==='ko' ? getKoreanEsvText(ref, esv) : esv;
   return '<div class="dual-verse">'
     + '<div class="dv-tabs">'
     + '<button class="dv-tab active" onclick="switchTab(this,\'' + id + '-kjv\')">' + getKjvLabel() + '</button>'
     + '<button class="dv-tab" onclick="switchTab(this,\'' + id + '-esv\')">ESV</button>'
     + '</div>'
     + '<div class="dv-content active" id="' + id + '-kjv"><p>&ldquo;' + kjvText + '&rdquo;</p><cite>' + ref + '</cite></div>'
-    + '<div class="dv-content" id="' + id + '-esv"><p>&ldquo;' + esv + '&rdquo;</p><cite>' + ref + ' (ESV)</cite></div>'
+     + '<div class="dv-content" id="' + id + '-esv"><p>&ldquo;' + esvText + '&rdquo;</p><cite>' + ref + ' (ESV)</cite></div>'
     + '</div>';
 }
 function switchTab(btn, contentId) {
@@ -2385,7 +2411,7 @@ function updateStaticKjvCards(){
     if(!verseEl.dataset.kjvOriginal){
       verseEl.dataset.kjvOriginal=verseEl.textContent.trim().replace(/^["“”]+|["“”]+$/g,'');
     }
-    const nextText=lang==='ko' ? getKoreanVerseText(ref, verseEl.dataset.kjvOriginal) : verseEl.dataset.kjvOriginal;
+    const nextText=lang==='ko' ? (getKoreanVerseText(ref, verseEl.dataset.kjvOriginal)||'한글 참고 번역이 준비되지 않았습니다. 영어 페이지에서 확인하세요.') : verseEl.dataset.kjvOriginal;
     verseEl.innerHTML='&ldquo;'+escapeHtml(nextText)+'&rdquo;';
   });
 }
@@ -2404,7 +2430,7 @@ function updateStaticTopicEsvCards(){
     if(!verseEl.dataset.esvOriginal){
       verseEl.dataset.esvOriginal=verseEl.textContent.trim().replace(/^["“”]+|["“”]+$/g,'');
     }
-    const nextText=lang==='ko' ? getKoreanEsvText(ref, verseEl.dataset.esvOriginal) : verseEl.dataset.esvOriginal;
+    const nextText=lang==='ko' ? (getKoreanEsvText(ref, verseEl.dataset.esvOriginal)||'한글 참고 번역이 준비되지 않았습니다. 영어 페이지에서 확인하세요.') : verseEl.dataset.esvOriginal;
     verseEl.innerHTML='&ldquo;'+escapeHtml(nextText)+'&rdquo;';
   });
 }
