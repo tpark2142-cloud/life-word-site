@@ -11,6 +11,15 @@
     ko: {listen:'말씀 듣기', pause:'일시 정지', resume:'계속 듣기', stop:'정지', speed:'읽기 속도', playing:'낭독 중…', paused:'일시 정지됨', ready:'음성 준비 중…', ended:'낭독 완료', error:'음성을 재생할 수 없습니다. 기기의 텍스트 음성 변환 설정을 확인해 주세요.', unsupported:'이 브라우저는 음성 읽기를 지원하지 않습니다.', empty:'읽을 수 있는 말씀이 없습니다.', group:'말씀 오디오', noKoreanVoice:'한국어 음성을 찾지 못했습니다. 기기의 한국어 텍스트 음성 변환 음성을 설치하거나 설정에서 선택해 주세요.'}
   };
   const visible = el => !!(el && el.isConnected && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden], [aria-hidden="true"]') && !el.closest('details:not([open])'));
+  // Opening another dialog leaves the underlying DOM visible to geometry checks,
+  // but it is no longer the active reading surface. Never mix those two narrations.
+  function playbackVisible(el){
+    if(!visible(el))return false;
+    const native=[...document.querySelectorAll('dialog[open]')];
+    const legacy=[...document.querySelectorAll('#modal-overlay.show,#page-memory-overlay.show')];
+    const activeDialog=native.at(-1)||legacy.at(-1);
+    return !activeDialog||activeDialog.contains(el);
+  }
   function isCurrent(el){
     const localized=el.closest('[data-faith-lang]');
     if(el.matches('cite') && el.querySelector('[data-faith-lang]'))return false;
@@ -422,6 +431,7 @@
     syncAllVoices();
   }
   function previewVoice(g){
+    if(!playbackVisible(g.root))return;
     if(!supported||!chooseVoice('ko-KR')){paint(g,'noKoreanVoice');return;}
     stop();
     const text='안녕하세요. 오늘도 하나님의 말씀으로 평안한 하루를 보내세요. 로마서 8:38.';
@@ -472,7 +482,7 @@
     try { synth.speak(utterance); } catch (_) { stop('error'); }
   }
   function listen(g) {
-    if (!supported) return;
+    if (!supported||!playbackVisible(g.root)) return;
     if (active && active.group === g && active.paused && active.text === textFor(g)) {
       active.paused = false; paint(g,'ready'); speak(); return;
     }
@@ -547,7 +557,7 @@
     localizeReferenceLabels();
     labelVersionTabs();
     const lang=language();
-    if (active && (lang!==lastLanguage || !visible(active.group.root))) stop();
+    if (active && (lang!==lastLanguage || !playbackVisible(active.group.root))) stop();
     for (const [root,g] of groups) {
       if (!root.isConnected || !g.bar.isConnected) { if(active && active.group===g) stop(); groups.delete(root); }
       else {updateAction(g);updateFavorite(g);if(lang!==lastLanguage)paint(g);}

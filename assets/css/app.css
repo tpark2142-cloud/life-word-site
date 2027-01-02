@@ -1875,3 +1875,7 @@ html[lang="ko"] .faith-reading-library [data-faith-lang="ko"]{display:revert}
 html[lang="ko"] .faith-reading-library .faith-reading-title[data-faith-lang="ko"],
 html[lang="ko"] .faith-reading-library .faith-reading-subtitle[data-faith-lang="ko"]{display:block}
 html[lang="ko"] .faith-reading-library .faith-reading-actions a[data-faith-lang="ko"]{display:inline-flex}
+
+/* v315: Korean privacy link is an inline anchor, not a section or sidebar item. */
+html[lang="ko"] footer a.ko-only[href="/ko/privacy.html"]{display:inline}
+html:not([lang="ko"]) footer a.en-only[href="/privacy.html"]{display:inline}

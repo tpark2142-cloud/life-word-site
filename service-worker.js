@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v314';
+const CACHE = 'lifemoment-static-v315';
 const PRECACHE = [
     "./backup.html", "./ko/backup.html", "./assets/js/private-backup.js?v=309",
     './hymn-library.html', './ko/hymn-library.html', './reading-plans.html', './ko/reading-plans.html', './bible-history.html', './ko/bible-history.html', './bible-learning.html', './ko/bible-learning.html', './spiritual-growth.html', './ko/spiritual-growth.html', './mission-center.html', './ko/mission-center.html',
@@ -141,18 +141,41 @@ function isFreshResource(url) {
   ].includes(url.pathname));
 }
 
+// A public static page serves the same HTML for its supported query-string
+// deep links. Its scripts read the original URL (language, tab, or reference).
+// Never use this fallback for an unknown or administrator route.
+const PUBLIC_NAV=new Set(['./ko/',...CORE,...PRECACHE].map(path=>new URL(path,self.location.href).pathname).filter(path=>path==='/'||path==='/ko/'||path.endsWith('.html')));
+async function cachedResponse(request,cache,url){
+  const exact=await cache.match(request);
+  if(exact)return exact;
+  if(request.mode!=='navigate'||!PUBLIC_NAV.has(url.pathname))return undefined;
+  const clean=new URL(url.pathname,url.origin);
+  if(url.search){const plain=await cache.match(clean.href);if(plain)return plain;}
+  const equivalent={'/':'/index.html','/index.html':'/','/ko/':'/ko/index.html','/ko/index.html':'/ko/'}[url.pathname];
+  if(equivalent)return await cache.match(new URL(equivalent,url.origin).href);
+  return undefined;
+}
+function mayCache(response){
+  return response.status===200 && !/(?:^|,)\s*(?:no-store|private)(?:\s*(?:=|,|$))/i.test(response.headers.get('Cache-Control')||'');
+}
+async function saveResponse(request,response,cache){
+  try{
+    if(mayCache(response))await cache.put(request,response.clone());
+    else if(response.status===200)await cache.delete(request);
+  }catch(_){}
+}
 async function fromNetwork(request, cache, url) {
   try {
     const response = await fetch(request, {cache:'no-cache'});
     if (response.status === 200) {
-      try { await cache.put(request, response.clone()); } catch (_) {}
+      await saveResponse(request,response,cache);
       return response;
     }
     if (response.status < 500) return response;
-    const saved = await cache.match(request);
+    const saved = await cachedResponse(request,cache,url);
     return saved || response;
   } catch (error) {
-    const saved = await cache.match(request);
+    const saved = await cachedResponse(request,cache,url);
     if (saved) return saved;
     throw error;
   }
@@ -162,11 +185,11 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || request.headers.has('Range') || ['/gallery-admin.html','/assets/js/travel-admin.js'].includes(url.pathname)) return;
+  if (url.origin !== self.location.origin || request.headers.has('Range') || request.headers.has('Authorization') || request.cache==='no-store' || /(?:^|\/)gallery-admin\.html$/i.test(url.pathname) || url.pathname==='/assets/js/travel-admin.js') return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    // Fresh online Sanctuary pages, shared styles and standalone spiritual pages; cached copy when unavailable.
-    if (request.mode === 'navigate' || /\.(js|css)$/.test(url.pathname) || isFreshResource(url)) {
+    // Fresh online, with the already-cached public page available for offline deep links.
+    if (request.mode === 'navigate' || /\.(?:m?js|css)$/.test(url.pathname) || isFreshResource(url)) {
       try { return await fromNetwork(request,cache,url); } catch (error) {
         if(request.mode==='navigate') return new Response('Offline — reconnect to open this page. · 인터넷 연결 후 다시 열어주세요.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
         throw error;
@@ -174,18 +197,8 @@ self.addEventListener('fetch', event => {
     }
     const saved = await cache.match(request);
     if (saved) return saved;
-    try {
-      const response = await fetch(request);
-      if (response.status === 200) {
-        try { await cache.put(request, response.clone()); } catch (_) {}
-      }
-      return response;
-    } catch (error) {
-      if (request.mode === 'navigate') {
-        const home = await cache.match('./index.html');
-        if (home) return home;
-      }
-      throw error;
-    }
+    const response = await fetch(request);
+    await saveResponse(request,response,cache);
+    return response;
   })());
 });

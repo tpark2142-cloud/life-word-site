@@ -31,7 +31,7 @@ function drawMap(view,places,map,keyList,detail){
  // Draw even while the iframe is temporarily hidden; reflow when it becomes visible.
  const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=w*ratio;canvas.height=h*ratio;
  let ctx=null;try{ctx=canvas.getContext('2d')}catch(_){}
- if(ctx)ctx.scale(ratio,ratio);const [xmin,xmax,ymin,ymax]=view.bounds,pad=24;
+ if(ctx)ctx.scale(ratio,ratio);const [xmin,xmax,ymin,ymax]=view.bounds,pad=26;
  const pos=(lon,lat)=>[pad+(lon-xmin)/(xmax-xmin)*(w-2*pad),h-pad-(lat-ymin)/(ymax-ymin)*(h-2*pad)];
  if(ctx){
  ctx.fillStyle='#e7efdd';ctx.fillRect(0,0,w,h);
@@ -49,15 +49,15 @@ function drawMap(view,places,map,keyList,detail){
  // Relocate crowded marker labels while retaining leader lines to geographical positions.
  const used=[];map.querySelectorAll('.bh-pin').forEach(n=>n.remove());
  places.forEach((r,i)=>{const [x,y]=pos(Number(r[4]),Number(r[3]));let ax=x,ay=y;
- const fits=(a,b)=>a>13&&a<w-13&&b>13&&b<h-13&&used.every(([u,v])=>Math.hypot(u-a,v-b)>29);
- if(!fits(ax,ay)){let found=false;for(let radius=30;radius<=90&&!found;radius+=20)for(let a=0;a<8&&!found;a++){const nx=x+radius*Math.cos(a*Math.PI/4),ny=y+radius*Math.sin(a*Math.PI/4);if(fits(nx,ny)){ax=nx;ay=ny;found=true}}}
+ const fits=(a,b)=>a>=23&&a<=w-23&&b>=23&&b<=h-23&&used.every(([u,v])=>Math.hypot(u-a,v-b)>=48);
+ if(!fits(ax,ay)){let found=false;for(let radius=48;radius<=180&&!found;radius+=18)for(let a=0;a<16&&!found;a++){const nx=x+radius*Math.cos(a*Math.PI/8),ny=y+radius*Math.sin(a*Math.PI/8);if(fits(nx,ny)){ax=nx;ay=ny;found=true}}}
  used.push([ax,ay]);if(ctx){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ax,ay);ctx.strokeStyle='#5a7866';ctx.stroke();ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#315f4f';ctx.fill();}
  const pin=el('button',String(i+1),'bh-pin');pin.type='button';pin.style.left=(ax/w*100)+'%';pin.style.top=(ay/h*100)+'%';pin.title=r[ko?1:0];pin.setAttribute('aria-label',r[ko?1:0]);pin.dataset.place=r[0];pin.setAttribute('aria-pressed',String(r[0]===selected));pin.addEventListener('click',()=>choosePlace(r,detail,map,keyList));map.append(pin)
  })
 }
 function choosePlace(r,detail,map,keyList){selected=r[0];detail.replaceChildren();const a=card(r[ko?1:0]);para(a,r[ko?6:5]);a.append(refs([r[7]]));detail.append(a);for(const b of [...map.querySelectorAll('.bh-pin'),...keyList.children])b.setAttribute('aria-pressed',String(b.dataset.place===selected))}
 function renderMap(){
- const out=heading(t('Bible geography study maps','성경 지리 연구 지도'),t('Choose a region, then select a numbered marker or a place name. The diagrams plot approximate locations, with simplified water shapes and no modern borders. They are not navigation maps or exact travel routes.','지역을 선택한 뒤 번호 또는 지명을 누르세요. 대략적인 위치를 표시한 학습용 지도이며 수역을 단순화하고 현대 국경은 표시하지 않습니다. 길찾기나 정확한 이동 경로가 아닙니다.'));
+ const out=heading(t('Bible geography study maps','성경 지리 연구 지도'),t('Choose a region, then select a numbered marker or place name.','지역을 선택한 뒤 번호 또는 지명을 누르세요.'));
  const switches=el('div',undefined,'rp-plan-options');for(const [id,v] of Object.entries(mapViews)){const b=el('button',t(...v.label));b.type='button';b.setAttribute('aria-pressed',String(id===mapGroup));b.addEventListener('click',()=>{mapGroup=id;selected='';render()});switches.append(b)}out.append(switches);
  const view=mapViews[mapGroup],places=data.places.filter(r=>r[2].split(',').includes(mapGroup)),map=el('div',undefined,'bh-map'),canvas=el('canvas'),keyList=el('div',undefined,'bh-map-key'),detail=el('div',undefined,'bh-map-detail');canvas.setAttribute('aria-hidden','true');map.setAttribute('role','group');map.setAttribute('aria-label',t(...view.label));map.append(canvas);out.append(map,keyList,detail);
  places.forEach((r,i)=>{const b=el('button',(i+1)+'. '+r[ko?1:0]);b.type='button';b.dataset.place=r[0];b.addEventListener('click',()=>choosePlace(r,detail,map,keyList));keyList.append(b)});
@@ -66,7 +66,7 @@ function renderMap(){
  redrawMap=draw;draw();
  if(typeof requestAnimationFrame==='function')requestAnimationFrame(draw);
  if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(draw);resizeObserver.observe(map)}
- para(out,t('Location references: OpenBible.info Bible Geocoding (rounded coordinates; some identifications are debated).','위치 참고: OpenBible.info 성경 지명 자료 (대략적인 좌표; 일부 지명 비정에는 논의가 있습니다).'),'bh-map-caption');
+ para(out,t('Study diagram only: approximate locations, simplified coastlines, no modern borders or exact travel routes. Location references: OpenBible.info Bible Geocoding; some identifications are debated.','학습용 지도: 대략적인 위치와 단순화한 수역이며 현대 국경이나 정확한 이동 경로를 표시하지 않습니다. 위치 참고: OpenBible.info 성경 지명 자료 (일부 지명 비정에는 논의가 있습니다).'),'bh-map-caption');
  const a=card(t('Paul’s Missionary Journeys — existing study PDF','사도 바울의 전도 여행 — 기존 연구 PDF'));para(a,t('Read LifeMoment’s existing material in the site viewer.','LifeMoment 기존 자료를 홈페이지 내부 뷰어에서 읽으세요.'));const link=el('a',t('Open English PDF viewer','한글 PDF 뷰어 열기'),'bh-ref');link.href=ko?'/paul-missionary-journeys-ko.html':'/paul-missionary-journeys-en.html';a.append(link);out.append(a);
 }
 function render(){redrawMap=null;if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}$('bh-content').replaceChildren();for(const b of $('bh-tabs').children)b.setAttribute('aria-pressed',String(b.dataset.tab===tab));({timeline:renderTimeline,map:renderMap,people:renderPeople,books:renderBooks})[tab]()}

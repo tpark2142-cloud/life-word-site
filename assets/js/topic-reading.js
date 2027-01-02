@@ -11,10 +11,10 @@
         if(!panel.id)panel.id='topic-reading-panel-'+(index+1);
         btn.setAttribute('aria-controls',panel.id);
         const opened=panel.classList.contains('open');
-        btn.setAttribute('aria-expanded',String(opened));
+        if(btn.getAttribute('aria-expanded')!==String(opened))btn.setAttribute('aria-expanded',String(opened));
         // Closed panels are not focusable, and their audio cannot be started accidentally.
-        panel.setAttribute('aria-hidden',String(!opened));
-        panel.inert=!opened;
+        if(panel.getAttribute('aria-hidden')!==String(!opened))panel.setAttribute('aria-hidden',String(!opened));
+        if(panel.inert!==!opened)panel.inert=!opened;
       });
     }
     // Reset on leaving a section via the navigation, including same-document hashes
@@ -30,7 +30,8 @@
       });
       sync();
     }
-    document.addEventListener('click',event=>{
+    // The internal resource viewer can stop propagation at document capture.
+    window.addEventListener('click',event=>{
       const a=event.target.closest?.('a[href]');
       if(!a||topics.contains(a)||a.closest('.lang-switcher,.scripture-language-float'))return;
       if(a.closest('.sidebar,.site-sidebar,nav,.nav-inner,.footer-nav')||a.matches('.section-return-btn'))collapseAll();

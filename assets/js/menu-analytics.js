@@ -76,8 +76,9 @@
   window.addEventListener('pageshow',e=>{if(e.persisted){last='';schedule()}});
   // Sanctuary remains analytics-free. Count only entry-link actions on existing tracked pages.
   // The journal deep link is intentionally excluded.
-  document.addEventListener('click',e=>{
-    if(e.defaultPrevented||!(e.target instanceof Element))return;
+  // Capture entry clicks before the resource viewer's document-level handler can stop propagation.
+  window.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button>0||!(e.target instanceof Element))return;
     const a=e.target.closest('a[href]');
     if(a){
       try{

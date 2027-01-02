@@ -7,3 +7,7 @@
 .bh-map-no-canvas{background-color:#e7efdd;background-image:linear-gradient(#a8bfb466 1px,transparent 1px),linear-gradient(90deg,#a8bfb466 1px,transparent 1px);background-size:20% 20%}
 .bh-map-key button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:520px){.bh-map{height:360px;min-height:360px}}
+
+/* v315: keep map markers circular with a full-size touch target. */
+#bh-content .bh-map button.bh-pin{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;padding:0;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+#bh-content .bh-map button.bh-pin:focus-visible{outline:3px solid #b0853f;outline-offset:2px}
