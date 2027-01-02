@@ -14,8 +14,35 @@
         btn.setAttribute('aria-expanded',String(opened));
         // Closed panels are not focusable, and their audio cannot be started accidentally.
         panel.setAttribute('aria-hidden',String(!opened));
+        panel.inert=!opened;
       });
     }
+    // Reset on leaving a section via the navigation, including same-document hashes
+    // and browser back/forward cache. Explicit study deep links still open on initial load.
+    function collapseAll(){
+      entries().forEach(btn=>{
+        btn.classList.remove('open');
+        const panel=btn.nextElementSibling;
+        if(!panel||!panel.classList.contains('topic-panel'))return;
+        panel.classList.remove('open');
+        panel.querySelectorAll('details[open]').forEach(detail=>{detail.open=false;});
+        panel.querySelectorAll('audio').forEach(audio=>{try{audio.pause();}catch(_){}});
+      });
+      sync();
+    }
+    document.addEventListener('click',event=>{
+      const a=event.target.closest?.('a[href]');
+      if(!a||topics.contains(a)||a.closest('.lang-switcher,.scripture-language-float'))return;
+      if(a.closest('.sidebar,.site-sidebar,nav,.nav-inner,.footer-nav')||a.matches('.section-return-btn'))collapseAll();
+    },true);
+    function outsideTopicHash(){
+      let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(_){}
+      const dest=id&&document.getElementById(id);
+      return !dest||!(dest===topics||topics.contains(dest));
+    }
+    window.addEventListener('hashchange',()=>{if(outsideTopicHash())collapseAll();});
+    window.addEventListener('pagehide',collapseAll);
+    window.addEventListener('pageshow',event=>{if(event.persisted)collapseAll();});
     // Existing app.js opens the selected topic; close other columns so its text can widen.
     topics.addEventListener('click',event=>{
       const btn=event.target.closest('.topic-btn');

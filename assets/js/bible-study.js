@@ -39,10 +39,25 @@ function setSize(s){if(!['standard','large','extra'].includes(s))s='standard';do
  try{localStorage.setItem(sizeKey,s)}catch(_){};document.querySelectorAll('[data-reading-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingChoice===s)))}
 function controls(container){const div=el('div','','phase1-size');div.setAttribute('role','group');div.append(el('span',t('Reading text size','말씀 글자 크기')));div.setAttribute('aria-label',t('Reading text size','말씀 글자 크기'));
  [['standard','A','기본','Standard'],['large','A+','크게','Large'],['extra','A++','아주 크게','Extra large']].forEach(([v,txt,kr,en])=>{const b=el('button',txt);b.type='button';b.dataset.readingChoice=v;b.title=t(en,kr);b.setAttribute('aria-label',t(en,kr));b.onclick=()=>setSize(v);div.append(b)});container.append(div)}
+// Do not use the sb-link class on dynamic tools: older bilingual pages translate their
+// original sidebar links by index. A separate icon/text grid keeps the same alignment.
+function sidebarTool(icon,label,href){
+ const a=link('',href,'phase1-nav-link');
+ const symbol=el('span',icon,'phase1-nav-icon');symbol.setAttribute('aria-hidden','true');
+ a.append(symbol,el('span',label,'phase1-nav-text'));
+ return a;
+}
+function renameSearchGroup(){
+ const heading=document.querySelector('.sidebar .sb-group > .sb-group-label');
+ if(!heading||!['Bible Search','성경 검색','Scripture & Faith','말씀과 신앙'].includes(heading.textContent.trim()))return;
+ const label=t('Scripture & Faith','말씀과 신앙');
+ if(heading.textContent!==label)heading.textContent=label;
+}
 function ui(){
+ renameSearchGroup();
  const existing=document.querySelector('.phase1-sidebar-tools');if(existing)existing.remove();
  const group=document.querySelector('.sidebar .sb-group,.site-sidebar .site-nav');
- if(group){const wrap=el('div','','phase1-sidebar-tools');wrap.append(link(t('▤  Bible Study Center','▤  성경 연구 센터'),base(),'phase1-nav-link'),link(t('☆  My Favorite Verses','☆  즐겨찾는 말씀'),base()+'#favorites','phase1-nav-link'));controls(wrap);
+ if(group){const wrap=el('div','','phase1-sidebar-tools');wrap.append(sidebarTool('▤',t('Bible Study Center','성경 연구 센터'),base()),sidebarTool('☆',t('My Favorite Verses','즐겨찾는 말씀'),base()+'#favorites'));controls(wrap);
  const search=group.querySelector('.sb-link[href*="#home-start"]');if(search)search.after(wrap);else group.append(wrap);}
  const hero=document.querySelector('.hero-search');
  if(hero){let c=hero.querySelector('.phase1-hero-link');if(!c){c=el('div','','phase1-hero-link');hero.append(c)}
@@ -78,6 +93,9 @@ function study(){
  // Keep the requested reference and the current section when switching language.
  document.querySelectorAll('.scripture-language-float a').forEach(a=>a.addEventListener('click',()=>{const r=currentRef,u=new URL(a.href);if(r)u.searchParams.set('ref',format(r));u.hash=location.hash;a.href=u.href}));
 }
-function init(){ui();study();document.addEventListener('click',intercept,true);document.addEventListener('keydown',intercept,true);window.addEventListener('lifeword:languagechange',ui);let l=document.documentElement.lang;new MutationObserver(()=>{if(l!==document.documentElement.lang){l=document.documentElement.lang;ui()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+function init(){ui();study();
+ const heading=document.querySelector('.sidebar .sb-group > .sb-group-label');
+ if(heading)new MutationObserver(renameSearchGroup).observe(heading,{childList:true,characterData:true,subtree:true});
+ document.addEventListener('click',intercept,true);document.addEventListener('keydown',intercept,true);window.addEventListener('lifeword:languagechange',ui);let l=document.documentElement.lang;new MutationObserver(()=>{if(l!==document.documentElement.lang){l=document.documentElement.lang;ui()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

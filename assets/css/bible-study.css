@@ -76,3 +76,23 @@ html[lang][data-reading-size=extra] #topics :is(.dv-content p,.dv-content blockq
 .sidebar .phase1-sidebar-tools .phase1-size > span{
   padding-inline:0;
 }
+
+/* v312: same icon column and text start as the normal sidebar menus.
+   Keep a separate class so language switching never shifts the legacy link indexes. */
+.sidebar .phase1-sidebar-tools .phase1-nav-link{
+  display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;
+  column-gap:12px;padding:11px 22px;box-sizing:border-box;border:0;position:relative;
+  font-family:'EB Garamond',serif;font-size:16px;line-height:1.4;
+  color:rgba(255,255,255,.62);width:100%;text-align:left;
+}
+.sidebar .phase1-nav-icon{font-size:16px;width:24px;min-width:24px;text-align:center;opacity:.85}
+.sidebar .phase1-nav-text{min-width:0;overflow-wrap:anywhere}
+.sidebar .phase1-nav-link:hover,.sidebar .phase1-nav-link:focus-visible{background:rgba(255,255,255,.05);color:rgba(255,255,255,.9)}
+.sidebar .phase1-nav-link:hover::before,.sidebar .phase1-nav-link:focus-visible::before{
+  content:'';position:absolute;left:18px;top:20%;bottom:20%;width:2.5px;background:#69D7C5;border-radius:0 2px 2px 0;
+}
+.site-sidebar .phase1-nav-link{display:flex;align-items:center;gap:7px}
+@media(max-width:768px){
+  .sidebar .phase1-sidebar-tools .phase1-nav-link{grid-template-columns:26px minmax(0,1fr);column-gap:13px;padding:13px 22px;font-size:17px}
+  .sidebar .phase1-nav-icon{font-size:18px;width:26px;min-width:26px}
+}
