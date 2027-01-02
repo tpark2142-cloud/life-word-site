@@ -1,5 +1,6 @@
-const CACHE = 'lifemoment-static-v321';
+const CACHE = 'lifemoment-static-v322';
 const PRECACHE = [
+    './assets/js/external-resources.js?v=322',
     './new-year-card-ko.html', './assets/js/external-resources.js?v=321', './new-year-card-en.html', './assets/js/external-resources.js?v=320',
     './feedback.html', './ko/feedback.html', './assets/js/site-feedback.js?v=317', './assets/js/external-resources.js?v=317', './assets/js/external-resources.js?v=318',
     "./backup.html", "./ko/backup.html", "./assets/js/private-backup.js?v=309",
