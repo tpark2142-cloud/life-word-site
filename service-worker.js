@@ -1,4 +1,4 @@
-const CACHE = 'lifemoment-static-v313';
+const CACHE = 'lifemoment-static-v314';
 const PRECACHE = [
     "./backup.html", "./ko/backup.html", "./assets/js/private-backup.js?v=309",
     './hymn-library.html', './ko/hymn-library.html', './reading-plans.html', './ko/reading-plans.html', './bible-history.html', './ko/bible-history.html', './bible-learning.html', './ko/bible-learning.html', './spiritual-growth.html', './ko/spiritual-growth.html', './mission-center.html', './ko/mission-center.html',
@@ -88,7 +88,7 @@ const CORE = [
   './mission-center.html?lang=en', './mission-center.html?lang=ko', './assets/css/mission-center.css?v=293', './assets/js/mission-center-data.js?v=293', './assets/js/mission-center.js?v=294',
   './spiritual-growth.html?lang=en', './spiritual-growth.html?lang=ko', './assets/css/spiritual-growth.css?v=292', './assets/js/spiritual-growth.js?v=292',
   './bible-learning.html?lang=en', './bible-learning.html?lang=ko', './assets/css/bible-learning.css?v=291', './assets/js/bible-learning-data.js?v=291', './assets/js/bible-learning.js?v=295',
-  './bible-history.html?lang=en', './bible-history.html?lang=ko', './assets/css/bible-history.css?v=284', './assets/js/bible-history-data.js?v=284', './assets/js/bible-history.js?v=290',
+  './bible-history.html?lang=en', './bible-history.html?lang=ko', './bible-history.html?lang=en&tab=map', './bible-history.html?lang=ko&tab=map', './assets/css/bible-history.css?v=314', './assets/js/bible-history-data.js?v=284', './assets/js/bible-history.js?v=314',
   './reading-plans.html?lang=en', './reading-plans.html?lang=ko', './assets/css/reading-plans.css?v=290', './assets/js/reading-plans-data.js?v=283', './assets/js/reading-plans.js?v=290',
   './assets/css/topic-hymns.css?v=280', './assets/css/topic-study.css?v=282', './assets/js/topic-study.js?v=282', './assets/css/hymn-library.css?v=301', './assets/js/hymn-library.js?v=281', './hymn-library.html?lang=en', './hymn-library.html?lang=ko', './assets/js/topic-hymn-player.js?v=280',
   './assets/css/external-resources.css?v=277', './assets/js/external-resources.js?v=295', './assets/js/external-resources.js?v=301',
