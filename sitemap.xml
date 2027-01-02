@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,7 +14,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -234,4 +234,89 @@
   <url><loc>https://www.lifemoment.site/ko/sanctuary.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/sanctuary.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/sanctuary.html"/><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://www.lifemoment.site/bible-study.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/bible-study.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/bible-study.html"/><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.lifemoment.site/ko/bible-study.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/bible-study.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/bible-study.html"/><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <url>
+    <loc>https://www.lifemoment.site/hymn-library.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/hymn-library.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/hymn-library.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/hymn-library.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/ko/hymn-library.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/hymn-library.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/hymn-library.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/hymn-library.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/reading-plans.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/reading-plans.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/reading-plans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/reading-plans.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/ko/reading-plans.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/reading-plans.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/reading-plans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/reading-plans.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/bible-history.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/bible-history.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/bible-history.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/bible-history.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/ko/bible-history.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/bible-history.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/bible-history.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/bible-history.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/bible-learning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/bible-learning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/bible-learning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/bible-learning.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/ko/bible-learning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/bible-learning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/bible-learning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/bible-learning.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/spiritual-growth.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/spiritual-growth.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/spiritual-growth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/spiritual-growth.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/ko/spiritual-growth.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/spiritual-growth.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/spiritual-growth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/spiritual-growth.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/mission-center.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/mission-center.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/mission-center.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/mission-center.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lifemoment.site/ko/mission-center.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lifemoment.site/mission-center.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.lifemoment.site/ko/mission-center.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lifemoment.site/mission-center.html"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
 </urlset>
