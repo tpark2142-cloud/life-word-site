@@ -36,12 +36,32 @@
     }
     return sessionKey;
   }
+  // Store one coarse category only. Never store or transmit the raw user agent, model or screen size.
+  function coarseDevice(){
+    const ua=String(navigator.userAgent||'');
+    if(/iPad|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))return 'tablet';
+    if(/Android/i.test(ua))return /Mobile/i.test(ua)?'mobile':'tablet';
+    if(/iPhone|iPod|Windows Phone|Mobile/i.test(ua)||navigator.userAgentData?.mobile===true)return 'mobile';
+    if(/Windows|Macintosh|CrOS|Linux/i.test(ua))return 'desktop';
+    return 'unknown';
+  }
+  let deviceSupported=true;
+  const post=payload=>fetch(endpoint,{method:'POST',headers:{apikey:PUBLISHABLE,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify(payload),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});
   function send(name){
     const id=getSessionKey();if(!id||!name)return;
     const payload={menu_key:name,language:lang(),session_key:id};
-    // Minimal response: anonymous clients have insert permission only, no read permission.
-    fetch(endpoint,{method:'POST',headers:{apikey:PUBLISHABLE,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify(payload),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+    if(!deviceSupported){post(payload).catch(()=>{});return;}
+    post({...payload,device_category:coarseDevice()}).then(async response=>{
+      // Only retry after a definite rejected insert caused by a missing column or privilege.
+      // Never retry an ambiguous network failure: that might count the same interaction twice.
+      if(response.ok||![400,401,403].includes(response.status))return;
+      const error=await response.json().catch(()=>null);
+      if(error&&['PGRST204','42703','42501'].includes(error.code)&&
+        /device_category|lifemoment_menu_visits/i.test(String(error.message||''))){
+        deviceSupported=false;await post(payload);
+      }
+    }).catch(()=>{});
   }
   let last='',timer;
   function report(){
@@ -63,7 +83,7 @@
       try{
         const u=new URL(a.href,window.location.href);
         if(u.origin===window.location.origin&&/^\/(?:ko\/)?sanctuary\.html$/.test(u.pathname)&&u.hash!=='#journal')send('sanctuary_entry');
-        if(u.origin===window.location.origin&&u.pathname==='/spiritual-growth.html')send('spiritual_growth_entry');
+        if(u.origin===window.location.origin&&/^\/(?:ko\/)?spiritual-growth\.html$/.test(u.pathname))send('spiritual_growth_entry');
       }catch(_){}
     }
     const button=e.target.closest('#daily-reflection-open,[data-daily-reflection-announcement]');

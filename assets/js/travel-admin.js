@@ -137,6 +137,8 @@ function clearMenuVisitStats(){
  const download=document.getElementById('download-menu-visits');if(download)download.disabled=true;
  document.getElementById('menu-visits-kpis')?.replaceChildren();
  document.getElementById('menu-visits-summary')?.replaceChildren();
+ document.getElementById('phase11-menu-overview')?.replaceChildren();
+ document.getElementById('phase11-device-summary')?.replaceChildren();
  const status=document.getElementById('menu-visit-source');
  if(status)status.textContent='Sign in to load menu records. · 로그인 후 통계를 표시합니다.';
 }
@@ -151,6 +153,92 @@ function renderMenuVisitRows(data){
     total:menuVisitCount(d.total_visits),sessions:menuVisitCount(d.browser_sessions)};
  }).sort((a,b)=>b.total-a.total);
 }
+/* Phase 11: read-only charts, derived exclusively from the existing authenticated aggregates. */
+function phase11Percent(n,total){return total>0?(100*n/total).toFixed(1)+'%':'—';}
+function phase11Num(n){return menuVisitCount(n).toLocaleString();}
+function phase11Meter(en,ko,base,kind='menu-meter'){
+ const title='EN '+phase11Num(en)+', KR '+phase11Num(ko);
+ const width=n=>base>0?Math.max(0,Math.min(100,n/base*100)):0;
+ return '<div class="'+kind+'" role="img" aria-label="'+title+'"><span class="en" style="width:'+width(en)+'%"></span><span class="ko" style="width:'+width(ko)+'%"></span></div>';
+}
+function phase11Language(en,ko){
+ const total=en+ko;
+ return '<div class="p11-language-labels"><span>EN · English <strong>'+phase11Num(en)+' · '+phase11Percent(en,total)+'</strong></span><span>KR · 한국어 <strong>'+phase11Num(ko)+' · '+phase11Percent(ko,total)+'</strong></span></div>'+phase11Meter(en,ko,total,'p11-meter');
+}
+function phase11RankRows(rows,limit){
+ const sorted=rows.filter(r=>r.total>0).slice().sort((a,b)=>b.total-a.total);
+ if(!sorted.length)return [];
+ const threshold=sorted[Math.min(limit,sorted.length)-1].total;
+ return sorted.filter(r=>r.total>=threshold).map((r,i)=>({...r,rank:sorted.findIndex(v=>v.total===r.total)+1}));
+}
+function phase11Ranking(rows,limit,denom){
+ const ranked=phase11RankRows(rows,limit);
+ if(!ranked.length)return '<p class="p11-muted">No recorded interactions · 기록 없음</p>';
+ const max=ranked[0].total;
+ return '<ol class="p11-ranking">'+ranked.map(r=>'<li><div class="p11-rank-line"><span class="p11-rank">'+r.rank+'</span><span class="p11-rank-label">'+escapeHtml(r.label)+'</span><strong>'+phase11Num(r.total)+' <small>('+phase11Percent(r.total,denom)+')</small></strong></div>'+phase11Meter(r.en,r.ko,max,'p11-meter')+'</li>').join('')+'</ol>';
+}
+const PHASE11_BIBLE_KEYS=new Set(['bible_search','daily_scripture','topics','topics_overview','bible_study','bible_reading','bible_history','bible_learning','hymn_library']);
+function phase11MenuOverview(rows){
+ const en=rows.reduce((a,r)=>a+r.en,0),ko=rows.reduce((a,r)=>a+r.ko,0),total=rows.reduce((a,r)=>a+r.total,0);
+ const bible=rows.filter(r=>PHASE11_BIBLE_KEYS.has(r.key)),bibleTotal=bible.reduce((a,r)=>a+r.total,0);
+ return '<div class="p11-card"><h3>Language share · 언어별 이용 비율</h3>'+phase11Language(en,ko)+'</div>'+
+ '<div class="p11-chart-grid"><section class="p11-card"><h3>Top menus · 인기 메뉴 순위</h3><p class="p11-muted">Top 5 including ties · 상위 5개 (동률 포함)</p>'+phase11Ranking(rows,5,total)+'</section>'+
+ '<section class="p11-card"><h3>Bible resources · 성경 자료 이용</h3><p class="p11-muted">'+phase11Num(bibleTotal)+' · '+phase11Percent(bibleTotal,total)+' of all menu interactions · 전체 메뉴 이용 중</p>'+phase11Ranking(bible,5,bibleTotal)+'</section></div>';
+}
+const PHASE11_DEVICES=[['desktop','Desktop / PC · 컴퓨터'],['mobile','Mobile · 휴대폰'],['tablet','Tablet · 태블릿'],['unknown','Unknown / older records · 미분류·기존 기록']];
+function phase11DeviceRows(data){
+ const sums=new Map(PHASE11_DEVICES.map(([key,label])=>[key,{key,label,en:0,ko:0,total:0}]));
+ for(const d of data){
+  const row=sums.get(d.device_category)||sums.get('unknown');
+  row.en+=menuVisitCount(d.en_visits);row.ko+=menuVisitCount(d.ko_visits);row.total+=menuVisitCount(d.total_visits);
+ }
+ return [...sums.values()];
+}
+function phase11DeviceChart(data){
+ const rows=phase11DeviceRows(data),total=rows.reduce((a,r)=>a+r.total,0),known=total-rows[3].total;
+ return '<div class="menu-legend"><i class="en"></i> EN · English <i class="ko"></i> KR · 한국어</div><p class="p11-muted">Classified · 분류된 기록: '+phase11Num(known)+' / '+phase11Num(total)+' ('+phase11Percent(known,total)+')</p>'+
+ '<div class="p11-device-grid">'+rows.map(r=>'<div class="p11-device"><div class="p11-rank-line"><span>'+r.label+'</span><strong>'+phase11Num(r.total)+' · '+phase11Percent(r.total,total)+'</strong></div>'+phase11Meter(r.en,r.ko,total,'p11-meter')+'</div>').join('')+'</div>'+
+ '<p class="p11-muted">Shares include unknown records; counts are menu interactions, not unique visitors. · 미분류도 비율에 포함합니다. 실제 방문자 수가 아닌 메뉴 이용 횟수입니다.</p>';
+}
+async function phase11LoadDevices(range,seq){
+ const container=document.getElementById('phase11-device-summary');
+ if(!container)return;
+ container.textContent='Loading device data… · 기기 통계 불러오는 중…';
+ try{
+  const {data,error}=await supabaseClient.rpc('lifemoment_menu_device_summary',range);
+  if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
+  if(error||!Array.isArray(data))throw error||new Error('Unavailable device summary');
+  container.innerHTML=phase11DeviceChart(data);
+ }catch(_){
+  if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
+  container.textContent='Device summary is not available. Install the optional Phase 11 SQL and refresh; existing menu statistics still work. · 기기 통계를 사용할 수 없습니다. 선택형 Phase 11 SQL 설치 후 새로고침하세요. 기존 메뉴 통계는 유지됩니다.';
+ }
+}
+function phase11WeeklyComparison(history,now=new Date()){
+ const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const dateAt=offset=>new Date(midnight.getFullYear(),midnight.getMonth(),midnight.getDate()-offset);
+ const currentStart=formatDayKey(dateAt(7)),previousStart=formatDayKey(dateAt(14)),end=formatDayKey(midnight);
+ const current={en:0,ko:0},previous={en:0,ko:0};
+ for(const item of history){
+  const day=formatDayKey(item.at),lang=getVisitItemLang(item);
+  if(day>=currentStart&&day<end)current[lang]++;
+  else if(day>=previousStart&&day<currentStart)previous[lang]++;
+ }
+ return {current,previous,currentStart,previousStart,currentEnd:formatDayKey(dateAt(1)),previousEnd:formatDayKey(dateAt(8))};
+}
+function phase11HomeOverview(history,now){
+ const node=document.getElementById('phase11-home-overview');if(!node)return;
+ const en=countVisitsAll(history,'en'),ko=countVisitsAll(history,'ko'),w=phase11WeeklyComparison(history,now);
+ const cur=w.current.en+w.current.ko,prev=w.previous.en+w.previous.ko,base=Math.max(cur,prev,1);
+ const delta=cur-prev,sign=delta>0?'+':'';
+ const change=prev?sign+(100*delta/prev).toFixed(1)+'%':cur?'— (no previous visits · 이전 기록 0)':'—';
+ node.innerHTML='<div class="p11-chart-grid"><section class="p11-card"><h3>All recorded language share · 전체 언어별 접속 비율</h3>'+phase11Language(en,ko)+'</section>'+
+ '<section class="p11-card"><h3>Weekly comparison · 주간 접속 비교</h3><p class="p11-muted">7 completed calendar days vs preceding 7 days · 오늘 제외, 완료된 7일 비교</p>'+
+ '<div class="p11-rank-line"><span>'+w.currentStart+' – '+w.currentEnd+'</span><strong>'+phase11Num(cur)+'</strong></div>'+phase11Meter(w.current.en,w.current.ko,base,'p11-meter')+
+ '<div class="p11-rank-line"><span>'+w.previousStart+' – '+w.previousEnd+'</span><strong>'+phase11Num(prev)+'</strong></div>'+phase11Meter(w.previous.en,w.previous.ko,base,'p11-meter')+
+ '<p class="p11-muted">Change · 증감: <strong>'+sign+delta.toLocaleString()+' · '+change+'</strong></p></section></div>';
+}
+
 async function renderMenuVisitStats(){
  const status=document.getElementById('menu-visit-source'),kpi=document.getElementById('menu-visits-kpis'),
   summary=document.getElementById('menu-visits-summary'),select=document.getElementById('menu-visit-period');
@@ -159,6 +247,8 @@ async function renderMenuVisitStats(){
  menuVisitExport=null;const download=document.getElementById('download-menu-visits');if(download)download.disabled=true;
  status.textContent='Loading menu records… · 메뉴 기록 불러오는 중…';
  kpi.replaceChildren();summary.replaceChildren();
+ document.getElementById('phase11-menu-overview')?.replaceChildren();
+ const device=document.getElementById('phase11-device-summary');if(device)device.textContent='Loading device data… · 기기 통계 불러오는 중…';
  try{
   const {data:sessionData,error:authError}=await supabaseClient.auth.getSession();
   if(authError||!sessionData?.session)throw new Error('Authentication required');
@@ -174,12 +264,15 @@ async function renderMenuVisitStats(){
   menuVisitExport={rows,period:select.value,range};
   if(download)download.disabled=false;
   kpi.innerHTML='<div class="menu-kpis">'+cards.map(([v,l])=>'<div class="menu-kpi"><strong>'+escapeHtml(v)+'</strong><small>'+escapeHtml(l)+'</small></div>').join('')+'</div>';
+  const overview=document.getElementById('phase11-menu-overview');if(overview)overview.innerHTML=phase11MenuOverview(rows);
+  phase11LoadDevices(range,seq);
   status.textContent='Source: Supabase server records · 서버 메뉴 기록 | Updated: '+new Date().toLocaleString()+(total?'':' | No recorded visits in this period · 이 기간 기록 없음');
   summary.innerHTML='<div class="menu-legend"><i class="en"></i> EN · English <i class="ko"></i> KR · 한국어</div><div class="menu-table-wrap"><table class="menu-table"><thead><tr><th>Menu · 메뉴</th><th>EN</th><th>KR</th><th>Total · 합계</th><th>Sessions · 세션</th><th>Graph · 그래프</th></tr></thead><tbody>'+
    rows.map(row=>'<tr><td>'+escapeHtml(row.label)+(tied.some(t=>t.key===row.key)?' <strong style="color:#287c70" aria-label="Most used">★</strong>':'')+'</td><td>'+number(row.en)+'</td><td>'+number(row.ko)+'</td><td><strong>'+number(row.total)+'</strong></td><td>'+number(row.sessions)+'</td><td><div class="menu-meter" role="img" aria-label="EN '+number(row.en)+', KR '+number(row.ko)+'"><span class="en" style="width:'+Math.min(100,row.en/max*100)+'%"></span><span class="ko" style="width:'+Math.min(100,row.ko/max*100)+'%"></span></div></td></tr>').join('')+'</tbody></table></div>';
  }catch(error){
   if(seq!==menuVisitRenderSequence||dashboard.style.display==='none')return;
   const code=typeof error?.code==='string'&&/^[A-Z0-9]+$/.test(error.code)?' ('+error.code+')':'';
+  if(device)device.textContent='Menu records unavailable · 메뉴 기록을 불러올 수 없습니다.';
   status.textContent='Menu records unavailable'+code+'. Refresh or sign in again. · 메뉴 통계를 불러오지 못했습니다. 새로고침 또는 다시 로그인해 주세요.';
  }
 }
@@ -334,7 +427,7 @@ async function logout(){
 function showLogin(){
   ++visitRenderSequence;
   clearMenuVisitStats();
-  ['homepage-visits-list','homepage-visits-summary','daily-visits-chart','monthly-visits-chart','yearly-visits-chart'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
+  ['homepage-visits-list','homepage-visits-summary','phase11-home-overview','daily-visits-chart','monthly-visits-chart','yearly-visits-chart'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
   loginCard.style.display = 'block';
   dashboard.style.display = 'none';
 }
@@ -1054,6 +1147,7 @@ async function renderHomepageVisitStats(){
     {label:'All recorded · 전체 기록',en:countVisitsAll(history,'en'),ko:countVisitsAll(history,'ko')}
   ];
   renderVisitComparisonChart('homepage-visits-summary',buckets);
+  phase11HomeOverview(history,now);
   renderVisitComparisonChart('daily-visits-chart',buildDailyVisitBuckets(history,7));
   renderVisitComparisonChart('monthly-visits-chart',buildMonthlyVisitBuckets(history,6));
   renderVisitComparisonChart('yearly-visits-chart',buildYearlyVisitBuckets(history,5));

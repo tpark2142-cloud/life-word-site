@@ -125,6 +125,30 @@
   #menu-visit-dashboard .menu-kpi{border:1px solid #d8ded5;border-radius:10px;background:#f7faf5;padding:14px;overflow-wrap:anywhere}
   #menu-visit-dashboard .menu-kpi strong{font-size:22px;color:#234a40;display:block}
   #menu-visit-dashboard .menu-kpi small{font:14px system-ui,sans-serif;color:#52665b}
+
+  .p11-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+  .p11-card{min-width:0;border:1px solid #d8ded5;border-radius:12px;background:#f7faf5;padding:14px;margin:12px 0;font:15px/1.5 system-ui,sans-serif;color:#263d36}
+  .p11-chart-grid .p11-card{margin:0}
+  .p11-card h3{font:600 18px/1.35 system-ui,sans-serif;margin:0 0 10px;color:#234a40}
+  .p11-card .p11-muted{font:13px/1.55 system-ui,sans-serif;color:#52665b;margin:6px 0 11px}
+  .p11-language-labels{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 8px}
+  .p11-language-labels span{display:grid;gap:2px}
+  .p11-language-labels strong{font-size:18px;font-variant-numeric:tabular-nums}
+  .p11-meter{display:flex;height:12px;background:#e5e6e1;border-radius:4px;overflow:hidden;width:100%;margin:5px 0 10px}
+  .p11-meter .en{background:#b38237}
+  .p11-meter .ko{background:#287c70}
+  .p11-ranking{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+  .p11-ranking li{border-bottom:1px solid #d8ded5;padding-bottom:4px}
+  .p11-rank-line{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font:14px/1.45 system-ui,sans-serif}
+  .p11-rank-line strong{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .p11-rank-line small{font-weight:400;color:#52665b}
+  .p11-rank{font-weight:700;color:#287c70;min-width:1.5em}
+  .p11-rank-label{flex:1;min-width:100px;overflow-wrap:anywhere}
+  .p11-device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .p11-device{min-width:0;background:#fff;border:1px solid #d8ded5;border-radius:8px;padding:10px}
+  .p11-device .p11-meter{margin-bottom:0}
+  #phase11-device-summary{font:14px/1.5 system-ui,sans-serif;color:#52665b}
+  @media(max-width:680px){.p11-chart-grid,.p11-device-grid{grid-template-columns:1fr}.admin-shell{padding-left:12px;padding-right:12px}.admin-panel{padding:16px}}
 </style>
 </head>
 <body class="admin-body">
@@ -168,6 +192,7 @@
         <p class="admin-session" id="visit-source" role="status">Sign in to load recorded homepage visits.</p>
         <div class="admin-list" id="homepage-visits-list"></div>
         <div id="homepage-visits-summary"></div>
+        <div id="phase11-home-overview"></div>
         <div class="visit-charts">
           <div class="stats-chart-card"><h3>Daily · 일별</h3><p>Last 7 days · 최근 7일</p><div id="daily-visits-chart"></div></div>
           <div class="stats-chart-card"><h3>Monthly · 월별</h3><p>Last 6 months · 최근 6개월</p><div id="monthly-visits-chart"></div></div>
@@ -191,6 +216,11 @@
         <p class="admin-session">For additional traffic trends, <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">open Google Analytics</a> · 추가 방문 분석은 Google Analytics에서 확인하세요.</p>
         <p class="admin-session" id="menu-visit-source" role="status">Sign in to load menu visit records. · 로그인 후 통계를 표시합니다.</p>
         <div id="menu-visits-kpis"></div>
+        <div id="phase11-menu-overview"></div>
+        <section class="p11-card"><h3>Device categories · 기기별 메뉴 이용</h3>
+          <div id="phase11-device-summary" aria-live="polite">Sign in to load records · 로그인 후 표시됩니다.</div>
+          <p class="p11-muted">Approximate browser-based categories. For active users by device, open <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics</a> → Reports → Tech → Overview (or Tech details). · 기기 분류는 추정값입니다. 기기별 실제 활성 사용자 통계는 Google Analytics에서 확인하세요.</p>
+        </section>
         <div id="menu-visits-summary"></div>
         <p class="admin-session">Counts start after the new logging feature is activated. A browser session is not a unique person. Spiritual Sanctuary and Personal Spiritual Growth count entry-link clicks only; daily Scripture counts manually opened popups. · 새 기능 활성화 이후부터 집계합니다. 세션은 실제 사람 수와 다릅니다. 영혼의 안식처와 개인 신앙 성장 센터는 진입 링크 클릭, 매일 묵상은 직접 열기만 집계합니다. 개인 일기는 포함하지 않습니다.</p>
       </div>
@@ -334,6 +364,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/travel-admin.js?v=295"></script>
+  <script src="assets/js/travel-admin.js?v=308"></script>
 </body>
 </html>
