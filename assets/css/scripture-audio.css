@@ -64,3 +64,23 @@ body[data-lm-popup-action-only] .scripture-action:not(#daily-reflection-popup .s
 .sidebar-verse + .scripture-audio {
   display:none!important;
 }
+
+/* Phase 14: larger reading and playback targets in every language and viewport. */
+.scripture-audio{gap:8px;min-width:0;overflow-wrap:anywhere}
+.scripture-audio button,.scripture-audio select,
+.scripture-audio-compact button,.scripture-audio-compact select{
+  min-height:44px;min-width:44px;max-width:100%;box-sizing:border-box;
+  font-size:14px;line-height:1.35;padding:8px 10px;white-space:normal;
+}
+.scripture-audio .scripture-listen{font-size:15px}
+.scripture-audio-status{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.scripture-voice-settings summary{min-height:44px;box-sizing:border-box;padding:10px 0;font-size:14px}
+.scripture-voice-settings .scripture-voice-select{min-width:0;width:100%;max-width:100%;font-size:14px}
+.scripture-voice-settings .scripture-voice-info{font-size:13px!important}
+.scripture-action-fold>summary,.scripture-audio.scripture-audio-compact .scripture-action-fold>summary{
+  font-size:var(--lm-summary-size,14px);min-height:44px;box-sizing:border-box;line-height:1.5;
+}
+.scripture-audio button:disabled{opacity:.62;cursor:default}
+@media(max-width:360px){
+  .scripture-audio button,.scripture-audio select,.scripture-audio-compact button,.scripture-audio-compact select{padding:8px;font-size:14px}
+}

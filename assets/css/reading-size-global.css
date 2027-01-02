@@ -68,3 +68,82 @@ html:is([data-reading-size=large],[data-reading-size=extra]) .prayer-banner > p[
 html:is([data-reading-size=large],[data-reading-size=extra]) .bl-verse {
   --lm-reading-font: max(var(--lm-reading-min), calc(clamp(1.12rem,2.8vw,1.4rem) * var(--lm-verse-scale)));
 }
+
+/* Phase 14: comfortable targets and keyboard focus without changing the site palette. */
+.phase1-size button,.lm-global-reading button{
+  min-height:44px;min-width:44px;box-sizing:border-box;
+}
+.dv-tabs{flex-wrap:wrap}
+.dv-tabs .dv-tab{
+  min-width:44px;min-height:44px;padding:9px 11px!important;
+  font-size:14px!important;line-height:1.35;letter-spacing:.04em;
+  box-sizing:border-box;overflow-wrap:anywhere;
+}
+.dv-tabs .dv-tab:focus-visible{outline:3px solid #b0853f;outline-offset:-3px}
+#emotions .ec-tap{min-height:44px;min-width:44px;padding:8px 10px;line-height:1.35;font-size:13px;white-space:normal;opacity:1}
+:is(.sidebar,.site-sidebar,.main-content,.rp-main,.phase1-study,.lm-library-main) :is(a,button,input,select,textarea,summary):focus-visible{
+  outline:3px solid #b0853f;outline-offset:2px;
+}
+:is(.sidebar,.site-sidebar) :is(a,button):focus-visible{outline-offset:-3px}
+#hero-input,#reference-input,#lm-study-search{min-width:0;font-size:max(16px,1em)}
+#reference-form .phase1-button,#reference-choose,.lm-study-cross a{min-height:44px}
+.lm-study-cross a{display:inline-flex;align-items:center}
+:is(.phase1-study,.rp-main,.bl-main,.sg-main,.mc-main) :is(button,select,input:not([type=checkbox]):not([type=radio])){min-height:44px;max-width:100%;box-sizing:border-box}
+:is(.phase1-study,.rp-main,.bl-main,.sg-main,.mc-main) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:max(16px,1em)}
+/* Reference labels increase along with Scripture but never take over the reading area. */
+html{--lm-ref-size:14px;--lm-summary-size:14px}
+html[data-reading-size=large]{--lm-ref-size:16px;--lm-summary-size:16px}
+html[data-reading-size=extra]{--lm-ref-size:18px;--lm-summary-size:18px}
+:is(.dv-content cite,.modal-v cite,.card.verse .ref,.res-verse cite,.ec-refs,.sc-ref,.faith-reading-ref,.sanc-scripture-note cite,#reference,#day-ref,#reading-ref,#drp-reference,#page-memory-ref){
+  font-size:var(--lm-ref-size)!important;line-height:1.5!important;overflow-wrap:anywhere;
+}
+:is(.dv-content cite,.modal-v cite,.card.verse .ref,.res-verse cite,.ec-refs,.sc-ref,.faith-reading-ref){color:#765627}
+:is(.dv-content cite,.faith-reading-ref) span{font-size:inherit!important}
+:is(.votd-ref,.promise-ref,.s-memory-ref){font-size:var(--lm-ref-size)!important;line-height:1.5!important;overflow-wrap:anywhere}
+/* Preserve featured responsive sizes and keep ordinary reading text enlarged, not UI labels. */
+html:is([data-reading-size=large],[data-reading-size=extra]) :is(.bl-verse,.sg-ref + blockquote,.sg-card blockquote,.bl-card blockquote,.rp-main .rp-day .rp-reading,.sanc-card blockquote,.sanc-journal textarea){
+  font-size:var(--lm-reading-font)!important;line-height:1.65!important;overflow-wrap:anywhere;
+}
+/* Both legacy Scripture overlays stay scrollable, with a close control in reach. */
+#modal-overlay,.page-memory-overlay{box-sizing:border-box;overscroll-behavior:contain}
+#modal-box,.page-memory-box{
+  box-sizing:border-box;min-width:0;max-height:88vh;max-height:min(88dvh,calc(100dvh - 24px));
+  overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:68px;
+}
+#modal-box .modal-close,.page-memory-box .page-memory-close{
+  position:sticky;top:8px;right:auto;z-index:4;display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;min-width:44px;min-height:44px;box-sizing:border-box;
+  margin:8px 8px -52px auto;padding:0;color:#204d40;background:#fffdf5;
+  border:1px solid #aec3b5;border-radius:8px;font:600 25px/1 system-ui,sans-serif;
+}
+:is(#modal-box,.page-memory-box) :is(.modal-close,.page-memory-close):focus-visible{outline:3px solid #b0853f;outline-offset:2px}
+:is(.modal-head,.page-memory-head){overflow-wrap:anywhere}
+#daily-reflection-popup{
+  max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);overscroll-behavior:contain;
+  scrollbar-gutter:stable;scroll-padding-top:78px;
+}
+#daily-reflection-popup .drp-head{
+  position:sticky;top:0;z-index:3;background:#172a20;padding:6px 0;align-items:flex-start;
+}
+#daily-reflection-popup .drp-head>div{min-width:0;overflow-wrap:anywhere}
+#daily-reflection-popup .drp-x{width:44px;min-width:44px;min-height:44px;padding:0}
+#daily-reflection-popup .drp-actions>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.lm-popup-reading{padding:8px 0;margin:4px 0 10px;gap:6px}
+.lm-popup-reading>span{flex:1 1 100%;font-size:14px}
+#daily-reflection-popup .lm-popup-reading button{
+  min-width:44px;padding:6px 10px;color:#eaf5ed;background:#213b30;border-color:#749489;
+}
+#daily-reflection-popup .lm-popup-reading button[aria-pressed=true]{background:#226c61;color:#fff;border-color:#8cc6b9}
+@media (max-width:600px),(max-height:500px){
+  #modal-overlay,.page-memory-overlay{padding:10px}
+  #modal-box,.page-memory-box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);width:100%}
+  #modal-box .modal-body,.page-memory-box .page-memory-body{padding:14px}
+  #modal-box .modal-head,.page-memory-box .page-memory-head{padding-right:60px}
+  #daily-reflection-popup{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  :is(.sidebar,.topic-panel,.modal-close,.page-memory-close,.lm-popup-reading,#modal-box,.page-memory-box){animation:none!important;transition:none!important}
+}
+#modal-box .lm-popup-reading,.page-memory-box .lm-popup-reading{padding:8px 16px}
+.faith-reading-ref{white-space:normal}
